@@ -3,7 +3,7 @@
         step::Int = 5, color = nothing, kwargs...) where {Q<:Float}
     plotgrid(indx::AbstractVector{<: Real}, r::Jchemo.AbstMatVec{Q}, group; 
         size::Tuple{Int, Int} = (700, 350), step::Int = 5, color = nothing, leg::Bool = true, 
-        leg_title::String = "Group", kwargs...) where {Q<:Float}
+        leg_title = "Group", kwargs...) where {Q<:Float}
 Plot error/performance rates of a model.
 * `indx` : A numeric variable representing the grid of model parameters, e.g., the nb. LVs if PLSR models.
 * `r` : The error/performance rate.
@@ -68,7 +68,7 @@ end
 
 function plotgrid(indx::AbstractVector{<: Real}, r::Jchemo.AbstMatVec{Q}, group; 
         size::Tuple{Int, Int} = (700, 350), step::Int = 5, color = nothing, leg::Bool = true, 
-        leg_title::String = "Group", kwargs...) where {Q<:Float}
+        leg_title = "Group", kwargs...) where {Q<:Float}
     r = vec(r)
     #if isa(indx, Vector{Any}) ; indx = Float64.(indx) ; end
     group = vec(group)
