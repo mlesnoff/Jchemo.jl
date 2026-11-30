@@ -118,7 +118,8 @@ function umap(X; kwargs...)
     transf!(csx, X)
     # End
     # Note: UMAP.jl ==> the type of new_data must match the original data exactly ==> force to Matrix
-    fitm = UMAP.fit(Matrix(X'), nlv; metric = par.metric, n_neighbors = par.n_neighbors, min_dist = par.min_dist)
+    fitm = UMAP.fit(Matrix(X'), nlv; 
+        metric = par.metric, n_neighbors = par.n_neighbors, min_dist = par.min_dist)
     T = Matrix(fitm.embedding')
     Umap(fitm, T, s, csx, par)
 end
