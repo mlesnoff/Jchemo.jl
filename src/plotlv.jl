@@ -111,7 +111,7 @@ function plotlv(T::AbstractMatrix{Q}, group;
         zeros::Bool = false, xlabel = "", ylabel = "", title = "", 
         leg::Bool = true, leg_title = "Group", kwargs...) where {Q<:Float}
     lev = sort(unique(group))
-    nlev = length(lev)
+    @assert isnothing(color) || (length(color) == length(lev)) "Argument 'color' must be 'nothing' or a vector of length equal to the nb. of group levels."
     lab = string.(lev)
     n, p = shape
     pmax = nco(T)
@@ -140,7 +140,7 @@ function plotlv(T::AbstractMatrix{Q}, group;
                         scatter!(ax[k], T[s, k], T[s, k + 1]; label = lab[r], color = color[r], kwargs...)
                     end
                     if leg && k == 1
-                        elt = [MarkerElement(color = color[i], marker = '●', markersize = 10) for i in 1:nlev]
+                        elt = [MarkerElement(color = color[i], marker = '●', markersize = 10) for i in eachindex(lev)]
                         f[posleg, 0] = Legend(f, elt, lev, leg_title; nbanks = 1, rowgap = 2, framevisible = false) 
                     end
                 end

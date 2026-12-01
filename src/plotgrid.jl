@@ -74,6 +74,7 @@ function plotgrid(indx::AbstractVector{<: Real}, r::Jchemo.AbstMatVec{Q}, group;
     group = vec(group)
     xticks = collect(minimum(indx):step:maximum(indx))
     lev = sort(unique(group))
+    @assert isnothing(color) || (length(color) == length(lev)) "Argument 'color' must be 'nothing' or a vector of length equal to the nb. of group levels."
     f = Figure(; size)
     ax = Axis(f; xticks = (xticks, string.(xticks)), kwargs...)
     @inbounds for i in eachindex(lev)

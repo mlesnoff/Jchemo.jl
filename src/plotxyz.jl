@@ -88,7 +88,7 @@ function plotxyz(x, y, z, group;
     y = vec(y)
     z = vec(z)
     lev = sort(unique(group))
-    nlev = length(lev)
+    @assert isnothing(color) || (length(color) == length(lev)) "Argument 'color' must be 'nothing' or a vector of length equal to the nb. of group levels."
     lab = string.(lev)    
     f = Figure(; size)
     ax = Axis3(f[1, 1]; xlabel, ylabel, zlabel, title, perspectiveness, azimuth)
@@ -103,12 +103,11 @@ function plotxyz(x, y, z, group;
         end
     else
         @inbounds for i in eachindex(lev)
-            @assert length(color) == length(lev) "The length of vector set in argument 'color' must be equal to the nb. of levels."
             s = group .== lev[i]
             scatter!(ax, x[s], y[s], z[s]; label = lab[i], color = color[i], kwargs...)
         end
         if leg
-            elt = [MarkerElement(color = color[i], marker = '●', markersize = 10) for i in 1:nlev]
+            elt = [MarkerElement(color = color[i], marker = '●', markersize = 10) for i in eachindex(lev)]
             #Legend(f[1, 2], elt, lev, leg_title; nbanks = 1, rowgap = 10, framevisible = false)
             f[1, 2] = Legend(f, elt, lev, leg_title; nbanks = 1, rowgap = 10, framevisible = false)
         end
