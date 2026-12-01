@@ -74,7 +74,7 @@ errp(pred, ynew)
 soplsrda(; kwargs...) = JchemoModel(soplsrda, nothing, kwargs)
 
 function soplsrda(Xbl, y; kwargs...)
-    Xbl = ensure_mat_mb(Xbl)
+    Xbl = ensure_mat.(Xbl)
     y = vec(y)
     Q = eltype(Xbl[1])
     prior = recovkw(ParSoplsda{Q}, kwargs).par.prior

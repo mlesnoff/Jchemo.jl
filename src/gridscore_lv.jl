@@ -22,8 +22,8 @@ function gridscore_lv(Xtrain, Ytrain, X, Y; algo::Function, score::Function,
         Q = eltype(Xtrain)
     # Multiblock
     else  
-        Xtrain = ensure_mat_mb(Xtrain)
-        X = ensure_mat_mb(X)
+        Xtrain = ensure_mat.(Xtrain)
+        X = ensure_mat.(X)
         n = nro(Xtrain[1])
         p = sum(nco.(Xtrain))
         Q = eltype(Xtrain[1])

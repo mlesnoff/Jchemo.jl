@@ -143,7 +143,7 @@ transf(model, Xblnew)
 cpca(; kwargs...) = JchemoModel(cpca, nothing, kwargs)
 
 function cpca(Xbl; kwargs...)
-    Xbl = ensure_mat_mb(Xbl)
+    Xbl = ensure_mat.(Xbl)
     n = nro(Xbl[1])
     cpca(Xbl, pweight(ones(eltype(Xbl[1]), n)); kwargs...)
 end
@@ -246,7 +246,7 @@ transfbl(object::Cpca, Xbl) = transf_all(object, Xbl, object.par.nlv).Tbl
 transfbl(object::Cpca, Xbl, nlv::Int) = transf_all(object, Xbl, nlv).Tbl
 
 function transf_all(object::Cpca, Xbl, nlv::Int)  # 'all' = compute both T and Tbl
-    Xbl = ensure_mat_mb(Xbl)
+    Xbl = ensure_mat.(Xbl)
     Q = eltype(Xbl[1])
     a = object.par.nlv
     nlv = isnothing(nlv) ? a : min(nlv, a)
@@ -283,7 +283,7 @@ Summarize the fitted model.
 * `Xbl` : The X-data that was used to fit the model.
 """ 
 function Base.summary(object::Cpca, Xbl)
-    Xbl = ensure_mat_mb(Xbl)
+    Xbl = ensure_mat.(Xbl)
     Q = eltype(Xbl[1])
     nbl = length(Xbl)
     nlv = nco(object.T)

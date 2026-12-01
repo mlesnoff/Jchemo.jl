@@ -86,7 +86,7 @@ res.corx2t
 mbplswest(; kwargs...) = JchemoModel(mbplswest, nothing, kwargs)
 
 function mbplswest(Xbl, Y; kwargs...)
-    Xbl = ensure_mat_mb(Xbl)
+    Xbl = ensure_mat.(Xbl)
     Y = ensure_mat(Y)
     n = nro(Xbl[1])
     mbplswest(Xbl, Y, pweight(ones(eltype(Xbl[1]), n)); kwargs...)

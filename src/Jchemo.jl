@@ -335,7 +335,7 @@ export
     corvar, 
     dummy,
     dupl, findmiss,
-    ensure_df, ensure_mat, ensure_mat_mb, 
+    ensure_mat, ensure_mat_mb, ensure_df, 
     fblockscal, fblockscal!,
     fcenter, fcenter!, 
     fcscale, fcscale!, 

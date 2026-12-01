@@ -69,7 +69,7 @@ rmsep(res.pred, ytest)
 rosaplsr(; kwargs...) = JchemoModel(rosaplsr, nothing, kwargs)
 
 function rosaplsr(Xbl, Y; kwargs...)
-    Xbl = ensure_mat_mb(Xbl)
+    Xbl = ensure_mat.(Xbl)
     Y = ensure_mat(Y)
     n = nro(Xbl[1])
     rosaplsr(Xbl, Y, pweight(ones(eltype(Xbl[1]), n)); kwargs...)

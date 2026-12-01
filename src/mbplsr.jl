@@ -125,7 +125,7 @@ predict(model, Xbltest).pred
 mbplsr(; kwargs...) = JchemoModel(mbplsr, nothing, kwargs)
 
 function mbplsr(Xbl, Y; kwargs...)
-    Xbl = ensure_mat_mb(Xbl)
+    Xbl = ensure_mat.(Xbl)
     Y = ensure_mat(Y)
     n = nro(Xbl[1])
     mbplsr(Xbl, Y, pweight(ones(eltype(Xbl[1]), n)); kwargs...)

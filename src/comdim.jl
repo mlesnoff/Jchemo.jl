@@ -110,7 +110,7 @@ res.corx2t
 comdim(; kwargs...) = JchemoModel(comdim, nothing, kwargs)
 
 function comdim(Xbl; kwargs...)
-    Xbl = ensure_mat_mb(Xbl)
+    Xbl = ensure_mat.(Xbl)
     n = nro(Xbl[1])
     comdim(Xbl, pweight(ones(eltype(Xbl[1]), n)); kwargs...)
 end
@@ -215,7 +215,7 @@ transfbl(object::Comdim, Xbl) = transf_all(object, Xbl, object.par.nlv).Tbl
 transfbl(object::Comdim, Xbl, nlv::Int) = transf_all(object, Xbl, nlv).Tbl
 
 function transf_all(object::Comdim, Xbl, nlv::Int)
-    Xbl = ensure_mat_mb(Xbl)
+    Xbl = ensure_mat.(Xbl)
     Q = eltype(Xbl[1])
     a = object.par.nlv
     nlv = isnothing(nlv) ? a : min(nlv, a)
@@ -253,7 +253,7 @@ Summarize the fitted model.
 * `Xbl` : The X-data that was used to fit the model.
 """ 
 function Base.summary(object::Comdim, Xbl)
-    Xbl = ensure_mat_mb(Xbl)
+    Xbl = ensure_mat.(Xbl)
     Q = eltype(Xbl[1])
     nbl = length(Xbl)
     nlv = nco(object.T)

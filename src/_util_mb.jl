@@ -25,68 +25,10 @@ function mblock(X, listbl)
     nbl = length(listbl)
     Xbl = list(Matrix{Q}, nbl)
     @inbounds for k in eachindex(Xbl)
-        Xbl[k] = ensure_mat(X[:, listbl[k]])  # 'ensure_mat' is required since the selection can be a vector
+        Xbl[k] = ensure_mat(vcol(X, listbl[k]))  # initial selection can be a vector
     end
     Xbl
 end 
-
-"""
-    mbconcat()
-    mbconcat(Xbl)
-Concatenate horizontaly multiblock X-data.
-* `Xbl` : List of blocks (vector of matrices) of X-data. For instance, output of function `mblock` from data (n, p).  
-
-# Examples
-```julia
-using Jchemo
-n = 5 ; m = 3 ; p = 9 
-X = rand(n, p) 
-Xnew = rand(m, p)
-listbl = [3:4, 1, [6; 8:9]]
-Xbl = mblock(X, listbl) 
-Xblnew = mblock(Xnew, listbl) 
-@head Xbl[3]
-
-model = mbconcat() 
-fit!(model, Xbl)
-transf(model, Xbl)
-transf(model, Xblnew)
-```
-"""
-mbconcat(; kwargs...) = JchemoModel(mbconcat, nothing, kwargs)
-
-function mbconcat(Xbl)
-    Mbconcat(nothing)
-end
-
-""" 
-    transf(object::Mbconcat, Xbl)
-Compute the preprocessed data from a model.
-* `object` : The fitted model.
-* `Xbl` : A list of blocks (vector of matrices) of X-data for which LVs are computed.
-""" 
-transf(object::Mbconcat, Xbl) = fconcat(Xbl)
-
-"""
-    fconcat()
-Concatenate horizontaly multiblock X-data.
-* `Xbl` : List of blocks (vector of matrices) of X-data. For instance, output of function `mblock` from data (n, p).  
-
-# Examples
-```julia
-using Jchemo
-n = 5 ; m = 3 ; p = 9 
-X = rand(n, p) 
-Xnew = rand(m, p)
-listbl = [3:4, 1, [6; 8:9]]
-Xbl = mblock(X, listbl) 
-Xblnew = mblock(Xnew, listbl) 
-@head Xbl[3]
-
-fconcat(Xbl)
-```
-"""
-fconcat(Xbl) = reduce(hcat, Xbl)
 
 """
     blockscal(; kwargs...)
@@ -156,7 +98,7 @@ zXblnew[k]
 blockscal(; kwargs...) = JchemoModel(blockscal, nothing, kwargs)
 
 function blockscal(Xbl; kwargs...)
-    Xbl = ensure_mat_mb(Xbl)
+    Xbl = ensure_mat.(Xbl)
     n = nro(Xbl[1])
     blockscal(Xbl, pweight(ones(eltype(Xbl[1]), n)); kwargs...)
 end
@@ -202,7 +144,7 @@ Compute the preprocessed data from a model.
 * `Xbl` : A list of blocks (vector of matrices) of X-data for which LVs are computed.
 """ 
 function transf(object::Blockscal, Xbl)
-    Xbl = ensure_mat_mb(Xbl)
+    Xbl = ensure_mat.(Xbl)
     vXbl = [copy(Xbl[k]) for k in eachindex(Xbl)]
     transf!(object, vXbl)
     vXbl
@@ -242,7 +184,7 @@ fblockscal!(Xbl, bscales) ;
 ```
 """
 function fblockscal(Xbl, bscales)
-    Xbl = ensure_mat_mb(Xbl)
+    Xbl = ensure_mat.(Xbl)
     nbl = length(Xbl)  
     vXbl = list(Matrix{eltype(Xbl[1])}, nbl)
     @inbounds for k in eachindex(Xbl)
@@ -258,3 +200,62 @@ function fblockscal!(Xbl::Vector{Matrix{Q}}, bscales::Vector{Q}) where {Q<:Float
     end
     Xbl
 end 
+
+"""
+    mbconcat()
+    mbconcat(Xbl)
+Concatenate horizontaly multiblock X-data.
+* `Xbl` : List of blocks (vector of matrices) of X-data. For instance, output of function `mblock` from data (n, p).  
+
+# Examples
+```julia
+using Jchemo
+n = 5 ; m = 3 ; p = 9 
+X = rand(n, p) 
+Xnew = rand(m, p)
+listbl = [3:4, 1, [6; 8:9]]
+Xbl = mblock(X, listbl) 
+Xblnew = mblock(Xnew, listbl) 
+@head Xbl[3]
+
+model = mbconcat() 
+fit!(model, Xbl)
+transf(model, Xbl)
+transf(model, Xblnew)
+```
+"""
+mbconcat(; kwargs...) = JchemoModel(mbconcat, nothing, kwargs)
+
+function mbconcat(Xbl)
+    Mbconcat(nothing)
+end
+
+""" 
+    transf(object::Mbconcat, Xbl)
+Compute the preprocessed data from a model.
+* `object` : The fitted model.
+* `Xbl` : A list of blocks (vector of matrices) of X-data for which LVs are computed.
+""" 
+transf(object::Mbconcat, Xbl) = fconcat(Xbl)
+
+"""
+    fconcat()
+Concatenate horizontaly multiblock X-data.
+* `Xbl` : List of blocks (vector of matrices) of X-data. For instance, output of function `mblock` from data (n, p).  
+
+# Examples
+```julia
+using Jchemo
+n = 5 ; m = 3 ; p = 9 
+X = rand(n, p) 
+Xnew = rand(m, p)
+listbl = [3:4, 1, [6; 8:9]]
+Xbl = mblock(X, listbl) 
+Xblnew = mblock(Xnew, listbl) 
+@head Xbl[3]
+
+fconcat(Xbl)
+```
+"""
+fconcat(Xbl) = reduce(hcat, ensure_mat.(Xbl))
+

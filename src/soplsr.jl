@@ -73,7 +73,7 @@ rmsep(res.pred, ytest)
 soplsr(; kwargs...) = JchemoModel(soplsr, nothing, kwargs)
 
 function soplsr(Xbl, Y; kwargs...)
-    Xbl = ensure_mat_mb(Xbl)
+    Xbl = ensure_mat.(Xbl)
     Y = ensure_mat(Y)
     n = nro(Xbl[1])
     soplsr(Xbl, Y, pweight(ones(eltype(Xbl[1]), n)); kwargs...)

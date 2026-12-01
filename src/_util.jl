@@ -208,7 +208,7 @@ end
     ensure_mat_mb(Xbl)
 Reshape a vector of X data to a vector of matrices if necessary.
 """
-ensure_mat_mb(Xbl) = [ensure_mat(Xbl[k]) for k in eachindex(Xbl)]
+ensure_mat_mb(Xbl) =  [ensure_mat(Xbl[k]) for k in eachindex(Xbl)]  # same as: ensure_mat.(Xbl)
 
 """
     findmax_cla(x::Vector{String})

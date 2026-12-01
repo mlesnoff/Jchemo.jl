@@ -138,7 +138,7 @@ function rv(X::AbstMatVec{Q}, Y::AbstMatVec{Q}, weights::ProbabilityWeights{Q}) 
 end
 
 function rv(Xbl)
-    Xbl = ensure_mat_mb(Xbl)
+    Xbl = ensure_mat.(Xbl)
     weights = pweight(ones(eltype(Xbl[1]), nro(Xbl[1])))
     rv(Xbl, weights)
 end

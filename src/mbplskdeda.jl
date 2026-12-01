@@ -28,7 +28,7 @@ See function `mbplslda` for examples.
 mbplskdeda(; kwargs...) = JchemoModel(mbplskdeda, nothing, kwargs)
 
 function mbplskdeda(Xbl, y; kwargs...)
-    Xbl = ensure_mat_mb(Xbl)
+    Xbl = ensure_mat.(Xbl)
     y = vec(y)
     Q = eltype(Xbl[1])
     prior = recovkw(ParMbplskdeda{Q}, kwargs).par.prior

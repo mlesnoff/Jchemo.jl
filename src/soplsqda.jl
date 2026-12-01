@@ -36,7 +36,7 @@ Food Quality and Preference, 36, 122-134.
 soplsqda(; kwargs...) = JchemoModel(soplsqda, nothing, kwargs)
 
 function soplsqda(Xbl, y; kwargs...)
-    Xbl = ensure_mat_mb(Xbl)
+    Xbl = ensure_mat.(Xbl)
     y = vec(y)
     Q = eltype(Xbl[1])
     prior = recovkw(ParSoplsqda{Q}, kwargs).par.prior

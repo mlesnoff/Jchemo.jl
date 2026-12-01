@@ -359,7 +359,7 @@ function  gridcv(model, X, Y; segm::Vector{Vector{Vector{Int64}}},
         X = ensure_mat(X)
     # Multiblock
     else  
-        X = ensure_mat_mb(X)
+        X = ensure_mat.(X)
     end
     Y = ensure_mat(Y)
     q = nco(Y)

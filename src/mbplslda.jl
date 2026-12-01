@@ -115,7 +115,7 @@ summary(fitm_emb, Xbltrain)
 mbplslda(; kwargs...) = JchemoModel(mbplslda, nothing, kwargs)
 
 function mbplslda(Xbl, y; kwargs...)
-    Xbl = ensure_mat_mb(Xbl)
+    Xbl = ensure_mat.(Xbl)
     y = vec(y)
     Q = eltype(Xbl[1])
     prior = recovkw(ParMbplsda{Q}, kwargs).par.prior
