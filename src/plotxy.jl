@@ -155,6 +155,7 @@ function plotxy(x, y, group::Union{Vector{<: Real}, Vector{String}, Vector{Symbo
         if isnothing(color)
             scatter!(ax, zx, zy; label = lab[i], kwargs...)
         else
+            @assert length(color) == length(lev) "The length of vector set in argument 'color' must be equal to the nb. of levels."
             scatter!(ax, zx, zy; label = lab[i], color = color[i], kwargs...)
         end
         if ellipse

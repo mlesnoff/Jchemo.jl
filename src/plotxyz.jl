@@ -103,6 +103,7 @@ function plotxyz(x, y, z, group;
         end
     else
         @inbounds for i in eachindex(lev)
+            @assert length(color) == length(lev) "The length of vector set in argument 'color' must be equal to the nb. of levels."
             s = group .== lev[i]
             scatter!(ax, x[s], y[s], z[s]; label = lab[i], color = color[i], kwargs...)
         end
