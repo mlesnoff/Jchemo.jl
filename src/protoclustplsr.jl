@@ -7,7 +7,7 @@ Clustered PLSR.
 Keyword arguments:
 * `nlvdis` : Number of latent variables (LVs) to consider in the global PLS used for the dimension 
     reduction before computing the dissimilarities. If `nlvdis = 0`, there is no dimension reduction.
-* `metric` : Type of dissimilarity used to build the classes (kmeans) and to compute the weights when averaging 
+* `metric` : Type of dissimilarity used to build the clusters (kmeans) and to compute the weights when averaging 
     the `kavg` prototype models. Possible values are (see function `getknn`): `:eucl` (Euclidean), `:mah` (Mahalanobis), 
     `:sam` (spectral angular distance), `:cos` (cosine distance), `:cor` (correlation distance).
 * `nproto`: Nb. prototypes to define.
@@ -15,7 +15,7 @@ Keyword arguments:
 * `K` : Nb. folds (segments) in the K-fold cross-validation. 
 * `kavg` : Nb. prototype models whose predictions are averaged to compute the final prediction.
 * `h` : A scalar defining the shape of the weight function used to average the prototype predictions. The weights are 
-    computed by function `winvs`)Lower is h, sharper is the function. See function `winvs` for details (keyword arguments
+    computed by function `winvs`). Lower is h, sharper is the function. See function `winvs` for details (keyword arguments
     `criw` and `squared` of `winvs` can also be specified here).
 * `scalx` : Symbol defining the X column scaling. Possible values are: `:none` (default), `:std` (uncorrected STD), 
     `:prt` (Pareto) and `:mad` (MAD). If not `:none`, (a) each column of the global `X` is scaled before 
@@ -31,8 +31,8 @@ or on global PLS scores computed from (`X`, `Y`). This is managed by argument `n
 * Argument `metric` defines the type of dissimilarity used.
 
 *Model fitting*
-* A number of `nproto` classes (mutually exclusive) are built by kmeans. Each class centroid defines a 'prototype'. 
-    The set of `nproto` classes is assumed to represent the data heterogeneity (diversity of application domains 
+* A number of `nproto` clusters (mutually exclusive) are built by kmeans. Each class centroid defines a 'prototype'. 
+    The set of `nproto` clusters is assumed to represent the data heterogeneity (diversity of application domains 
     present in the data).
 * On each class, a PLSR is optimized using a K-fold cross-validation and stored. This defines the prototype model.
 

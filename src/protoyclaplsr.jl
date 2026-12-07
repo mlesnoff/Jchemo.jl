@@ -1,17 +1,15 @@
 # Not exported
-
-function protoyclaplsr(X, Y, ycla::Vector{String}; nlvdis::Int = 0, metric::Symbol = :eucl, 
+function protoyclaplsr(X::Matrix{Q}, Y::Matrix{Q}, ycla::Vector{String}; 
+        nlvdis::Int = 0, metric::Symbol = :eucl, 
         nlv::Int, K::Int = 5, 
         kavg::Int = 1, h::Q = 1., criw::Q = 4., squared::Bool = false, 
         tolw::Q = 1e-4, scalx::Symbol = :none, scaly::Symbol = :none) where {Q<:Float}
     par = (nlvdis = nlvdis, metric, nlv, K, kavg, h, criw, squared, tolw, scalx, scaly)
-    X = ensure_mat(X)
-    Y = ensure_mat(Y) 
     q = nco(Y)
     taby = tab(ycla)
-    lev = taby.lev         # classes (each class = one prototype)
-    ni = taby.n            # number of observations in each class
-    nproto = length(lev)   # nb. prototypes (= nb. classes in ycla)
+    lev = taby.lev         # clusters (each cluster = one prototype)
+    ni = taby.n            # number of observations in each cluster
+    nproto = length(lev)   # nb. prototypes (= nb. clusters in ycla)
     # For distances computations
     if par.nlvdis == 0
         fitm_emb = nothing
@@ -21,7 +19,7 @@ function protoyclaplsr(X, Y, ycla::Vector{String}; nlvdis::Int = 0, metric::Symb
     # Prepare the fit and the storage of the nproto prototype models 
     fitm = list(Plsr, nproto)
     coefs = list(NamedTuple, nproto)
-    # Will store the prototype centers (in this version, = class centroids)
+    # Will store the prototype centers (in this version, = cluster centroids)
     Xproto = similar(X, nproto, nco(X))
     Yproto = similar(Y, nproto, nco(Y))
     #@inbounds for i in eachindex(lev)
@@ -75,8 +73,7 @@ function predict(object::Protoyclaplsr, X)
             res = getknn(object.Xproto, X; metric, k = kavg)
         end
     else
-        # Since nproto is low, a procedure is used to prevent singularity 
-        # when 'metric = :mah'  
+        # Since nproto is low: when 'metric = :mah', a procedure is used to prevent singularity   
         if metric == :mah
             Tproto = transf(object.fitm_emb, object.Xproto)
             Tnew = transf(object.fitm_emb, X)
@@ -93,8 +90,8 @@ function predict(object::Protoyclaplsr, X)
     # Compute the predictions
     listw = list(Vector{Q}, m)
     pred = zeros(Q, m, q)
-    #@inbounds for i = 1:m
-    Threads.@threads for i = 1:m   
+    #@inbounds for i in eachindex(listnn)   
+    Threads.@threads for i in eachindex(listnn)   
         s = listnn[i]
         w = winvs(res.d[i]; h, criw, squared)
         @. w[w < tolw] = tolw
