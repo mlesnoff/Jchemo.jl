@@ -55,10 +55,10 @@ ntest = nro(Xtest)
 ntot = ntrain + ntest
 (ntot = ntot, ntrain, ntest)
 
-# a) Replicated K-fold CV 
+## a) Replicated K-fold CV 
 K = 3 ; rep = 10
 segm = segmkf(ntrain, K; rep)
-# b) Replicated test-set validation
+## b) Replicated test-set validation
 #m = round(Int, ntrain / 3) ; rep = 30
 #segm = segmts(ntrain, m; rep)
 
@@ -69,7 +69,7 @@ rescv = gridcv(model, Xtrain, ytrain; segm, score = rmsep, nlv) ;
 @names rescv
 res = rescv.res 
 plotgrid(res.nlv, res.y1; step = 2, xlabel = "Nb. LVs", ylabel = "RMSEP-CV").f
-u = first(findall(res.y1 .== minimum(res.y1))) 
+u = findall(res.y1 .== minimum(res.y1))[1] 
 res[u, :]
 model = plskern(; nlv = res.nlv[u])
 fit!(model, Xtrain, ytrain)
@@ -78,7 +78,7 @@ pred = predict(model, Xtest).pred
 plotxy(pred, ytest; color = (:red, .5), bisect = true, xlabel = "Prediction", 
     ylabel = "Observed").f    
 
-# Example of plot showing replications
+## Example of plot showing replications
 res_rep = rescv.res_rep
 f, ax = plotgrid(res.nlv, res.y1; step = 2, xlabel = "Nb. LVs", ylabel = "RMSEP-CV")
 for i = 1:rep, j = 1:K
@@ -88,13 +88,13 @@ end
 lines!(ax, res.nlv, res.y1; color = :red, linewidth = 1)
 f
 
-# Adding pars 
+## Adding pars 
 pars = mpar(scalx = [:none; :std])
-rescv = gridcv(model, Xtrain, ytrain; segm, score = rmsep, pars, nlv) ;
+rescv = gridcv(model, Xtrain, ytrain; segm,  score = rmsep, pars, nlv) ;
 res = rescv.res 
-typ = string.(res.scalx)
+typ = res.scalx
 plotgrid(res.nlv, res.y1, typ; step = 2, xlabel = "Nb. LVs", ylabel = "RMSEP-CV").f
-u = first(findall(res.y1 .== minimum(res.y1))) 
+u = findall(res.y1 .== minimum(res.y1))[1] 
 res[u, :]
 model = plskern(nlv = res.nlv[u], scalx = res.scalx[u])
 fit!(model, Xtrain, ytrain)
@@ -110,7 +110,7 @@ rescv = gridcv(model, Xtrain, ytrain; segm, score = rmsep, lb) ;
 res = rescv.res 
 loglb = log.(10, res.lb)
 plotgrid(loglb, res.y1; step = 2, xlabel = "log(lambda)", ylabel = "RMSEP-CV").f
-u = first(findall(res.y1 .== minimum(res.y1))) 
+u = findall(res.y1 .== minimum(res.y1))[1] 
 res[u, :]
 model = rr(lb = res.lb[u])
 fit!(model, Xtrain, ytrain)
@@ -119,14 +119,14 @@ pred = predict(model, Xtest).pred
 plotxy(pred, ytest; color = (:red, .5), bisect = true, xlabel = "Prediction", 
     ylabel = "Observed").f     
     
-# Adding pars 
+## Adding pars 
 pars = mpar(scalx = [:none; :std])
 rescv = gridcv(model, Xtrain, ytrain; segm, score = rmsep, pars, lb) ;
 res = rescv.res 
 loglb = log.(10, res.lb)
 typ = string.(res.scalx)
 plotgrid(loglb, res.y1, typ; step = 2, xlabel = "log(lambda)", ylabel = "RMSEP-CV").f
-u = first(findall(res.y1 .== minimum(res.y1))) 
+u = findall(res.y1 .== minimum(res.y1))[1] 
 res[u, :]
 model = rr(lb = res.lb[u], scalx = res.scalx[u])
 fit!(model, Xtrain, ytrain)
@@ -140,12 +140,12 @@ model = kplsr()
 nlv = 0:30
 gamma = (10).^(-5:1.:5)
 pars = mpar(gamma = gamma)
-rescv = gridcv(model, Xtrain, ytrain; segm, score = rmsep, pars, nlv) ;
+rescv = gridcv(model, Xtrain, ytrain; segm,  score = rmsep, pars, nlv) ;
 res = rescv.res 
 lgamma = round.(log.(10, res.gamma), digits = 1)
 plotgrid(res.nlv, res.y1, lgamma; step = 2, xlabel = "Nb. LVs",  ylabel = "RMSEP-CV", 
     leg_title = "Log(gamma)").f
-u = first(findall(res.y1 .== minimum(res.y1))) 
+u = findall(res.y1 .== minimum(res.y1))[1] 
 res[u, :]
 model = kplsr(nlv = res.nlv[u], gamma = res.gamma[u])
 fit!(model, Xtrain, ytrain)
@@ -163,7 +163,7 @@ length(pars[1])
 model = knnr()
 rescv = gridcv(model, Xtrain, ytrain; segm, score = rmsep, pars, verbose = true) ;
 res = rescv.res 
-u = first(findall(res.y1 .== minimum(res.y1))) 
+u = findall(res.y1 .== minimum(res.y1))[1] 
 res[u, :]
 model = knnr(nlvdis = res.nlvdis[u], metric = res.metric[u], h = res.h[u], k = res.k[u])
 fit!(model, Xtrain, ytrain)
@@ -174,7 +174,7 @@ plotxy(pred, ytest; color = (:red, .5), bisect = true, xlabel = "Prediction",
 
 ####---- Lwplsr 
 nlvdis = 15 ; metric = [:mah]
-h = [1, 2, 5] ; k = [50, 75, 100] 
+h = [1, 2, 5] ; k = [50, 75, 100]  
 pars = mpar(nlvdis = nlvdis, metric = metric, h = h, k = k)
 length(pars[1]) 
 nlv = 0:20
@@ -183,7 +183,7 @@ rescv = gridcv(model, Xtrain, ytrain; segm, score = rmsep, pars, nlv, verbose = 
 res = rescv.res 
 group = string.("h=", res.h, " k=", res.k)
 plotgrid(res.nlv, res.y1, group; xlabel = "Nb. LVs", ylabel = "RMSEP-CV").f
-u = first(findall(res.y1 .== minimum(res.y1))) 
+u = findall(res.y1 .== minimum(res.y1))[1] 
 res[u, :]
 model = lwplsr(nlvdis = res.nlvdis[u], metric = res.metric[u], h = res.h[u], k = res.k[u], 
     nlv = res.nlv[u])
@@ -202,7 +202,7 @@ length(pars[1])
 model = lwplsravg()
 rescv = gridcv(model, Xtrain, ytrain; segm, score = rmsep, pars, verbose = true) ;
 res = rescv.res 
-u = first(findall(res.y1 .== minimum(res.y1))) 
+u = findall(res.y1 .== minimum(res.y1))[1] 
 res[u, :]
 model = lwplsravg(nlvdis = res.nlvdis[u], metric = res.metric[u], h = res.h[u], k = res.k[u], 
   nlv = res.nlv[u])
@@ -221,11 +221,11 @@ model = mbplsr()
 bscal = [:none, :frob]
 pars = mpar(bscal = bscal) 
 nlv = 0:30
-rescv = gridcv(model, Xbltrain, ytrain; segm, score = rmsep, pars, nlv) ;
+rescv = gridcv(model, Xbltrain, ytrain; segm,  score = rmsep, pars, nlv) ;
 res = rescv.res 
 group = res.bscal 
 plotgrid(res.nlv, res.y1, group; step = 2, xlabel = "Nb. LVs", ylabel = "RMSEP-CV").f
-u = first(findall(res.y1 .== minimum(res.y1))) 
+u = findall(res.y1 .== minimum(res.y1))[1] 
 res[u, :]
 model = mbplsr(bscal = res.bscal[u], nlv = res.nlv[u])
 fit!(model, Xbltrain, ytrain)
@@ -234,57 +234,56 @@ pred = predict(model, Xbltest).pred
 plotxy(pred, ytest; color = (:red, .5), bisect = true, xlabel = "Prediction", 
     ylabel = "Observed").f   
     
-# Pipelines
+## Pipelines
 
 ####-- Pipeline Snv :> Savgol :> Plsr   (Only the last model is tuned)
-# model1
-model1 = snv(scalx = :none)
-# model2 
+## model1
+model1 = snv(scal = :none)
+## model2 
 npoint = 5 ; deriv = 0 ; degree = 2
 model2 = savgol(; npoint, deriv, degree)
-# model3
+## model3
 nlv = 0:30
 model3 = plskern()
-# Pipeline
+## Pipeline
 model = pip(model1, model2, model3)
 segm = segmkf(ntrain, 3; rep = 2)
 res = gridcv(model, Xtrain, ytrain; segm, score = rmsep, nlv).res ;
 @head res
 plotgrid(res.nlv, res.y1; step = 2, xlabel = "Nb. LVs", ylabel = "RMSEP").f
-u = first(findall(res.y1 .== minimum(res.y1))) 
+u = findall(res.y1 .== minimum(res.y1))[1] 
 res[u, :]
 model3 = plskern(nlv = res.nlv[u])
 model = pip(model1, model2, model3)
 fit!(model, Xtrain, ytrain)
 res = predict(model, Xtest) ; 
 @head res.pred 
-rmsep(res.pred, ytest)
+@show rmsep(res.pred, ytest)
 plotxy(res.pred, ytest; color = (:red, .5), bisect = true, xlabel = "Prediction",
       ylabel = "Observed").f
 
 ####-- Pipeline Pca :> Svmr   (Only the last model is tuned)
-# model1
+## model1
 nlv = 15 ; scalx = :std
 model1 = pcasvd(; nlv, scalx)
-# model2
+## model2
 kern = [:rbf]
-gamma = (10).^(-5:1.:5)
-cost = (10).^(1:3)
-epsilon = [.1, .2, .5]
-pars = mpar(kern = kern, gamma = gamma, cost = cost, epsilon = epsilon)
+gamma = (10).^(-5:.5:5)
+pars = mpar(kern = kern, gamma = gamma) 
 model2 = svmr()
-# Pipeline
+## Pipeline
 model = pip(model1, model2)
 res = gridcv(model, Xtrain, ytrain; segm, score = rmsep, pars, verbose = true).res ;
-u = first(findall(res.y1 .== minimum(res.y1))) 
+u = findall(res.y1 .== minimum(res.y1))[1] 
 res[u, :]
-model2 = svmr(kern = res.kern[u], gamma = res.gamma[u], cost = res.cost[u], epsilon = res.epsilon[u])
+model2 = svmr(kern = res.kern[u], gamma = res.gamma[u])
 model = pip(model1, model2) 
 fit!(model, Xtrain, ytrain)
 res = predict(model, Xtest) ; 
 @head res.pred 
-rmsep(res.pred, ytest)
-plotxy(res.pred, ytest; color = (:red, .5), bisect = true, xlabel = "Prediction", ylabel = "Observed").f
+@show rmsep(res.pred, ytest)
+plotxy(res.pred, ytest; color = (:red, .5), bisect = true, xlabel = "Prediction", 
+    ylabel = "Observed").f
 
 ####### Discrimination
 
@@ -306,10 +305,10 @@ ntest = nro(Xtest)
 ntot = ntrain + ntest
 (ntot = ntot, ntrain, ntest)
 
-# a) Replicated K-fold CV 
+## a) Replicated K-fold CV 
 K = 3 ; rep = 10
 segm = segmkf(ntrain, K; rep)
-# b) Replicated test-set validation
+## b) Replicated test-set validation
 #m = round(Int, ntrain / 3) ; rep = 30
 #segm = segmts(ntrain, m; rep)
 
@@ -319,9 +318,9 @@ nlv = 1:30
 pars = mpar(scalx = [:none; :std])
 rescv = gridcv(model, Xtrain, ytrain; segm, score = errp, pars, nlv)
 res = rescv.res
-typ = string.(res.scalx)
+typ = res.scalx
 plotgrid(res.nlv, res.y1, typ; step = 2, xlabel = "Nb. LVs", ylabel = "ERR").f
-u = first(findall(res.y1 .== minimum(res.y1))) 
+u = findall(res.y1 .== minimum(res.y1))[1] 
 res[u, :]
 model = plslda(nlv = res.nlv[u], scalx = res.scalx[u])
 fit!(model, Xtrain, ytrain)
@@ -329,7 +328,7 @@ pred = predict(model, Xtest).pred
 @show errp(pred, ytest)
 conf(pred, ytest).pct
 
-# Computation of the confusion matrix within CV (average over the replications), for the best model 
+## Computation of the confusion matrix within CV (average over the replications), for the best model 
 matpred = Vector{Matrix{String}}(undef, rep * K)
 k = 1
 for i = 1:rep
@@ -345,7 +344,6 @@ for i = 1:rep
 end
 respred = reduce(vcat, matpred)
 conf(respred[:, 1], respred[:, 2]).pct
-
 ```
 """
 function  gridcv(model, X, Y; segm::Vector{Vector{Vector{Int64}}}, 

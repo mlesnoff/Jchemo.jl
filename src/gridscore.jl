@@ -241,7 +241,7 @@ model = pip(model1, model2, model3)
 fit!(model, Xtrain, ytrain)
 res = predict(model, Xtest) ; 
 @head res.pred 
-rmsep(res.pred, ytest)
+@show rmsep(res.pred, ytest)
 plotxy(res.pred, ytest; color = (:red, .5), bisect = true, xlabel = "Prediction",
       ylabel = "Observed").f
 
@@ -264,7 +264,7 @@ model = pip(model1, model2)
 fit!(model, Xtrain, ytrain)
 res = predict(model, Xtest) ; 
 @head res.pred 
-rmsep(res.pred, ytest)
+@show rmsep(res.pred, ytest)
 plotxy(res.pred, ytest; color = (:red, .5), bisect = true, xlabel = "Prediction", ylabel = "Observed").f
 
 ####### Discrimination
