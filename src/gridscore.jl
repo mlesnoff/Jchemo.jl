@@ -159,7 +159,7 @@ plotxy(vec(pred), ytest; color = (:red, .5), bisect = true, xlabel = "Prediction
 
 ####---- Lwplsr 
 nlvdis = 15 ; metric = [:mah]
-h = [1, 2, 5] ; k = [50, 75, 100] 
+h = [1., 2, 5] ; k = [50, 75, 100] 
 pars = mpar(nlvdis = nlvdis, metric = metric, h = h, k = k)
 length(pars[1]) 
 nlv = 0:20
@@ -179,7 +179,7 @@ plotxy(vec(pred), ytest; color = (:red, .5), bisect = true, xlabel = "Prediction
 
 ####---- LwplsrAvg 
 nlvdis = 15 ; metric = [:mah]
-h = [1, 2, 5] ; k = [50, 75, 100] 
+h = [1., 2, 5] ; k = [50, 75, 100] 
 nlv = [0:20, 5:20] 
 pars = mpar(nlvdis = nlvdis, metric = metric, h = h, k = k, nlv = nlv)
 length(pars[1]) 
@@ -246,20 +246,22 @@ plotxy(res.pred, ytest; color = (:red, .5), bisect = true, xlabel = "Prediction"
       ylabel = "Observed").f
 
 ####-- Pipeline Pca :> Svmr   (Only the last model is tuned)
-## model1
+# model1
 nlv = 15 ; scalx = :std
 model1 = pcasvd(; nlv, scalx)
-## model2
+# model2
 kern = [:rbf]
 gamma = (10).^(-5:1.:5)
-pars = mpar(kern = kern, gamma = gamma)
+cost = (10).^(1:3)
+epsilon = [.1, .2, .5]
+pars = mpar(kern = kern, gamma = gamma, cost = cost, epsilon = epsilon)
 model2 = svmr()
-## Pipeline
+# Pipeline
 model = pip(model1, model2)
 res = gridscore(model, Xcal, ycal, Xval, yval; score = rmsep, pars, verbose = true)
 u = findall(res.y1 .== minimum(res.y1))[1] 
 res[u, :]
-model2 = svmr(; kern = res.kern[u], gamma = res.gamma[u])
+model2 = svmr(kern = res.kern[u], gamma = res.gamma[u], cost = res.cost[u], epsilon = res.epsilon[u])
 model = pip(model1, model2) 
 fit!(model, Xtrain, ytrain)
 res = predict(model, Xtest) ; 
