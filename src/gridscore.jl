@@ -56,7 +56,7 @@ ntrain = nro(Xtrain)
 ntest = nro(Xtest)
 ntot = ntrain + ntest
 (ntot = ntot, ntrain, ntest)
-# Train ==> Cal + Val 
+## Train ==> Cal + Val 
 nval = round(Int, .3 * ntrain)
 s = samprand(ntrain, nval; seed = 1234)
 Xcal = Xtrain[s.train, :]
@@ -69,7 +69,7 @@ model = plskern()
 nlv = 0:30
 res = gridscore(model, Xcal, ycal, Xval, yval; score = rmsep, nlv)
 plotgrid(res.nlv, res.y1; step = 2, xlabel = "Nb. LVs", ylabel = "RMSEP").f
-u = first(findall(res.y1 .== minimum(res.y1))) 
+u = findall(res.y1 .== minimum(res.y1))[1] 
 res[u, :]
 model = plskern(nlv = res.nlv[u])
 fit!(model, Xtrain, ytrain)
@@ -78,12 +78,12 @@ pred = predict(model, Xtest).pred
 plotxy(vec(pred), ytest; color = (:red, .5), bisect = true, xlabel = "Prediction", 
     ylabel = "Observed").f    
 
-# Adding pars 
+## Adding pars 
 pars = mpar(scalx = [:none; :std])
 res = gridscore(model, Xcal, ycal, Xval, yval; score = rmsep, pars, nlv)
-typ = string.(res.scalx)
+typ = res.scalx 
 plotgrid(res.nlv, res.y1, typ; step = 2, xlabel = "Nb. LVs", ylabel = "RMSEP").f
-u = first(findall(res.y1 .== minimum(res.y1))) 
+u = findall(res.y1 .== minimum(res.y1))[1] 
 res[u, :]
 model = plskern(nlv = res.nlv[u], scalx = res.scalx[u])
 fit!(model, Xtrain, ytrain)
@@ -98,7 +98,7 @@ model = rr()
 res = gridscore(model, Xcal, ycal, Xval, yval; score = rmsep, lb)
 loglb = log.(10, res.lb)
 plotgrid(loglb, res.y1; step = 2, xlabel = "log(lambda)", ylabel = "RMSEP").f
-u = first(findall(res.y1 .== minimum(res.y1))) 
+u = findall(res.y1 .== minimum(res.y1))[1] 
 res[u, :]
 model = rr(lb = res.lb[u])
 fit!(model, Xtrain, ytrain)
@@ -107,13 +107,13 @@ pred = predict(model, Xtest).pred
 plotxy(vec(pred), ytest; color = (:red, .5), bisect = true, xlabel = "Prediction", 
     ylabel = "Observed").f    
     
-# Adding pars 
+## Adding pars 
 pars = mpar(scalx = [:none; :std])
 res = gridscore(model, Xcal, ycal, Xval, yval; score = rmsep, pars, lb)
 loglb = log.(10, res.lb)
 typ = string.(res.scalx)
 plotgrid(loglb, res.y1, typ; step = 2, xlabel = "log(lambda)", ylabel = "RMSEP").f
-u = first(findall(res.y1 .== minimum(res.y1))) 
+u = findall(res.y1 .== minimum(res.y1))[1] 
 res[u, :]
 model = rr(lb = res.lb[u], scalx = res.scalx[u])
 fit!(model, Xtrain, ytrain)
@@ -131,7 +131,7 @@ res = gridscore(model, Xcal, ycal, Xval, yval; score = rmsep, pars, nlv)
 lgamma = round.(log.(10, res.gamma), digits = 1)
 plotgrid(res.nlv, res.y1, lgamma; step = 2, xlabel = "Nb. LVs", ylabel = "RMSEP",
     leg_title = "Log(gamma)").f
-u = first(findall(res.y1 .== minimum(res.y1))) 
+u = findall(res.y1 .== minimum(res.y1))[1] 
 res[u, :]
 model = kplsr(nlv = res.nlv[u], gamma = res.gamma[u])
 fit!(model, Xtrain, ytrain)
@@ -148,7 +148,7 @@ pars = mpar(nlvdis = nlvdis, metric = metric, h = h, k = k)
 length(pars[1]) 
 model = knnr()
 res = gridscore(model, Xcal, ycal, Xval, yval; score = rmsep, pars, verbose = true)
-u = first(findall(res.y1 .== minimum(res.y1))) 
+u = findall(res.y1 .== minimum(res.y1))[1] 
 res[u, :]
 model = knnr(nlvdis = res.nlvdis[u], metric = res.metric[u], h = res.h[u], k = res.k[u])
 fit!(model, Xtrain, ytrain)
@@ -167,7 +167,7 @@ model = lwplsr()
 res = gridscore(model, Xcal, ycal, Xval, yval; score = rmsep, pars, nlv, verbose = true)
 group = string.("h=", res.h, " k=", res.k)
 plotgrid(res.nlv, res.y1, group; xlabel = "Nb. LVs", ylabel = "RMSEP").f
-u = first(findall(res.y1 .== minimum(res.y1))) 
+u = findall(res.y1 .== minimum(res.y1))[1] 
 res[u, :]
 model = lwplsr(nlvdis = res.nlvdis[u], metric = res.metric[u], h = res.h[u], 
     k = res.k[u], nlv = res.nlv[u])
@@ -185,7 +185,7 @@ pars = mpar(nlvdis = nlvdis, metric = metric, h = h, k = k, nlv = nlv)
 length(pars[1]) 
 model = lwplsravg()
 res = gridscore(model, Xcal, ycal, Xval, yval; score = rmsep, pars, verbose = true)
-u = first(findall(res.y1 .== minimum(res.y1))) 
+u = findall(res.y1 .== minimum(res.y1))[1] 
 res[u, :]
 model = lwplsravg(nlvdis = res.nlvdis[u], metric = res.metric[u], h = res.h[u], 
     k = res.k[u], nlv = res.nlv[u])
@@ -209,32 +209,32 @@ nlv = 0:30
 res = gridscore(model, Xblcal, ycal, Xblval, yval; score = rmsep, pars, nlv)
 group = res.bscal 
 plotgrid(res.nlv, res.y1, group; step = 2, xlabel = "Nb. LVs", ylabel = "RMSEP").f
-u = first(findall(res.y1 .== minimum(res.y1))) 
+u = findall(res.y1 .== minimum(res.y1))[1] 
 res[u, :]
 model = mbplsr(bscal = res.bscal[u], nlv = res.nlv[u])
 fit!(model, Xbltrain, ytrain)
 pred = predict(model, Xbltest).pred
 @show rmsep(pred, ytest)
 plotxy(vec(pred), ytest; color = (:red, .5), bisect = true, xlabel = "Prediction", 
-    ylabel = "Observed").f    
+    ylabel = "Observed").f  
 
-# Pipelines
+## Pipelines
 
 ####-- Pipeline Snv :> Savgol :> Plsr   (Only the last model is tuned)
-# model1
-model1 = snv(scalx = :none)
-# model2 
+## model1
+model1 = snv(scal = :none)
+## model2 
 npoint = 5 ; deriv = 0 ; degree = 2
 model2 = savgol(; npoint, deriv, degree)
-# model3
+## model3
 nlv = 0:30
 model3 = plskern()
-# Pipeline
+## Pipeline
 model = pip(model1, model2, model3)
 res = gridscore(model, Xcal, ycal, Xval, yval; score = rmsep, nlv) ;
 @head res
 plotgrid(res.nlv, res.y1; step = 2, xlabel = "Nb. LVs", ylabel = "RMSEP").f
-u = first(findall(res.y1 .== minimum(res.y1))) 
+u = findall(res.y1 .== minimum(res.y1))[1] 
 res[u, :]
 model3 = plskern(nlv = res.nlv[u])
 model = pip(model1, model2, model3)
@@ -246,22 +246,20 @@ plotxy(res.pred, ytest; color = (:red, .5), bisect = true, xlabel = "Prediction"
       ylabel = "Observed").f
 
 ####-- Pipeline Pca :> Svmr   (Only the last model is tuned)
-# model1
+## model1
 nlv = 15 ; scalx = :std
 model1 = pcasvd(; nlv, scalx)
-# model2
+## model2
 kern = [:rbf]
 gamma = (10).^(-5:1.:5)
-cost = (10).^(1:3)
-epsilon = [.1, .2, .5]
-pars = mpar(kern = kern, gamma = gamma, cost = cost, epsilon = epsilon)
+pars = mpar(kern = kern, gamma = gamma)
 model2 = svmr()
-# Pipeline
+## Pipeline
 model = pip(model1, model2)
 res = gridscore(model, Xcal, ycal, Xval, yval; score = rmsep, pars, verbose = true)
-u = first(findall(res.y1 .== minimum(res.y1))) 
+u = findall(res.y1 .== minimum(res.y1))[1] 
 res[u, :]
-model2 = svmr(kern = res.kern[u], gamma = res.gamma[u], cost = res.cost[u], epsilon = res.epsilon[u])
+model2 = svmr(; kern = res.kern[u], gamma = res.gamma[u])
 model = pip(model1, model2) 
 fit!(model, Xtrain, ytrain)
 res = predict(model, Xtest) ; 
@@ -289,9 +287,9 @@ ntrain = nro(Xtrain)
 ntest = nro(Xtest)
 ntot = ntrain + ntest
 (ntot = ntot, ntrain, ntest)
-# Train ==> Cal + Val 
+## Train ==> Cal + Val 
 nval = round(Int, .3 * ntrain)
-s = samprand(ntrain, nval; seed = 1234)
+s = samprand(ntrain, nval)
 Xcal = Xtrain[s.train, :]
 ycal = ytrain[s.train]
 Xval = Xtrain[s.test, :]
@@ -306,9 +304,9 @@ pars = mpar(prior = prior, scalx = scalx)
 res = gridscore(model, Xcal, ycal, Xval, yval; score = errp, pars, nlv)
 typ = string.(res.prior, "-", res.scalx)
 plotgrid(res.nlv, res.y1, typ; step = 2, xlabel = "Nb. LVs", ylabel = "RMSEP").f
-u = first(findall(res.y1 .== minimum(res.y1))) 
+u = findall(res.y1 .== minimum(res.y1))[1] 
 res[u, :]
-model = plslda(nlv = res.nlv[u], prior = res.prior[u])
+model = plslda(nlv = res.nlv[u], prior = res.prior[u], scalx = res.scalx[u])
 fit!(model, Xtrain, ytrain)
 pred = predict(model, Xtest).pred
 @show errp(pred, ytest)
