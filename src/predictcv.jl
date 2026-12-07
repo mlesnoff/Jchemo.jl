@@ -8,10 +8,9 @@ Keyword arguments:
 * `segm` : Segments of observations used for the CV (output of functions [`segmts`](@ref), [`segmkf`](@ref), etc.).
 * `score` : Function computing the prediction score (e.g., `rmsep`).
 
-Outputs (data and predictions) are returned per CV replication and segment. 
-The score is computed as in `gridcv` for the same model and segments, 
-but using the predictions from `predictcv`. This allows to check that the same score 
-is obtained with both functions. 
+Outputs (data and predictions) are returned per CV replication and segment. The score is computed
+as in `gridcv` for the same model and segments, but using the predictions from `predictcv`. This allows 
+to check that the same score is obtained with both functions. 
 
 # Examples
 ```julia
@@ -44,10 +43,10 @@ pars = mpar(scalx = [:std])
 rescv = gridcv(model, Xtrain, ytrain; segm, score = rmsep, pars, nlv = 0:10)
 res = rescv.res
 plotgrid(res.nlv, res.y1; step = 2, xlabel = "Nb. LVs", ylabel = "RMSEP").f
-u = first(findall(res.y1 .== minimum(res.y1))) 
+u = findall(res.y1 .== minimum(res.y1))[1] 
 res[u, :]  # best model
 
-# Within-CV predictions for the best model
+## Within-CV predictions for the best model
 model = plskern(nlv = res.nlv[u], scalx = res.scalx[u])
 respred = predictcv(model, Xtrain, ytrain; segm, score = rmsep) ; 
 @names respred
@@ -56,7 +55,7 @@ maty = respred.maty
 respred.scor  # score computed as in gridcv 
 
 plotxy(matpred.y1, maty.y1; bisect = true,  color = (:red, .3), xlabel = "Prediction", 
-    ylabel = "Observed").f   
+    ylabel = "Observed").f 
 ```
 """
 predictcv = function(model, X, Y; segm::Vector{Vector{Vector{Int64}}}, score::Function)
