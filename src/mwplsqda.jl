@@ -93,7 +93,7 @@ mwplsqda(; kwargs...) = JchemoModel(mwplsqda, nothing, kwargs)
 
 function mwplsqda(X, y, group::Union{Nothing, Vector{String}} = nothing; kwargs...)
     X = ensure_mat(X)
-    y = vec(y)
+    y = ensure_vec(y)
     weights = pweight(ones(eltype(X), nro(X)))
     mwplsqda(X, y, weights, group; kwargs...)
 end

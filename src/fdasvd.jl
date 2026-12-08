@@ -24,17 +24,17 @@ fdasvd(; kwargs...) = JchemoModel(fdasvd, nothing, kwargs)
 
 function fdasvd(X, y; kwargs...)
     X = ensure_mat(X)
-    y = vec(y)
+    y = ensure_vec(y)
     Q = eltype(X)
     prior = recovkw(ParFda{Q}, kwargs).par.prior
     weights = pweightcla(Q, y; prior)
     fdasvd(X, y, weights; kwargs...)
 end
 
-fdasvd(X::Matrix{Q}, y::Vector{String}, weights::ProbabilityWeights{Q}; 
+fdasvd(X::AbstractMatrix{Q}, y::AbstractVector{String}, weights::ProbabilityWeights{Q}; 
     kwargs...) where {Q<:Float} = fdasvd!(copy(ensure_mat(X)), y, weights; kwargs...)
 
-function fdasvd!(X::Matrix{Q}, y::Vector{String}, weights::ProbabilityWeights{Q}; kwargs...) where {Q<:Float}
+function fdasvd!(X::AbstractMatrix{Q}, y::AbstractVector{String}, weights::ProbabilityWeights{Q}; kwargs...) where {Q<:Float}
     par = recovkw(ParFda{Q}, kwargs).par
     @assert par.lb >= 0 "Argument 'lb' must ∈ [0, Inf[."
     n, p = size(X)

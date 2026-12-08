@@ -98,7 +98,7 @@ plsrda(; kwargs...) = JchemoModel(plsrda, nothing, kwargs)
 
 function plsrda(X, y; kwargs...)
     X = ensure_mat(X)
-    y = vec(y)
+    y = ensure_vec(y)
     Q = eltype(X)
     prior = recovkw(ParPlsda{Q}, kwargs).par.prior
     weights = pweightcla(Q, y; prior)

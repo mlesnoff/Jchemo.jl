@@ -66,7 +66,7 @@ kdeda(; kwargs...) = JchemoModel(kdeda, nothing, kwargs)
 
 function kdeda(X, y; kwargs...)
     X = ensure_mat(X)
-    y = vec(y)
+    y = ensure_vec(y)
     Q = eltype(X)
     prior = recovkw(ParKdeda{Q}, kwargs).par.prior
     weights = pweightcla(Q, y; prior)

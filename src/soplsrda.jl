@@ -1,7 +1,7 @@
 """
     soplsrda(; kwargs...)
     soplsrda(Xbl, y; kwargs...)
-    soplsrda(Xbl::Vector{Matrix{Q}}, y::Vector{String}, weights::ProbabilityWeights{Q}; 
+    soplsrda(Xbl::Vector{AbstractMatrix{Q}}, y::AbstractVector{String}, weights::ProbabilityWeights{Q}; 
         kwargs...) where {Q<:Float}
 Discrimination by multiblock sequentially orthorgonalized PLSR (SOPLSR-DA).
 * `Xbl` : List of blocks (vector of matrices) of X-data. For instance, output of function `mblock` from data (n, p).  
@@ -75,14 +75,14 @@ soplsrda(; kwargs...) = JchemoModel(soplsrda, nothing, kwargs)
 
 function soplsrda(Xbl, y; kwargs...)
     Xbl = ensure_mat.(Xbl)
-    y = vec(y)
+    y = ensure_vec(y)
     Q = eltype(Xbl[1])
     prior = recovkw(ParSoplsda{Q}, kwargs).par.prior
     weights = pweightcla(Q, y; prior)
     soplsrda(Xbl, y, weights; kwargs...)
 end
 
-function soplsrda(Xbl::Vector{Matrix{Q}}, y::Vector{String}, weights::ProbabilityWeights{Q}; 
+function soplsrda(Xbl::Vector{AbstractMatrix{Q}}, y::AbstractVector{String}, weights::ProbabilityWeights{Q}; 
         kwargs...) where {Q<:Float}
     par = recovkw(ParSoplsda{Q}, kwargs).par
     res = dummy(Q, y)

@@ -1,8 +1,8 @@
 """
     fda(; kwargs...)
     fda(X, y; kwargs...)
-    fda(X::Matrix{Q}, y::Vector{String}, weights::ProbabilityWeights{Q}; kwargs...) where {Q<:Float}
-    fda!(X::Matrix{Q}, y::Vector{String}, weights::ProbabilityWeights{Q}; kwargs...) where {Q<:Float}
+    fda(X::AbstractMatrix{Q}, y::AbstractVector{String}, weights::ProbabilityWeights{Q}; kwargs...) where {Q<:Float}
+    fda!(X::AbstractMatrix{Q}, y::AbstractVector{String}, weights::ProbabilityWeights{Q}; kwargs...) where {Q<:Float}
 Factorial discriminant analysis (FDA).
 * `X` : X-data (n, p).
 * `y` : y-data (n) (class membership).
@@ -95,17 +95,17 @@ fda(; kwargs...) = JchemoModel(fda, nothing, kwargs)
 
 function fda(X, y; kwargs...)
     X = ensure_mat(X)
-    y = vec(y)
+    y = ensure_vec(y)
     Q = eltype(X)
     prior = recovkw(ParFda{Q}, kwargs).par.prior
     weights = pweightcla(Q, y; prior)
     fda(X, y, weights; kwargs...)
 end
 
-fda(X::Matrix{Q}, y::Vector{String}, weights::ProbabilityWeights{Q}; 
+fda(X::AbstractMatrix{Q}, y::AbstractVector{String}, weights::ProbabilityWeights{Q}; 
     kwargs...) where {Q<:Float} = fda!(copy(ensure_mat(X)), y, weights; kwargs...)
 
-function fda!(X::Matrix{Q}, y::Vector{String}, weights::ProbabilityWeights{Q}; kwargs...) where {Q<:Float}
+function fda!(X::AbstractMatrix{Q}, y::AbstractVector{String}, weights::ProbabilityWeights{Q}; kwargs...) where {Q<:Float}
     par = recovkw(ParFda{Q}, kwargs).par
     @assert par.lb >= 0 "Argument 'lb' must ∈ [0, Inf[."
     n, p = size(X)

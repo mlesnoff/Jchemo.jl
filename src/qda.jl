@@ -85,7 +85,7 @@ qda(; kwargs...) = JchemoModel(qda, nothing, kwargs)
 
 function qda(X, y; kwargs...)
     X = ensure_mat(X)
-    y = vec(y)
+    y = ensure_vec(y)
     Q = eltype(X)
     prior = recovkw(ParQda{Q}, kwargs).par.prior
     weights = pweightcla(Q, y; prior)

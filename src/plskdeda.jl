@@ -1,7 +1,7 @@
 """
     plskdeda(; kwargs...)
     plskdeda(X, y; kwargs...)
-    plskdeda(X::Matrix{Q}, y::Vector{String}, weights::ProbabilityWeights{Q}; kwargs...) where {Q<:Float}
+    plskdeda(X::AbstractMatrix{Q}, y::AbstractVector{String}, weights::ProbabilityWeights{Q}; kwargs...) where {Q<:Float}
 KDEDA on PLS latent variables (PLS-KDEDA).
 * `X` : X-data (n, p).
 * `y` : Univariate class membership (n). Must be a `Vector{String}`.
@@ -77,14 +77,14 @@ plskdeda(; kwargs...) = JchemoModel(plskdeda, nothing, kwargs)
 
 function plskdeda(X, y; kwargs...)
     X = ensure_mat(X)
-    y = vec(y)
+    y = ensure_vec(y)
     Q = eltype(X)
     prior = recovkw(ParPlskdeda{Q}, kwargs).par.prior
     weights = pweightcla(Q, y; prior)
     plskdeda(X, y, weights; kwargs...)
 end
 
-function plskdeda(X::Matrix{Q}, y::Vector{String}, weights::ProbabilityWeights{Q}; kwargs...) where {Q<:Float}
+function plskdeda(X::AbstractMatrix{Q}, y::AbstractVector{String}, weights::ProbabilityWeights{Q}; kwargs...) where {Q<:Float}
     par = recovkw(ParPlskdeda{Q}, kwargs).par
     @assert par.nlv >= 1 "Argument 'nlv' must be in >= 1"   
     res = dummy(Q, y)

@@ -65,7 +65,7 @@ treer(; kwargs...) = JchemoModel(treer, nothing, kwargs)
 
 function treer(X, y; kwargs...) 
     X = ensure_mat(X)
-    y = vec(y)
+    y = ensure_vec(y)
     p = nco(X)    
     Q = eltype(X)
     par = recovkw(ParTree{Q}, kwargs).par

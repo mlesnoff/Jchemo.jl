@@ -33,7 +33,7 @@ plotconf(res; cnt = false, ptext = false).f
 """
 function conf(pred, y; digits = 1)
     pred = vec(pred)
-    y = vec(y)
+    y = ensure_vec(y)
     n = length(y)
     z = vcat(y, pred)
     lev = mlev(z) 

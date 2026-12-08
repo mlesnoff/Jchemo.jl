@@ -70,7 +70,7 @@ function plotxyz(x, y, z;
         size::Tuple{Int, Int} = (500, 300), color = nothing, perspectiveness::Q = .1, azimuth::Q = 1.275pi,
         xlabel = "", ylabel = "", zlabel = "", title = "", kwargs...) where {Q<:Float}
     x = vec(x)
-    y = vec(y)
+    y = ensure_vec(y)
     z = vec(z)
     f = Figure(; size)
     ax = Axis3(f[1, 1]; xlabel, ylabel, zlabel, title, perspectiveness, azimuth) 
@@ -85,7 +85,7 @@ function plotxyz(x, y, z, group;
         xlabel = "", ylabel = "", zlabel = "", title = "", 
         leg::Bool = true, leg_title = "Group", kwargs...) where {Q<:Float}
     x = vec(x)
-    y = vec(y)
+    y = ensure_vec(y)
     z = vec(z)
     lev = sort(unique(group))
     @assert isnothing(color) || (length(color) == length(lev)) "Argument 'color' must be 'nothing' or a vector of length equal to the nb. of group levels."

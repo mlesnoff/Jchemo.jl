@@ -1,7 +1,7 @@
 """
     soplskdeda(; kwargs...)
     soplskdeda(Xbl, y; kwargs...)
-    soplskdeda(Xbl::Vector{Matrix{Q}}, y::Vector{String}, weights::ProbabilityWeights{Q}; 
+    soplskdeda(Xbl::Vector{AbstractMatrix{Q}}, y::AbstractVector{String}, weights::ProbabilityWeights{Q}; 
         kwargs...) where {Q<:Float}
 KDEDA on SOPLS latent variables (SOPLS-KDEDA).
 * `Xbl` : List of blocks (vector of matrices) of X-data. For instance, output of function `mblock` from data (n, p).  
@@ -37,14 +37,14 @@ soplskdeda(; kwargs...) = JchemoModel(soplskdeda, nothing, kwargs)
 
 function soplskdeda(Xbl, y; kwargs...)
     Xbl = ensure_mat.(Xbl)
-    y = vec(y)
+    y = ensure_vec(y)
     Q = eltype(Xbl[1])
     prior = recovkw(ParSoplsqda{Q}, kwargs).par.prior
     weights = pweightcla(Q, y; prior)
     soplskdeda(Xbl, y, weights; kwargs...)
 end
 
-function soplskdeda(Xbl::Vector{Matrix{Q}}, y::Vector{String}, weights::ProbabilityWeights{Q}; 
+function soplskdeda(Xbl::Vector{AbstractMatrix{Q}}, y::AbstractVector{String}, weights::ProbabilityWeights{Q}; 
         kwargs...) where {Q<:Float}
     par = recovkw(ParSoplskdeda{Q}, kwargs).par
     res = dummy(Q, y)

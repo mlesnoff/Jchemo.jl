@@ -1,7 +1,7 @@
 """
     rrda(; kwargs...)
     rrda(X, y; kwargs...)
-    rrda(X::Matrix{Q}, y::Vector{String}, weights::ProbabilityWeights{Q}; kwargs...) where {Q<:Float}
+    rrda(X::AbstractMatrix{Q}, y::AbstractVector{String}, weights::ProbabilityWeights{Q}; kwargs...) where {Q<:Float}
 Discrimination by ridge regression (RR-DA).
 * `X` : X-data (n, p).
 * `y` : Univariate class membership (n). Must be a `Vector{String}`.
@@ -86,14 +86,14 @@ rrda(; kwargs...) = JchemoModel(rrda, nothing, kwargs)
 
 function rrda(X, y; kwargs...)
     X = ensure_mat(X)
-    y = vec(y)
+    y = ensure_vec(y)
     Q = eltype(X)
     prior = recovkw(ParRrda{Q}, kwargs).par.prior
     weights = pweightcla(Q, y; prior)
     rrda(X, y, weights; kwargs...)
 end
 
-function rrda(X::Matrix{Q}, y::Vector{String}, weights::ProbabilityWeights{Q}; kwargs...) where {Q<:Float}    
+function rrda(X::AbstractMatrix{Q}, y::AbstractVector{String}, weights::ProbabilityWeights{Q}; kwargs...) where {Q<:Float}    
     par = recovkw(ParRrda{Q}, kwargs).par
     res = dummy(Q, y)
     ni = tab(y).n 

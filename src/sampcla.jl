@@ -68,7 +68,7 @@ function sampcla(x::Vector{String}, k::Union{Int, Vector{Int}}, y = nothing; see
         if isnothing(y)
             s[i] = StatsBase.sample(MersenneTwister(seed), zs, k[i]; replace = false)
         else
-            y = vec(y)
+            y = ensure_vec(y)
             u = sampsys(y[zs], k[i]).test
             s[i] = zs[u]
         end

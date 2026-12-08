@@ -84,7 +84,7 @@ rfr(; kwargs...) = JchemoModel(rfr, nothing, kwargs)
 
 function rfr(X, y; kwargs...)
     X = ensure_mat(X)
-    y = vec(y)
+    y = ensure_vec(y)
     p = nco(X)    
     Q = eltype(X)
     par = recovkw(ParRf{Q}, kwargs).par

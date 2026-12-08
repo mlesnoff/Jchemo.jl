@@ -1,7 +1,7 @@
 """
     kplsqda(; kwargs...)
     kplsqda(X, y; kwargs...)
-    kplsqda(X::Matrix{Q}, y::Vector{String}, weights::ProbabilityWeights{Q}; kwargs...) where {Q<:Float}
+    kplsqda(X::AbstractMatrix{Q}, y::AbstractVector{String}, weights::ProbabilityWeights{Q}; kwargs...) where {Q<:Float}
 KPLS-QDA.
 * `X` : X-data (n, p).
 * `y` : Univariate class membership (n). Must be a `Vector{String}`.
@@ -26,14 +26,14 @@ kplsqda(; kwargs...) = JchemoModel(kplsqda, nothing, kwargs)
 
 function kplsqda(X, y; kwargs...)
     X = ensure_mat(X)
-    y = vec(y)
+    y = ensure_vec(y)
     Q = eltype(X)
     prior = recovkw(ParKplsqda{Q}, kwargs).par.prior
     weights = pweightcla(Q, y; prior)
     kplsqda(X, y, weights; kwargs...)
 end
 
-function kplsqda(X::Matrix{Q}, y::Vector{String}, weights::ProbabilityWeights{Q}; kwargs...) where {Q<:Float}
+function kplsqda(X::AbstractMatrix{Q}, y::AbstractVector{String}, weights::ProbabilityWeights{Q}; kwargs...) where {Q<:Float}
     par = recovkw(ParKplsqda{Q}, kwargs).par
     @assert par.nlv >= 1 "Argument 'nlv' must be in >= 1"   
     res = dummy(Q, y)

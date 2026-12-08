@@ -55,7 +55,7 @@ loessr(; kwargs...) = JchemoModel(loessr, nothing, kwargs)
 
 function loessr(X, y; kwargs...)
     X = ensure_mat(X)
-    y = vec(y)    
+    y = ensure_vec(y)    
     Q = eltype(X) 
     par = recovkw(ParLoessr{Q}, kwargs).par
     csx = cscale(X; centrx = :none, scalx = par.scalx)

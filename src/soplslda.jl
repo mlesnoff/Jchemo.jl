@@ -1,7 +1,7 @@
 """
     soplslda(; kwargs...)
     soplslda(Xbl, y; kwargs...)
-    soplslda(Xbl::Vector{Matrix{Q}}, y::Vector{String}, weights::ProbabilityWeights{Q}; 
+    soplslda(Xbl::Vector{AbstractMatrix{Q}}, y::AbstractVector{String}, weights::ProbabilityWeights{Q}; 
         kwargs...) where {Q<:Float}
 LDA on SOPLS latent variables (SOPLS-LDA).
 * `Xbl` : List of blocks (vector of matrices) of X-data. For instance, output of function `mblock` from data (n, p).  
@@ -77,14 +77,14 @@ soplslda(; kwargs...) = JchemoModel(soplslda, nothing, kwargs)
 
 function soplslda(Xbl, y; kwargs...)
     Xbl = ensure_mat.(Xbl)
-    y = vec(y)
+    y = ensure_vec(y)
     Q = eltype(Xbl[1])
     prior = recovkw(ParSoplsda{Q}, kwargs).par.prior
     weights = pweightcla(Q, y; prior)
     soplslda(Xbl, y, weights; kwargs...)
 end
 
-function soplslda(Xbl::Vector{Matrix{Q}}, y::Vector{String}, weights::ProbabilityWeights{Q}; 
+function soplslda(Xbl::Vector{AbstractMatrix{Q}}, y::AbstractVector{String}, weights::ProbabilityWeights{Q}; 
         kwargs...) where {Q<:Float}
     par = recovkw(ParSoplsda{Q}, kwargs).par
     res = dummy(Q, y)

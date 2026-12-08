@@ -92,7 +92,7 @@ svmr(; kwargs...) = JchemoModel(svmr, nothing, kwargs)
 
 function svmr(X, y; kwargs...)
     X = ensure_mat(X)
-    y = vec(y)
+    y = ensure_vec(y)
     Q = eltype(X)
     par = recovkw(ParSvm{Q}, kwargs).par
     kern = par.kern 

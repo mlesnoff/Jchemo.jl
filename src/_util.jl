@@ -211,6 +211,21 @@ Reshape a vector of X data to a vector of matrices if necessary.
 ensure_mat_mb(Xbl) =  [ensure_mat(Xbl[k]) for k in eachindex(Xbl)]  # same as: ensure_mat.(Xbl)
 
 """
+    ensure_vec(X::Vector)
+    ensure_vec(X::AbstractVector)
+    ensure_vec(X::Matrix)
+    ensure_vec(X::AbstractMatrix)
+Reshape `x` to a vector if necessary.
+"""
+ensure_vec(x::Vector) = x
+
+ensure_vec(x::AbstractVector) = Vector(x)
+
+ensure_vec(X::Matrix) = vec(X)
+
+ensure_vec(X::AbstractMatrix) = Vector(vec(X))
+
+"""
     findmax_cla(x::Vector{String})
     findmax_cla(x::Vector{String}, v::Vector{Q})
 Find the most occurent level in `x`.

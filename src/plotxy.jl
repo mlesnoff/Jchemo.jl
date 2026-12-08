@@ -81,7 +81,7 @@ function plotxy(x, y;
         xticks::Union{Nothing, AbstMatVec{Q}} = nothing, yticks::Union{Nothing, AbstMatVec{Q}} = nothing, 
         xlabel = "", ylabel = "", title = "", kwargs...) where Q<:Real
     x = vec(x)
-    y = vec(y)
+    y = ensure_vec(y)
     f = Figure(; size)
     # Ticks (to improve)
     if isnothing(xticks) && isnothing(yticks)
@@ -132,7 +132,7 @@ function plotxy(x, y, group::Union{Vector{<: Real}, Vector{String}, Vector{Symbo
         xticks::Union{Nothing, AbstMatVec{Q}} = nothing, yticks::Union{Nothing, AbstMatVec{Q}} = nothing, 
         xlabel = "", ylabel = "", title = "", leg::Bool = true, leg_title = "Group", kwargs...) where Q<:Real
     x = vec(x)
-    y = vec(y)
+    y = ensure_vec(y)
     lev = sort(unique(group))
     @assert isnothing(color) || (length(color) == length(lev)) "Argument 'color' must be 'nothing' or a vector of length equal to the nb. of group levels."
     lab = string.(lev)

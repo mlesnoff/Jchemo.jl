@@ -1,8 +1,8 @@
 ###### Building weights
 
 """ 
-    pweight(x::Vector{Q}) where Q<:Real
-    pweight(T::DataType, x::Vector{Q}) where {Q<:Real}
+    pweight(x::AbstractVector{Q}) where Q<:Real
+    pweight(T::DataType, x::AbstractVector{Q}) where {Q<:Real}
 Wrapper of function `StatsBase.pweights` returning an object of type `StatsBase.ProbabilityWeights`.
 
 The wrapper forces the probability weights to sum to 1:
@@ -20,13 +20,13 @@ sum(weights.values)
 weights.sum
 ```
 """
-pweight(x::Vector{Q}) where Q<:Real = StatsBase.pweights(x / sum(x))
+pweight(x::AbstractVector{Q}) where Q<:Real = StatsBase.pweights(x / sum(x))
 #function pweight(x)
 #    tot = sum(x) 
 #    ProbabilityWeights(x / tot, one(eltype(x)))
 #end
 
-pweight(T::DataType, x::Vector{Q}) where Q<:Real = pweight(T.(x))
+pweight(T::DataType, x::AbstractVector{Q}) where Q<:Real = pweight(T.(x))
 
 """ 
     pweightcla(y::AbstractVector{String}; 

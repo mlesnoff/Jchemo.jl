@@ -68,7 +68,7 @@ lda(; kwargs...) = JchemoModel(lda, nothing, kwargs)
 
 function lda(X, y; kwargs...)
     X = ensure_mat(X)
-    y = vec(y)
+    y = ensure_vec(y)
     Q = eltype(X)
     prior = recovkw(ParLda{Q}, kwargs).par.prior
     weights = pweightcla(Q, y; prior)

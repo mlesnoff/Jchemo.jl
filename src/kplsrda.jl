@@ -1,7 +1,7 @@
 """
     kplsrda(; kwargs...)
     kplsrda(X, y; kwargs...)
-    kplsrda(X::Matrix{Q}, y::Vector{String}, weights::ProbabilityWeights{Q}; kwargs...) where {Q<:Float}
+    kplsrda(X::AbstractMatrix{Q}, y::AbstractVector{String}, weights::ProbabilityWeights{Q}; kwargs...) where {Q<:Float}
 Discrimination by kernel partial least squares regression (KPLSR-DA).
 * `X` : X-data (n, p).
 * `y` : Univariate class membership (n). Must be a `Vector{String}`.
@@ -75,14 +75,14 @@ kplsrda(; kwargs...) = JchemoModel(kplsrda, nothing, kwargs)
 
 function kplsrda(X, y; kwargs...)
     X = ensure_mat(X)
-    y = vec(y)
+    y = ensure_vec(y)
     Q = eltype(X)
     prior = recovkw(ParMlrda{Q}, kwargs).par.prior
     weights = pweightcla(Q, y; prior)
     kplsrda(X, y, weights; kwargs...)
 end
 
-function kplsrda(X::Matrix{Q}, y::Vector{String}, weights::ProbabilityWeights{Q}; kwargs...) where {Q<:Float}
+function kplsrda(X::AbstractMatrix{Q}, y::AbstractVector{String}, weights::ProbabilityWeights{Q}; kwargs...) where {Q<:Float}
     par = recovkw(ParKplsda{Q}, kwargs).par
     res = dummy(Q, y)
     ni = tab(y).n

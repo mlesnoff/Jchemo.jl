@@ -1,9 +1,9 @@
 """
     mbplsr(; kwargs...)
     mbplsr(Xbl, Y; kwargs...)
-    mbplsr(Xbl::Vector{Matrix{Q}}, Y::Matrix{Q}, weights::ProbabilityWeights{Q}; 
+    mbplsr(Xbl::Vector{AbstractMatrix{Q}}, Y::AbstractMatrix{Q}, weights::ProbabilityWeights{Q}; 
         kwargs...) where {Q<:Float}
-    mbplsr!(Xbl::Vector{Matrix{Q}}, Y::Matrix{Q}, weights::ProbabilityWeights{Q}; 
+    mbplsr!(Xbl::Vector{AbstractMatrix{Q}}, Y::AbstractMatrix{Q}, weights::ProbabilityWeights{Q}; 
         kwargs...) where {Q<:Float}
 Multiblock PLSR (MBPLSR).
 * `Xbl` : List of blocks (vector of matrices) of X-data. For instance, output of function `mblock` from data (n, p).  
@@ -131,7 +131,7 @@ function mbplsr(Xbl, Y; kwargs...)
     mbplsr(Xbl, Y, pweight(ones(eltype(Xbl[1]), n)); kwargs...)
 end
 
-function mbplsr(Xbl::Vector{Matrix{Q}}, Y::Matrix{Q}, weights::ProbabilityWeights{Q}; 
+function mbplsr(Xbl::Vector{AbstractMatrix{Q}}, Y::AbstractMatrix{Q}, weights::ProbabilityWeights{Q}; 
         kwargs...) where {Q<:Float}
     nbl = length(Xbl)  
     vXbl = list(Matrix{Q}, nbl)
@@ -141,7 +141,7 @@ function mbplsr(Xbl::Vector{Matrix{Q}}, Y::Matrix{Q}, weights::ProbabilityWeight
     mbplsr!(vXbl, copy(ensure_mat(Y)), weights; kwargs...)
 end
 
-function mbplsr!(Xbl::Vector{Matrix{Q}}, Y::Matrix{Q}, weights::ProbabilityWeights{Q}; 
+function mbplsr!(Xbl::Vector{AbstractMatrix{Q}}, Y::AbstractMatrix{Q}, weights::ProbabilityWeights{Q}; 
         kwargs...) where {Q<:Float}
     par = recovkw(ParMbplsr{Q}, kwargs).par
     n = nro(Y)

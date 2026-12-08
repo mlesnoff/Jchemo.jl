@@ -79,7 +79,7 @@ mlrda(; kwargs...) = JchemoModel(mlrda, nothing, kwargs)
 
 function mlrda(X, y; kwargs...)
     X = ensure_mat(X)
-    y = vec(y)
+    y = ensure_vec(y)
     Q = eltype(X)
     prior = recovkw(ParMlrda{Q}, kwargs).par.prior
     weights = pweightcla(Q, y; prior)

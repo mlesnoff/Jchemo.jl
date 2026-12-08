@@ -1,9 +1,9 @@
 """
     rosaplsr(; kwargs...)
     rosaplsr(Xbl, Y; kwargs...)
-    rosaplsr(Xbl::Vector{Matrix{Q}}, Y::Matrix{Q}, weights::ProbabilityWeights{Q}; 
+    rosaplsr(Xbl::Vector{AbstractMatrix{Q}}, Y::AbstractMatrix{Q}, weights::ProbabilityWeights{Q}; 
         kwargs...) where {Q<:Float}
-    rosaplsr!(Xbl::Vector{Matrix{Q}}, Y::Matrix{Q}, weights::ProbabilityWeights{Q}; 
+    rosaplsr!(Xbl::Vector{AbstractMatrix{Q}}, Y::AbstractMatrix{Q}, weights::ProbabilityWeights{Q}; 
         kwargs...) where {Q<:Float}
 Multiblock ROSA PLSR (Liland et al. 2016).
 * `Xbl` : List of blocks (vector of matrices) of X-data. For instance, output of function `mblock` 
@@ -75,7 +75,7 @@ function rosaplsr(Xbl, Y; kwargs...)
     rosaplsr(Xbl, Y, pweight(ones(eltype(Xbl[1]), n)); kwargs...)
 end
 
-function rosaplsr(Xbl::Vector{Matrix{Q}}, Y::Matrix{Q}, weights::ProbabilityWeights{Q}; 
+function rosaplsr(Xbl::Vector{AbstractMatrix{Q}}, Y::AbstractMatrix{Q}, weights::ProbabilityWeights{Q}; 
         kwargs...) where {Q<:Float}
     nbl = length(Xbl)  
     vXbl = list(Matrix{Q}, nbl)
@@ -85,7 +85,7 @@ function rosaplsr(Xbl::Vector{Matrix{Q}}, Y::Matrix{Q}, weights::ProbabilityWeig
     rosaplsr!(vXbl, copy(ensure_mat(Y)), weights; kwargs...)
 end
 
-function rosaplsr!(Xbl::Vector{Matrix{Q}}, Y::Matrix{Q}, weights::ProbabilityWeights{Q}; 
+function rosaplsr!(Xbl::Vector{AbstractMatrix{Q}}, Y::AbstractMatrix{Q}, weights::ProbabilityWeights{Q}; 
         kwargs...) where {Q<:Float}
     par = recovkw(ParRosaplsr, kwargs).par  
     n, q = size(Y)
