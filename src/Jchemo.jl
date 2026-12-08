@@ -218,10 +218,12 @@ include("soplslda.jl")
 include("soplsqda.jl")
 include("soplskdeda.jl")   
 
+include("knnda.jl")
+
 include("lwplslda.jl")
 include("lwplsqda.jl")
 
-include("knnda.jl")
+include("protoyclaplsqda.jl")
 
 include("svmda.jl")
 include("treeda.jl")
@@ -513,6 +515,10 @@ export
     lwplsrda, 
     lwplslda, lwplsqda,
     knnda,
+
+    protoyclaplsqda,
+
+
     # One-class
     outstah, 
     outeucl, 

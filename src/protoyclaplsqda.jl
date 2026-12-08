@@ -1,66 +1,66 @@
-# Not exported
+struct Protoyclaplsprobda{Q<:Float}
+    fitm::Vector{Plsprobda}    
+    fitm_emb::Union{Nothing, Plsr}
+    Xproto::Matrix{Q}
+    ni::Vector{Int}
+    lev::Vector{String}
+    par::NamedTuple
+end
 
+# Not exported
 function protoyclaplsqda(X::AbstractMatrix{Q}, y::AbstractVector{String}, ycla::AbstractVector{String}; 
         nlvdis::Int = 0, metric::Symbol = :eucl, 
-        nlv::Int, prior::Symbol = :prop, alpha::Q = .0, K::Int = 5, rep::Int = 1, 
+        nlv::Int, alpha::Q = .0, 
+        K::Int = 5, rep::Int = 1, 
         kavg::Int = 1, h::Q = 1., criw::Q = 4., squared::Bool = false, 
         tolw::Q = 1e-4, scalx::Symbol = :none) where {Q<:Float}
 
-    par = (nlvdis = nlvdis, metric, nlv, prior, alpha, K, kavg, h, criw, squared, tolw, scalx)
+    prior = :unif
 
-    X = ensure_mat(X)
+    par = (nlvdis = nlvdis, metric, nlv, prior, alpha, K, kavg, h, criw, squared, tolw, scalx)
 
     taby = tab(ycla)
     lev = taby.lev         # clusters (each cluster = one prototype)
     ni = taby.n            # number of observations in each cluster
-    nproto = length(lev)   # nb. prototypes (= nb. classes in ycla)
+    nproto = length(lev)   # nb. prototypes (= nb. clusters in ycla)
     
     # For distances computations
     if par.nlvdis == 0
         fitm_emb = nothing
     else
-        fitm_emb = plskern(X, dummy(y).Y; nlv = par.nlvdis, scalx = par.scalx)
+        fitm_emb = plsrda(X, y; nlv = par.nlvdis, prior = par.prior, scalx = par.scalx).fitm_emb
     end
 
     # Prepare the fit and the storage of the nproto prototype models 
-    fitm = list(Plsr, nproto)
-    coefs = list(NamedTuple, nproto)
-    # Will store the prototype centers (in this version, = class centroids)
+    fitm = list(Plsprobda, nproto)
+
+    # Will store the prototype centers (in this version, = cluster centroids)
     Xproto = similar(X, nproto, nco(X))
-    Yproto = similar(Y, nproto, nco(Y))
-    #@inbounds for i in eachindex(lev)
-    Threads.@threads for i in eachindex(lev)
+    @inbounds for i in eachindex(lev)
+    #Threads.@threads for i in eachindex(lev)
         ind = ycla .== lev[i]
         vX = vrow(X, ind)
-        vY = vrow(Y, ind)
+        vy = vrow(y, ind)
         Xproto[i, :] .= colmean(vX)
-        Yproto[i, :] .= colmean(vY)
         segm = segmkf(ni[i], K; rep, seed = 1234)
-        pars = mpar(scalx = [par.scalx])
-        model = plskern()
-        rescv = gridcv(model, vX, vY; segm, score = merrp, pars, nlv = 1:nlv).res
-        # Eventual multivariate Y
-        if q == 1
-            vscor = rescv.y1
-        else
-            s = nco(rescv)
-            A = Matrix(rescv[:, (s - q + 1):end])
-            vscor = sqrt.(rowsum(A.^2))
-        end
+        pars = mpar(prior = [par.prior], alpha = [par.alpha], scalx = [par.scalx])
+        model = plsqda()
+        rescv = gridcv(model, vX, vy; segm, score = merrp, pars, nlv = 1:nlv).res
+        vscor = rescv.y1
         u = findall(vscor .== minimum(vscor))[1]
         # Fit and store the optimized model
-        fitm[i] = plskern(vX, vY; nlv = rescv.nlv[u], scalx = rescv.scalx[u], scaly = rescv.scaly[u])
-        coefs[i] = coef(fitm[i])
+        fitm[i] = plsqda(vX, vy; nlv = rescv.nlv[u], prior = rescv.prior[u], alpha = rescv.alpha[u], 
+            scalx = rescv.scalx[u])
     end
+
     # Outputs
-    Protoyclaplsr(fitm, fitm_emb, Xproto, Yproto, coefs, ni, lev, par) 
+    Protoyclaplsprobda(fitm, fitm_emb, Xproto, ni, lev, par) 
 end
 
-function predict(object::Protoyclaplsr, X)
+function predict(object::Protoyclaplsprobda, X)
     X = ensure_mat(X)
     m = nro(X)
     Q = eltype(object.Xproto)
-    q = nco(object.Yproto)
     nproto = nro(object.Xproto)
     metric = object.par.metric
     kavg = min(object.par.kavg, nproto)  # nb prototype models to average
@@ -103,11 +103,13 @@ function predict(object::Protoyclaplsr, X)
         w = winvs(res.d[i]; h, criw, squared)
         @. w[w < tolw] = tolw
         w ./= sum(w)
+
         @inbounds for j in eachindex(s)
             coefs = object.coefs[s[j]]
             zpred = vec(coefs.int .+ vrow(X, i:i) * coefs.B)
             pred[i, :] .+= w[j] * zpred
         end
+        
         listw[i] = w 
     end
     (pred = pred, listnn, listd = res.d, listw = listw)

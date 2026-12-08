@@ -1,5 +1,5 @@
 # Not exported
-function protoyclaplsr(X::Matrix{Q}, Y::Matrix{Q}, ycla::Vector{String}; 
+function protoyclaplsr(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, ycla::AbstractVector{String}; 
         nlvdis::Int = 0, metric::Symbol = :eucl, 
         nlv::Int, K::Int = 5, 
         kavg::Int = 1, h::Q = 1., criw::Q = 4., squared::Bool = false, 

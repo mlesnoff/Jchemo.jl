@@ -29,9 +29,9 @@ pweight(x::Vector{Q}) where Q<:Real = StatsBase.pweights(x / sum(x))
 pweight(T::DataType, x::Vector{Q}) where Q<:Real = pweight(T.(x))
 
 """ 
-    pweightcla(y::Vector{String}; 
+    pweightcla(y::AbstractVector{String}; 
         prior::Union{Symbol, Vector{Q}} = :prop) where {Q<:Float}
-    pweightcla(T::DataType, y::Vector{String}; 
+    pweightcla(T::DataType, y::AbstractVector{String}; 
         prior::Union{Symbol, Vector{Q}} = :prop) where {Q<:Float}
 Compute observation weights for a categorical variable, given specified sub-total weights for the classes.
 * `y` : A categorical variable (class membership) (n). Must be a `Vector{String}`.
@@ -58,10 +58,10 @@ res = aggsumv(weights.values, y)
 [res.lev res.val]
 ```
 """
-pweightcla(y::Vector{String}; 
+pweightcla(y::AbstractVector{String}; 
     prior::Union{Symbol, Vector{Q}} = :prop) where {Q<:Float} = pweightcla(Float64, y; prior) 
 
-function pweightcla(T::DataType, y::Vector{String}; 
+function pweightcla(T::DataType, y::AbstractVector{String}; 
         prior::Union{Symbol, Vector{Q}} = :prop) where {Q<:Float}
     n = length(y)
     res = tab(y)
