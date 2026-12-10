@@ -342,7 +342,7 @@ export
     fcscale, fcscale!, 
     fweightr, fweightr!,
     fweightc, fweightc!,
-    findmax_cla, 
+    findmaxcla, 
     frob, frob2, 
     fscale, fscale!,
     wdis, wtal, 

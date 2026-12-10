@@ -226,8 +226,8 @@ ensure_vec(X::Matrix) = vec(X)
 ensure_vec(X::AbstractMatrix) = Vector(vec(X))
 
 """
-    findmax_cla(x::Vector{String})
-    findmax_cla(x::Vector{String}, v::Vector{Q})
+    findmaxcla(x::Vector{String})
+    findmaxcla(x::Vector{String}, v::Vector{Q})
 Find the most occurent level in `x`.
 * `x` : A categorical variable (class membership) (n). Must be a `Vector{String}`.
 * `v` : A quantitative variable on which is computed the occurency of the `x` levels.
@@ -240,12 +240,12 @@ using Jchemo
 
 x = string.(rand(1:3, 10))
 tab(x)
-findmax_cla(x)
+findmaxcla(x)
 ```
 """
-findmax_cla(x::Vector{String}) = findmax_cla(x, ones(length(x))) 
+findmaxcla(x::Vector{String}) = findmaxcla(x, ones(length(x))) 
 
-function findmax_cla(x::Vector{String}, v::Vector{Q}) where Q<:Real
+function findmaxcla(x::Vector{String}, v::Vector{Q}) where Q<:Real
     res = aggsumv(v, x)
     res.lev[argmax(res.val)]   # if equal, argmax takes the first   
 end

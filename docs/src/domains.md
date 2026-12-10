@@ -526,7 +526,7 @@ See also bagging methods.
 
 *Others*
 - **eucl2**, **mah2**, **mah2chol** Distances (Euclidean, Mahalanobis) between rows of matrices
-- **findmax_cla** Find the most occurent level in a categorical variable
+- **findmaxcla** Find the most occurent level in a categorical variable
 - **getknn** Find nearest neighbors between rows of matrices
 - **krbf, kpol** Build kernel Gram matrices
 - **locw** Working function for local (kNN) models

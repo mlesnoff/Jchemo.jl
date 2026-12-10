@@ -8,12 +8,14 @@ struct Protoyclaplsprobda{Q<:Float}
 end
 
 # Not exported
-function protoyclaplsqda(X::AbstractMatrix{Q}, y::AbstractVector{String}, ycla::AbstractVector{String}; 
+function protoyclaplsqda(
+        X::AbstractMatrix{Q}, y::AbstractVector{String}, ycla::AbstractVector{String}; 
         nlvdis::Int = 0, metric::Symbol = :eucl, 
         nlv::Int, alpha::Q = .0, 
         K::Int = 5, rep::Int = 1, 
-        kavg::Int = 1, h::Q = 1., criw::Q = 4., squared::Bool = false, 
-        tolw::Q = 1e-4, scalx::Symbol = :none) where {Q<:Float}
+        kavg::Int = 1, h::Q = 1., criw::Q = 4., squared::Bool = false, tolw::Q = 1e-4, 
+        scalx::Symbol = :none
+        ) where {Q<:Float}
 
     prior = :unif
 
@@ -94,25 +96,34 @@ function predict(object::Protoyclaplsprobda, X)
         end     
     end
     listnn = res.ind
+
     # Compute the predictions
     listw = list(Vector{Q}, m)
-    pred = zeros(Q, m, q)
-    #@inbounds for i = 1:m
-    Threads.@threads for i = 1:m   
+    zpred = Array{String}(undef, m, kavg)
+    @inbounds for i = 1:m
+    #Threads.@threads for i = 1:m   
+        
         s = listnn[i]
         w = winvs(res.d[i]; h, criw, squared)
         @. w[w < tolw] = tolw
         w ./= sum(w)
 
         @inbounds for j in eachindex(s)
-            coefs = object.coefs[s[j]]
-            zpred = vec(coefs.int .+ vrow(X, i:i) * coefs.B)
-            pred[i, :] .+= w[j] * zpred
+            
+            #coefs = object.coefs[s[j]]
+            #zpred = vec(coefs.int .+ vrow(X, i:i) * coefs.B)
+            #pred[i, :] .+= w[j] * zpred
+
+            zpred[i, j] = predict(object.fitm[s[j]], vrow(X, i:i)).pred[1]
+            
         end
         
+        pred[i, :] .= findmaxcla(object.y[s], pweight(listw[i]).values)
+
+
         listw[i] = w 
     end
-    (pred = pred, listnn, listd = res.d, listw = listw)
+    (zpred = zpred, listnn, listd = res.d, listw = listw)
 end
 
 

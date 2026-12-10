@@ -166,7 +166,7 @@ function predict(object::Mwplsqda, X)
     @inbounds for j in eachindex(object.fitm_emb)
         predw[:, j] = predict(object.fitm_emb[j], vcol(X, object.window[j])).pred
     end
-    pred = reshape([findmax_cla(predw[i, :], object.w_emb) for i in axes(predw, 1)], m, 1)
+    pred = reshape([findmaxcla(predw[i, :], object.w_emb) for i in axes(predw, 1)], m, 1)
     (pred = pred, predw)
 end
 
