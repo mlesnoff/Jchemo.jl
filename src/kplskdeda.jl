@@ -4,7 +4,7 @@
     kplskdeda(X::AbstractMatrix{Q}, y::AbstractVector{String}, weights::ProbabilityWeights{Q}; kwargs...) where {Q<:Float}
 KPLS-KDEDA.
 * `X` : X-data (n, p).
-* `y` : Univariate class membership (n). Must be a `Vector{String}`.
+* `y` : Univariate class membership (n). Must be a vector of `String`.
 * `weights` : Weights (n) of the observations. Must be of type `ProbabilityWeights` (see e.g., function `pweight`).
 Keyword arguments:
 * `nlv` : Nb. latent variables (LVs) to compute. Must be integer >= 1. 

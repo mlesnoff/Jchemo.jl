@@ -3,7 +3,7 @@
     segmkf(group::Vector{String}, K::Int; rep = 1, seed::Union{Nothing, Int} = nothing)
 Build segments of observations for K-fold cross-validation.  
 * `n` : Total nb. of observations in the dataset. The sampling is implemented within 1:`n`.
-* `group` : A vector (`n`) defining groups (batches) of observations. Must be a `Vector{String}`.
+* `group` : A vector (`n`) defining groups (batches) of observations. Must be a vector of `String`.
 * `K` : Nb. folds (segments) splitting the `n` observations. 
 Keyword arguments:
 * `rep` : Nb. replications of the K-fold sampling.

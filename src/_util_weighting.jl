@@ -34,7 +34,7 @@ pweight(T::DataType, x::AbstractVector{Q}) where Q<:Real = pweight(T.(x))
     pweightcla(T::DataType, y::AbstractVector{String}; 
         prior::Union{Symbol, Vector{Q}} = :prop) where {Q<:Float}
 Compute observation weights for a categorical variable, given specified sub-total weights for the classes.
-* `y` : A categorical variable (class membership) (n). Must be a `Vector{String}`.
+* `y` : A categorical variable (class membership) (n). Must be a vector of `String`.
 * `Q` : A data type (e.g., `Float32`).
 Keyword arguments:
 * `prior` : Type of prior probabilities for class membership. Possible values are: `:prop` (proportionnal), 

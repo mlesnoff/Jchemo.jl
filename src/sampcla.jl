@@ -1,7 +1,7 @@
 """
     sampcla(x::Vector{String}, k::Union{Int, Vector{Int}}, y = nothing; seed::Union{Nothing, Int} = nothing)
 Build training vs. test sets using a stratified sampling.  
-* `x` : Class membership (n) of the observations. Must be a `Vector{String}`.
+* `x` : Class membership (n) of the observations. Must be a vector of `String`.
 * `k` : Nb. (if integer value) or proportion [0, 1] (if floating value) of test observations to sample 
     in each class. If `k` is a single value, the same valye is applied to ecah class. Alternatively, 
     `k` can be a vector of length equal to the nb. of classes in `x`.

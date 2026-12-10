@@ -5,7 +5,7 @@
         kwargs...) where {Q<:Float}
 Multiblock PLS-LDA.
 * `Xbl` : List of blocks (vector of matrices) of X-data. For instance, output of function `mblock` from data (n, p).  
-* `y` : Univariate class membership (n). Must be a `Vector{String}`.
+* `y` : Univariate class membership (n). Must be a vector of `String`.
 * `weights` : Weights (n) of the observations. Must be of type `ProbabilityWeights` (see e.g., function `pweight`).
 Keyword arguments:
 * `nlv` : Nb. latent variables (LVs; = scores) to compute.

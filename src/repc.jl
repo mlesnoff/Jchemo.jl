@@ -3,7 +3,7 @@
     repc!(X::Matrix{Q}, group::Vector{String}) where {Q<:Float}
 Center the columns of a matrix by group.
 * `X` : Data (n, p).
-* `group` : A variable (n) representing the group membership. Must be a `Vector{String}`.
+* `group` : A variable (n) representing the group membership. Must be a vector of `String`.
 
 Each sub-matrix of `X` corresponding to a group is centered by its column mean. 
 

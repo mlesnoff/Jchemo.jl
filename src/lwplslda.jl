@@ -3,7 +3,7 @@
     lwplslda(X, y::Vector{String}; kwargs...)
 kNN-LWPLS-LDA.
 * `X` : X-data (n, p).
-* `y` : Univariate class membership (n). Must be a `Vector{String}`.
+* `y` : Univariate class membership (n). Must be a vector of `String`.
 Keyword arguments:
 * `nlvdis` : Number of latent variables (LVs) to consider in the global PLS used for the dimension 
     reduction before computing the dissimilarities. If `nlvdis = 0`, there is no dimension reduction.

@@ -2,7 +2,7 @@
     aov1(X::AbstMatVec{Q}, y::Vector{String}) where {Q<:Float} 
     One-factor ANOVA test.
 * `X` : X-data (n, p) whose columns are tested (independently).
-* `y` : A categorical variable (class membership) (n). Must be a `Vector{String}`.
+* `y` : A categorical variable (class membership) (n). Must be a vector of `String`.
 
 # Examples
 ```julia

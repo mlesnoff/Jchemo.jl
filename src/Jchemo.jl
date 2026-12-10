@@ -163,7 +163,7 @@ include("lwplsravg.jl")
 
 include("protoplsr.jl")
 include("protoyclaplsr.jl")
-include("protoclustplsr.jl")
+include("clustplsr.jl")
 
 include("svmr.jl")
 include("treer.jl")
@@ -224,6 +224,7 @@ include("lwplslda.jl")
 include("lwplsqda.jl")
 
 include("protoyclaplsqda.jl")
+include("clustplsqda.jl")
 
 include("svmda.jl")
 include("treeda.jl")
@@ -475,7 +476,7 @@ export
     knnr,
     lwmlr,
     lwplsr, lwplsravg,
-    protoplsr, protoclustplsr,
+    protoplsr, clustplsr,
     # Svm and trees
     svmr,
     treer, rfr, 
@@ -511,13 +512,11 @@ export
     soplsrda,
     soplslda, soplsqda, soplskdeda,
     # Local 
+    knnda,
     lwmlrda,
     lwplsrda, 
     lwplslda, lwplsqda,
-    knnda,
-
-    protoyclaplsqda,
-
+    clustplsqda,
 
     # One-class
     outstah, 

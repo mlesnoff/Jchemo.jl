@@ -558,23 +558,12 @@ struct Protoplsr{Q<:Float}
     par::ParProtoplsr
 end
 
-struct Protoyclaplsr{Q<:Float}
-    fitm::Vector{Plsr}    
-    fitm_emb::Union{Nothing, Plsr}
-    Xproto::Matrix{Q}
-    Yproto::Matrix{Q}
-    coefs::Vector{NamedTuple}
-    ni::Vector{Int}
-    lev::Vector{String}
-    par::NamedTuple
-end
-
-struct Protoclustplsr
+struct Clustplsr
     fitm::Protoyclaplsr
     fitm_emb::Union{Nothing, Plsr}
     fitm_clust::Clustering.KmeansResult
     ycla::Vector{String}
-    par::ParProtoclustplsr
+    par::ParClustplsr
 end
 
 # Svm, Trees

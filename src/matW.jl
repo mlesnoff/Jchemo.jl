@@ -2,7 +2,7 @@
     matB(X::AbstMatVec{Q}, y::AbstractVector{String}, weights::ProbabilityWeights{Q}) where {Q<:Float}
 Between-class covariance matrix.
 * `X` : Matrix (n, p) or vector (n).
-* `y` : A categorical variable (class membership) (n). Must be a `Vector{String}`.
+* `y` : A categorical variable (class membership) (n). Must be a vector of `String`.
 * `weights` : Weights (n) of the observations. Must be of type `ProbabilityWeights` (see e.g., function `pweight`).
 
 Compute the between-class covariance matrix (output `B`) of `X`. This is the (non-corrected) covariance matrix of 
@@ -61,7 +61,7 @@ end
     matW(X::AbstMatVec{Q}, y::AbstractVector{String}, weights::ProbabilityWeights{Q}) where {Q<:Float}
 Within-class (non-corrected) covariance matrices.
 * `X` : Matrix (n, p) or vector (n).
-* `y` : A categorical variable (class membership) (n). Must be a `Vector{String}`.
+* `y` : A categorical variable (class membership) (n). Must be a vector of `String`.
 * `weights` : Weights (n) of the observations. Must be of type `ProbabilityWeights` (see e.g., function `pweight`).
 
 Compute the (non-corrected) within-class and pooled covariance matrices (outputs `Wi` and `W`, respectively) of `X`. 
@@ -105,7 +105,7 @@ end
     matWc(X::AbstMatVec{Q}, y::AbstractVector{String}) where {Q<:Float}
 Within-class (corrected) covariance matrices.
 * `X` : Matrix (n, p) or vector (n).
-* `y` : A categorical variable (class membership) (n). Must be a `Vector{String}`.
+* `y` : A categorical variable (class membership) (n). Must be a vector of `String`.
 
 Compute the (corrected) within-class and pooled covariance matrices (outputs `Wi` and `W`, respectively) of `X`. 
 

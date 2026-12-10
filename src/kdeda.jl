@@ -4,7 +4,7 @@
     kdeda(X::AbstractMatrix{Q}, y::Vector{String}, weights::ProbabilityWeights{Q}; kwargs...) where {Q<:Float}
 Discriminant analysis using non-parametric kernel Gaussian density estimation (KDEDA).
 * `X` : X-data (n, p).
-* `y` : Univariate class membership (n). Must be a `Vector{String}`.
+* `y` : Univariate class membership (n). Must be a vector of `String`.
 Keyword arguments:
 * `prior` : Type of prior probabilities for class membership. Possible values are: `:prop` (proportionnal), 
     `:unif` (uniform), or a vector (of length equal to the number of classes) giving the prior weight for each class 

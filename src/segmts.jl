@@ -3,7 +3,7 @@
     segmts(group::Vector{String}, k::Int; rep = 1, seed::Union{Nothing, Int} = nothing)
 Build segments of observations for "test-set" validation.
 * `n` : Total nb. of observations in the dataset. The sampling is implemented within 1:`n`.
-* `group` : A vector (`n`) defining groups of observations. Must be a `Vector{String}`.
+* `group` : A vector (`n`) defining groups of observations. Must be a vector of `String`.
 * `k` : Nb. test observations, or nb. test groups if `group` is used, returned in each validation segment.
 Keyword arguments: 
 * `rep` : Nb. replications of the sampling.

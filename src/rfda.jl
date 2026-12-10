@@ -3,7 +3,7 @@
     rfda(X, y::Vector{String}; kwargs...)
 Random forest discrimination with DecisionTree.jl.
 * `X` : X-data (n, p).
-* `y` : Univariate class membership (n). Must be a `Vector{String}`.
+* `y` : Univariate class membership (n). Must be a vector of `String`.
 Keyword arguments:
 * `n_trees` : Nb. trees built for the forest. 
 * `partial_sampling` : Proportion of sampled observations for each tree.

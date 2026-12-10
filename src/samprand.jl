@@ -3,7 +3,7 @@
     samprand(group::Vector{String}, k::Int; seed::Union{Nothing, Int} = nothing)
 Build training vs. test sets by random sampling.  
 * `n` : Total nb. of observations.
-* `group` : A vector (`n`) defining groups of observations. Must be a `Vector{String}`.
+* `group` : A vector (`n`) defining groups of observations. Must be a vector of `String`.
 * `k` : Nb. test observations, or nb. test groups if `group` is used, returned in each validation segment.
 Keyword arguments:
 * `seed` : Eventual seed for the `Random.MersenneTwister` generator. 

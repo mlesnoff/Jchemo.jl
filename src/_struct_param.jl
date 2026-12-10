@@ -427,7 +427,7 @@ end
 Base.@kwdef mutable struct ParProtoplsr{Q<:Float}
     nlvdis::Int = 0                         
     metric::Symbol = :eucl  
-    nproto::Int = 1
+    nproto::Int = 2
     k::Int = 1 
     centroid::Bool = false
     typsamp::Symbol = :rand
@@ -443,10 +443,10 @@ Base.@kwdef mutable struct ParProtoplsr{Q<:Float}
     seed::Union{Nothing, Int} = nothing     
 end
 
-Base.@kwdef mutable struct ParProtoclustplsr{Q<:Float} 
+Base.@kwdef mutable struct ParClustplsr{Q<:Float} 
     nlvdis::Int = 0    # To do                         
     metric::Symbol = :eucl  
-    nproto::Int = 1
+    nproto::Int = 2
     nlv::Int = 1
     K::Int = 5   
     kavg::Int = 1                              

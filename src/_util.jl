@@ -4,7 +4,7 @@
 Compute column-wise statistics by group in a dataset.
 * `X` : Matrix (n, p) or vector (n) to summarize.
 * `datf` : A dataframe to summarize (n, p).
-* `y` : A categorical variable (class membership) (n). Must be a `Vector{String}`.
+* `y` : A categorical variable (class membership) (n). Must be a vector of `String`.
 * `algo` : Function to compute (default = `meanv`).
 Specific for `X::DataFrame`:
 * `sel` : Vector of the names (String or Symbol) of the variables to summarize.
@@ -67,7 +67,7 @@ end
     aggmean(X::AbstMatVec{Q}, y::Vector{String}) where {Q<:Float}
 Compute column-wise means by group in a dataset.
 * `X` : Matrix (n, p) or vector (n) to summarize.
-* `y` : A categorical variable (class membership) (n). Must be a `Vector{String}`.
+* `y` : A categorical variable (class membership) (n). Must be a vector of `String`.
 
 This is a faster particular case of `aggstat`: computes means from a single group variable. 
 
@@ -101,7 +101,7 @@ end
     aggsumv(x::AbstractVector{Q}, y::AbstractVector{String}) where Q<:Real
 Compute the sum by group over a categorical variable.
 * `x` : A vector representing the quantitative variable to sum (n) 
-* `y` : A categorical variable (class membership) (n). Must be a `Vector{String}`.
+* `y` : A categorical variable (class membership) (n). Must be a vector of `String`.
 
 # Examples
 ```julia
@@ -229,7 +229,7 @@ ensure_vec(X::AbstractMatrix) = Vector(vec(X))
     findmaxcla(x::Vector{String})
     findmaxcla(x::Vector{String}, v::Vector{Q})
 Find the most occurent level in `x`.
-* `x` : A categorical variable (class membership) (n). Must be a `Vector{String}`.
+* `x` : A categorical variable (class membership) (n). Must be a vector of `String`.
 * `v` : A quantitative variable on which is computed the occurency of the `x` levels.
 
 If ex-aequos, the function returns the first.
@@ -278,8 +278,8 @@ end
 """
     getind(x::Vector{String}, y::Vector{String})
 Return the indexes found in a vector of values existing in another vector.
-* `x` : A vector (n) (e.g.; a variable 'ID'). Must be a `Vector{String}`.
-* `y` : A vector in which are searched the indexes. Must be a `Vector{String}`.
+* `x` : A vector (n) (e.g.; a variable 'ID'). Must be a vector of `String`.
+* `y` : A vector in which are searched the indexes. Must be a vector of `String`.
     Values of `x` must be found in `y`. 
 
 The function returns a vector of indexes, as follows:
@@ -317,7 +317,7 @@ end
 """
     getind_uniq(x)
 Return the indexes of the values made unique in a vector.
-* `x` : A vector (n) (e.g.; a variable 'ID'). Must be a `Vector{String}`.
+* `x` : A vector (n) (e.g.; a variable 'ID'). Must be a vector of `String`.
 
 Can be used to remove duplicated rows (idendified by dupliactes in a ID variable) in a dataset.
 
@@ -618,7 +618,7 @@ end
     summ(X, y::Vector{String}; digits::Int = 3)
 Summarize a variable or a dataset.
 * `X` : A variable (n) or dataset (n, p).
-* `y` : A categorical variable (class membership) (n). Must be a `Vector{String}`.
+* `y` : A categorical variable (class membership) (n). Must be a vector of `String`.
 * `digits` : Nb. digits in the outputs.
 
 # Examples

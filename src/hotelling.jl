@@ -2,7 +2,7 @@
     hotelling(X::AbstMatVec{Q}, y::Vector{String}; digits::Int = 5) where {Q<:Float}
 Two-sample Hotelling's T-squared test.
 * `X` : Matrix (n, p) or vector (n).
-* `y` : A categorical variable (2-class membership) (n). Must be a `Vector{String}`.
+* `y` : A categorical variable (2-class membership) (n). Must be a vector of `String`.
 Keyword arguments:
 * `digits` : Nb. digits for the outputs.
 

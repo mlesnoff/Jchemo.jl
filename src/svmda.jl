@@ -3,7 +3,7 @@
     svmda(X, y::Vector{String}; kwargs...)
 Support vector machine for discrimination "C-SVC" (SVM-DA).
 * `X` : X-data (n, p).
-* `y` : Univariate class membership (n). Must be a `Vector{String}`.
+* `y` : Univariate class membership (n). Must be a vector of `String`.
 Keyword arguments:
 * `kern` : Type of kernel used to compute the Gram matrices.Possible values are: `:rbf`, `:pol`, 
     `:lin`, `:tan`. See below.  

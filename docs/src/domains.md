@@ -149,7 +149,7 @@
 
 *Prototype-based models*
 - **protoplsr** Averaging prototype-based PLSR models (built on the neighborhood of prototype observations)
-- **protoclustplsr** Clustered PLSR
+- **clustplsr** Clustered PLSR
 
 ### Support vector machines
 

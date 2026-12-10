@@ -8,7 +8,7 @@
 Compute predictions for a given kNN model.
 * `Xtrain` : Training X-data (n, p).
 * `Ytrain` : Training Y-data (n, q).
-* `ytrain` : Training Y-data (n) (class membership). Must be a `Vector{String}`.
+* `ytrain` : Training Y-data (n) (class membership). Must be a vector of `String`.
 * `X` : X-data (m, p) to predict.
 Keyword arguments:
 * `listnn` : List (vector) of m vectors of indexes.

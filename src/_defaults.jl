@@ -98,7 +98,7 @@ function defaults(algo::Function)
         loessr Jchemo.ParLoessr ;
 
         protoplsr Jchemo.ParProtoplsr{Float64} ;
-        protoclustplsr Jchemo.ParProtoclustplsr ;
+        clustplsr Jchemo.ParClustplsr ;
 
         mbplsr Jchemo.ParMbplsr ; 
         mbplswest Jchemo.ParMbplsr ;
@@ -145,6 +145,8 @@ function defaults(algo::Function)
         lwplsrda Jchemo.ParLwplsda ; 
         lwplslda Jchemo.ParLwplsda ;
         lwplsqda Jchemo.ParLwplsqda ;
+
+        clustplsqda Jchemo.ParClustprobda ;
 
         mbplsrda Jchemo.ParMbplsda{Float64} ;
         mbplslda Jchemo.ParMbplsda{Float64} ;

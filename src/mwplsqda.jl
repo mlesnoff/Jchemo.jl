@@ -5,8 +5,8 @@
         group::Union{Nothing, Vector{String}}; kwargs...) where {Q<:Float}
 Moving window PLS-QDA (MWPLS-QDA).
 * `X` : X-data (n, p).
-* `y` : Univariate class membership (n). Must be a `Vector{String}`.
-* `group` : A vector (n) defining groups (batches) of observations. Must be a `Vector{String}`.
+* `y` : Univariate class membership (n). Must be a vector of `String`.
+* `group` : A vector (n) defining groups (batches) of observations. Must be a vector of `String`.
 * `weights` : Weights (n) of the observations. Must be of type `ProbabilityWeights` (see e.g., function `pweight`).
 Keyword arguments:
 * `npoint` : Total number of points in the sliding window (must be odd).

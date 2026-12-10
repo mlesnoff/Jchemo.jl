@@ -1,9 +1,23 @@
 # Not exported
-function protoyclaplsr(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, ycla::AbstractVector{String}; 
+
+struct Protoyclaplsr{Q<:Float}
+    fitm::Vector{Plsr}    
+    fitm_emb::Union{Nothing, Plsr}
+    Xproto::Matrix{Q}
+    Yproto::Matrix{Q}
+    coefs::Vector{NamedTuple}
+    ni::Vector{Int}
+    lev::Vector{String}
+    par::NamedTuple
+end
+
+function protoyclaplsr(
+        X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, ycla::AbstractVector{String}; 
         nlvdis::Int = 0, metric::Symbol = :eucl, 
         nlv::Int, K::Int = 5, 
         kavg::Int = 1, h::Q = 1., criw::Q = 4., squared::Bool = false, 
-        tolw::Q = 1e-4, scalx::Symbol = :none, scaly::Symbol = :none) where {Q<:Float}
+        tolw::Q = 1e-4, scalx::Symbol = :none, scaly::Symbol = :none
+        ) where {Q<:Float}
     par = (nlvdis = nlvdis, metric, nlv, K, kavg, h, criw, squared, tolw, scalx, scaly)
     q = nco(Y)
     taby = tab(ycla)
@@ -46,7 +60,6 @@ function protoyclaplsr(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, ycla::Abstrac
         fitm[i] = plskern(vX, vY; nlv = rescv.nlv[u], scalx = rescv.scalx[u], scaly = rescv.scaly[u])
         coefs[i] = coef(fitm[i])
     end
-    # Outputs
     Protoyclaplsr(fitm, fitm_emb, Xproto, Yproto, coefs, ni, lev, par) 
 end
 
@@ -62,7 +75,7 @@ function predict(object::Protoyclaplsr, X)
     criw = object.par.criw
     squared = object.par.squared
     tolw = object.par.tolw
-    # Compute the neighborhood of size kavg (inside dataset Xproto) of each new observation
+    # Compute the neighborhood (the kavg closest prototypes) of each new observation
     if isnothing(object.fitm_emb)
         if object.par.scalx != :none
             csx = cscale(object.Xproto; centrx = :none, scalx = object.par.scalx)
@@ -73,7 +86,7 @@ function predict(object::Protoyclaplsr, X)
             res = getknn(object.Xproto, X; metric, k = kavg)
         end
     else
-        # Since nproto is low: when 'metric = :mah', a procedure is used to prevent singularity   
+        # When 'metric = :mah': since nproto is low, a procedure is used to prevent singularity  
         if metric == :mah
             Tproto = transf(object.fitm_emb, object.Xproto)
             Tnew = transf(object.fitm_emb, X)
@@ -82,8 +95,8 @@ function predict(object::Protoyclaplsr, X)
             #Uinv = Diagonal(1 ./ sqrt.(diag(S)))
             res = getknn(Tproto * Uinv, Tnew * Uinv; k = kavg, metric = :eucl)
         else
-            T = transf(object.fitm_emb, object.Xproto)
-            res = getknn(T, transf(object.fitm_emb, X); metric, k = kavg)
+            Tproto = transf(object.fitm_emb, object.Xproto)
+            res = getknn(Tproto, transf(object.fitm_emb, X); metric, k = kavg)
         end     
     end
     listnn = res.ind
@@ -92,7 +105,7 @@ function predict(object::Protoyclaplsr, X)
     pred = zeros(Q, m, q)
     #@inbounds for i in eachindex(listnn)   
     Threads.@threads for i in eachindex(listnn)   
-        s = listnn[i]
+        s = listnn[i]   # s contains the indexes of the kavg nearest prototypes to obs. i
         w = winvs(res.d[i]; h, criw, squared)
         @. w[w < tolw] = tolw
         w ./= sum(w)
@@ -103,7 +116,7 @@ function predict(object::Protoyclaplsr, X)
         end
         listw[i] = w 
     end
-    (pred = pred, listnn, listd = res.d, listw = listw)
+    (pred = pred, listnn, listd = res.d, listw)
 end
 
 

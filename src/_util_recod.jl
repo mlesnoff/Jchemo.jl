@@ -5,7 +5,7 @@
     dummy([Q::DataType], y::Vector{String})
 Compute dummy table from a categorical variable.
 * `Q` : Data type for the returned output (dummy table) `Y`.
-* `y` : A categorical variable (class membership) (n). Must be a `Vector{String}`.
+* `y` : A categorical variable (class membership) (n). Must be a vector of `String`.
 
 # Examples
 ```julia
@@ -130,7 +130,7 @@ end
 """
     recod_catbydict(x::Vector{Q}, dict::Dict{Q, Q}) where Q<:String
 Recode a categorical variable by levels defined in a dictionnary.
-* `x` : A categorical variable (class membership) (n). Must be a `Vector{String}`.
+* `x` : A categorical variable (class membership) (n). Must be a vector of `String`.
 * `dict` : Dictionary giving the correpondances between the old and new (String) levels.
 
 See examples.
@@ -154,8 +154,8 @@ end
 """
     recod_catbyind(x::Vector{Q}, lev::Vector{Q}) where Q<:String = Int.(indexin(x, mlev(lev)))
 Recode a categorical variable by indexes of sorted levels.
-* `x` : A categorical variable (class membership) (n). Must be a `Vector{String}`.
-* `lev` : Vector containing the new categorical levels. Must be a `Vector{String}`. 
+* `x` : A categorical variable (class membership) (n). Must be a vector of `String`.
+* `lev` : Vector containing the new categorical levels. Must be a vector of `String`. 
 
 Replace item `x[i]` (i = 1, ..., n) by the index of the level in `lev` corresponding to `x[i]`, 
 see examples. Internally, the function makes unique and sorts the items of vector `lev`.
@@ -178,7 +178,7 @@ recod_catbyind(x::Vector{Q}, lev::Vector{Q}) where Q<:String = Int.(indexin(x, m
 """
     recod_catbyind2(x::Vector{Q}; start::Int = 1) where Q<:String
 Recode a categorical variable by successive integer indexes.
-* `x` : A categorical variable (class membership) (n). Must be a `Vector{String}`.
+* `x` : A categorical variable (class membership) (n). Must be a vector of `String`.
 * `start` : Integer labelling the first categorical level in `x`.
 
 The levels contained in `x` are made unique and sorted, and stored in a vector v. If length(v) = k,
@@ -209,8 +209,8 @@ end
 """
     recod_catbylev(x::Vector{Q}, lev::Vector{Q}) where Q<:String
 Recode a categorical variable by levels.
-* `x` : A categorical variable (class membership) (n). Must be a `Vector{String}`.
-* `lev` : Vector containing the categorical levels. Must be a `Vector{String}`.
+* `x` : A categorical variable (class membership) (n). Must be a vector of `String`.
+* `lev` : Vector containing the categorical levels. Must be a vector of `String`.
 
 The ith sorted level in `x` (i = 1, ..., n) is replaced by the ith sorted level in `lev`, see examples.
 
@@ -249,7 +249,7 @@ end
     recod_indbylev(x::Vector{Q}, lev::Vector{String}) where Q<:Signed
 Recode an index variable by levels.
 * `x` : Index variable (n) to recode. Must be a `Vector{<: Signed}`.
-* `lev` : Vector containing categorical levels. Must be a `Vector{String}`.
+* `lev` : Vector containing categorical levels. Must be a vector of `String`.
 
 Assuming levsorted = 'sort(unique(lev))', each item `x[i]` (i = 1, ..., n) is replaced by `levsorted[x[i]]`, 
 see examples.
