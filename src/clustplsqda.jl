@@ -9,7 +9,7 @@ Keyword arguments:
     reduction before computing the dissimilarities. If `nlvdis = 0`, there is no dimension reduction.
 * `metric` : Type of dissimilarity used to build the clusters (kmeans) and to compute the weights when averaging 
     the `kavg` prototype models. Possible values are (see function `getknn`): `:eucl` (Euclidean), `:mah` (Mahalanobis), 
-    `:sam` (spectral angular distance), `:cos` (cosine distance), `:cor` (correlation distance).
+    and `:cos` (cosine distance). If `:cos`, a spherical kmeans is used.
 * `nproto`: Nb. clusters (prototypes) to define.
 * `nlv` : Maximum nb. latent variables (LVs) for each prototype model.
 * `alpha` : Scalar (∈ [0, 1]) defining the continuum between QDA (`alpha = 0`) and LDA (`alpha = 1`).
@@ -77,7 +77,8 @@ function clustplsqda(X, y; kwargs...)
         csx = cscale(X; centrx = :none, scalx = par.scalx)
         zX = fscale(X, csx.scales)
     else
-        fitm_emb = plsrda(X, y; nlv = par.nlvdis, prior = par.prior, scalx = par.scalx).fitm_emb
+        prior = :unif  # assume unbalanced clusters
+        fitm_emb = plsrda(X, y; nlv = par.nlvdis, prior, scalx = par.scalx).fitm_emb
         zX = fitm_emb.T
     end
     if par.metric == :eucl
@@ -86,12 +87,7 @@ function clustplsqda(X, y; kwargs...)
         distance = Distances.Mahalanobis(covm(zX))
     elseif par.metric == :cos
         distance = Jchemo.CosDist()
-    elseif par.metric == :sam
-        distance = Jchemo.SamDist()
-    elseif par.metric == :cor 
-        distance = Jchemo.CorDist()
-    #elseif par.metric == :was
-    #    distance =  Jchemo.CorDist_b() # Jchemo.WasDist()
+        zX .= Matrix(1 ./ rownorm(zX) .* zX) 
     end
     fitm_clust = kmeans(zX', par.nproto; 
         init = :kmpp,    # default

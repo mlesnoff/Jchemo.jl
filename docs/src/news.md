@@ -2,6 +2,9 @@
 
 ## *Version 0.12.1 dev*
 
+- News
+    - **clustplsqda** Clustered PLS-QDA
+
 - Modifications
     - Code cleaning.
 

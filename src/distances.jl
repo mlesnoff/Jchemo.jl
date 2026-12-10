@@ -147,20 +147,25 @@ end
 # ```julia
 struct CosDist<:Distances.Metric end                      
 (::CosDist)(x::AbstractVector{Q}, y::AbstractVector{Q}) where {Q<:Float} = Distances.CosineDist()(x, y) / 2
+Distances.result_type(::CosDist, ::Type{Q}, ::Type{Q}) where {Q<:Float} = Q
 
 struct SamDist<:Distances.Metric end
 (::SamDist)(x::AbstractVector{Q}, y::AbstractVector{Q}) where {Q<:Float} = acos(1 - Distances.CosineDist()(x, y)) / pi
+Distances.result_type(::SamDist, ::Type{Q}, ::Type{Q}) where {Q<:Float} = Q
 
 struct CorDist<:Distances.Metric end                      
 (::CorDist)(x::AbstractVector{Q}, y::AbstractVector{Q}) where {Q<:Float} = Distances.CorrDist()(x, y) / 2
+Distances.result_type(::CorDist, ::Type{Q}, ::Type{Q}) where {Q<:Float} = Q
 
 struct CorDist_b<:Distances.Metric end                            
 (::CorDist_b)(x::AbstractVector{Q}, y::AbstractVector{Q}) where {Q<:Float} = (1 - corv(x, y)) / 2
+Distances.result_type(::CorDist_b, ::Type{Q}, ::Type{Q}) where {Q<:Float} = Q
 
 # Square-root correlation distance
 # max is used since possible negative zeros (floating point issues)
 struct sqrCorDist<:Distances.Metric end                                
 (::sqrCorDist)(x::AbstractVector{Q}, y::AbstractVector{Q}) where {Q<:Float} = sqrt(max(0, Distances.CorrDist()(x, y)) / 2)  
+Distances.result_type(::sqrCorDist, ::Type{Q}, ::Type{Q}) where {Q<:Float} = Q
 
 # Tentative (will be modified)
 function wass1d(x::AbstractVector{Q}, y::AbstractVector{Q}) where {Q<:Float}
@@ -182,6 +187,7 @@ function wass1d(x::AbstractVector{Q}, y::AbstractVector{Q}) where {Q<:Float}
 end
 struct WasDist<:Distances.Metric end                            
 (::WasDist)(x::AbstractVector{Q}, y::AbstractVector{Q}) where {Q<:Float} = Jchemo.wass1d(x, y)
+Distances.result_type(::WasDist, ::Type{Q}, ::Type{Q}) where {Q<:Float} = Q
 # End
 
 

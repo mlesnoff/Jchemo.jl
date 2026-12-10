@@ -8,8 +8,8 @@ function protoyclaplsqda(
         kavg::Int = 1, h::Q = 1., criw::Q = 4., squared::Bool = false, tolw::Q = 1e-4, 
         scalx::Symbol = :none
         ) where {Q<:Float}
-    prior = :unif   # assume unbalanced classes within each prototype
-    par = (nlvdis = nlvdis, metric, nlv, prior, alpha, K, kavg, h, criw, squared, tolw, scalx)
+    prior = :unif   # assume unbalanced clusters, and unblanced classes within each cluster
+    par = (nlvdis = nlvdis, metric, nlv, alpha, K, kavg, h, criw, squared, tolw, scalx)
     taby = tab(ycla)
     lev = taby.lev         # clusters (each cluster = one prototype)
     ni = taby.n            # number of observations in each cluster
@@ -18,7 +18,7 @@ function protoyclaplsqda(
     if par.nlvdis == 0
         fitm_emb = nothing
     else
-        fitm_emb = plsrda(X, y; nlv = par.nlvdis, prior = par.prior, scalx = par.scalx).fitm_emb
+        fitm_emb = plsrda(X, y; nlv = par.nlvdis, prior, scalx = par.scalx).fitm_emb
     end
     # Prepare the fit and the storage of the nproto prototype models 
     fitm = Array{Union{Nothing, Plsprobda}}(undef, nproto)
@@ -35,7 +35,7 @@ function protoyclaplsqda(
         if nro(tabproto[i]) > 1
             # Make CV on nlv only
             segm = segmkf(ni[i], K; rep, seed = 1234)
-            pars = mpar(prior = [par.prior], alpha = par.alpha, scalx = [par.scalx])
+            pars = mpar(prior = [prior], alpha = par.alpha, scalx = [par.scalx])
             model = plsqda()
             rescv = gridcv(model, vX, vy; segm, score = merrp, pars, nlv = 1:nlv).res
             vscor = rescv.y1
@@ -109,7 +109,7 @@ function predict(object::Protoyclaprobda, X)
         pred[i, 1] = findmaxcla(zpred[i, :], w)
         listw[i] = w 
     end
-    (pred = pred, zpred, listnn, listd = res.d, listw)
+    (pred = pred, pred_proto = zpred, listnn, listd = res.d, listw)
 end
 
 
