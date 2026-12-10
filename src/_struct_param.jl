@@ -729,6 +729,22 @@ Base.@kwdef mutable struct ParLwplsqda{Q<:Float}
     verbose::Bool = false                   
 end 
 
+Base.@kwdef mutable struct ParClustprobda{Q<:Float} 
+    nlvdis::Int = 0    # To do                         
+    metric::Symbol = :eucl  
+    nproto::Int = 2
+    nlv::Int = 1
+    alpha::Q = .0
+    K::Int = 5   
+    kavg::Int = 1                              
+    h::Q = Inf                        
+    criw::Q = 4.                       
+    squared::Bool = false                   
+    tolw::Q = 1e-4                    
+    scalx::Symbol = :none  
+    seed::Union{Nothing, Int} = nothing
+end
+
 ############---- Occ
 
 Base.@kwdef mutable struct ParOccstah{Q<:Float} 

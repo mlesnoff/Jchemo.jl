@@ -1,16 +1,5 @@
 # Not exported
 
-struct Protoyclaplsr{Q<:Float}
-    fitm::Vector{Plsr}    
-    fitm_emb::Union{Nothing, Plsr}
-    Xproto::Matrix{Q}
-    Yproto::Matrix{Q}
-    coefs::Vector{NamedTuple}
-    ni::Vector{Int}
-    lev::Vector{String}
-    par::NamedTuple
-end
-
 function protoyclaplsr(
         X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, ycla::AbstractVector{String}; 
         nlvdis::Int = 0, metric::Symbol = :eucl, 

@@ -558,6 +558,17 @@ struct Protoplsr{Q<:Float}
     par::ParProtoplsr
 end
 
+struct Protoyclaplsr{Q<:Float}
+    fitm::Vector{Plsr}    
+    fitm_emb::Union{Nothing, Plsr}
+    Xproto::Matrix{Q}
+    Yproto::Matrix{Q}
+    coefs::Vector{NamedTuple}
+    ni::Vector{Int}
+    lev::Vector{String}
+    par::NamedTuple
+end
+
 struct Clustplsr
     fitm::Protoyclaplsr
     fitm_emb::Union{Nothing, Plsr}
@@ -784,6 +795,24 @@ struct Lwplsqda{Q<:Float}
     priors::Union{Nothing, Vector{Q}}
     lev::Vector{String}
     par::ParLwplsqda
+end
+
+struct Protoyclaprobda{Q<:Float}
+    fitm::Vector{Union{Nothing, Plsprobda}}    
+    fitm_emb::Union{Nothing, Plsr}
+    Xproto::Matrix{Q}
+    tabproto::Vector{DataFrame}
+    ni::Vector{Int}
+    lev::Vector{String}
+    par::NamedTuple
+end
+
+struct Clustprobda
+    fitm::Protoyclaprobda
+    fitm_emb::Union{Nothing, Plsr}
+    fitm_clust::Clustering.KmeansResult
+    ycla::Vector{String}
+    par::ParClustprobda
 end
 
 # Svm, Trees

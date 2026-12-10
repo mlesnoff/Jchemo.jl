@@ -1,15 +1,5 @@
 # Not exported
 
-struct Protoyclaprobda{Q<:Float}
-    fitm::Vector{Union{Nothing, Plsprobda}}    
-    fitm_emb::Union{Nothing, Plsr}
-    Xproto::Matrix{Q}
-    tabproto::Vector{DataFrame}
-    ni::Vector{Int}
-    lev::Vector{String}
-    par::NamedTuple
-end
-
 function protoyclaplsqda(
         X::AbstractMatrix{Q}, y::AbstractVector{String}, ycla::AbstractVector{String}; 
         nlvdis::Int = 0, metric::Symbol = :eucl, 

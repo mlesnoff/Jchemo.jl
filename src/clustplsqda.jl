@@ -1,27 +1,3 @@
-Base.@kwdef mutable struct ParClustprobda{Q<:Float} 
-    nlvdis::Int = 0    # To do                         
-    metric::Symbol = :eucl  
-    nproto::Int = 2
-    nlv::Int = 1
-    alpha::Q = .0
-    K::Int = 5   
-    kavg::Int = 1                              
-    h::Q = Inf                        
-    criw::Q = 4.                       
-    squared::Bool = false                   
-    tolw::Q = 1e-4                    
-    scalx::Symbol = :none  
-    seed::Union{Nothing, Int} = nothing
-end
-
-struct Clustprobda
-    fitm::Protoyclaprobda
-    fitm_emb::Union{Nothing, Plsr}
-    fitm_clust::Clustering.KmeansResult
-    ycla::Vector{String}
-    par::ParClustprobda
-end
-    
 """
     clustplsqda(; kwargs...)
     clustplsqda(X, y; kwargs...)
