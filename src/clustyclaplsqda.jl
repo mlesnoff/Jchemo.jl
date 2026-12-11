@@ -25,8 +25,8 @@ function clustyclaplsqda(
     # Will store the prototype centers (in this version, = cluster centroids)
     Xproto = similar(X, nproto, nco(X))
     tabproto = list(DataFrame, nproto)
-    @inbounds for i in eachindex(lev)
-    #Threads.@threads for i in eachindex(lev)
+    #@inbounds for i in eachindex(lev)
+    Threads.@threads for i in eachindex(lev)
         ind = ycla .== lev[i]
         vX = vrow(X, ind)
         vy = vrow(y, ind)
