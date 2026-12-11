@@ -67,7 +67,8 @@ Xtest = rmrow(X, s)
 ytest = rmrow(y, s)
 
 nlvdis = 0 ; metric = :eucl 
-#nlvdis = 15 ; metric = :mah 
+#nlvdis = 15 ; metric = :mah
+#nlvdis = 0 ; metric = :cos
 nproto = 3
 nlv = 17
 kavg = 1
@@ -86,7 +87,7 @@ res = predict(model, Xtest) ;
 @head res.pred
 @show rmsep(res.pred, ytest)
 plotxy(res.pred, ytest; color = (:red, .5), bisect = true, xlabel = "Prediction",  
-    ylabel = "Observed").f    
+    ylabel = "Observed").f      
 ```
 """ 
 clustplsr(; kwargs...) = JchemoModel(clustplsr, nothing, kwargs)
@@ -120,7 +121,7 @@ function clustplsr(X, Y; kwargs...)
         rng = Random.MersenneTwister(par.seed)
         ) 
     ycla = string.(fitm_clust.assignments)
-    fitm = Jchemo.protoyclaplsr(X, Y, ycla; metric = par.metric, nlv = par.nlv, K = par.K,
+    fitm = Jchemo.clustyclaplsr(X, Y, ycla; metric = par.metric, nlv = par.nlv, K = par.K,
         kavg = par.kavg, h = par.h, criw = par.criw, squared = par.squared, tolw = par.tolw, 
         scalx = par.scalx, scaly = par.scaly) 
     Clustplsr(fitm, fitm_emb, fitm_clust, ycla, par)   

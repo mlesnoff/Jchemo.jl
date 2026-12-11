@@ -558,7 +558,7 @@ struct Protoplsr{Q<:Float}
     par::ParProtoplsr
 end
 
-struct Protoyclaplsr{Q<:Float}
+struct Clustyclaplsr{Q<:Float}
     fitm::Vector{Plsr}    
     fitm_emb::Union{Nothing, Plsr}
     Xproto::Matrix{Q}
@@ -570,7 +570,7 @@ struct Protoyclaplsr{Q<:Float}
 end
 
 struct Clustplsr
-    fitm::Protoyclaplsr
+    fitm::Clustyclaplsr
     fitm_emb::Union{Nothing, Plsr}
     fitm_clust::Clustering.KmeansResult
     ycla::Vector{String}
@@ -797,7 +797,7 @@ struct Lwplsqda{Q<:Float}
     par::ParLwplsqda
 end
 
-struct Protoyclaprobda{Q<:Float}
+struct Clustyclaprobda{Q<:Float}
     fitm::Vector{Union{Nothing, Plsprobda}}    
     fitm_emb::Union{Nothing, Plsr}
     Xproto::Matrix{Q}
@@ -808,7 +808,7 @@ struct Protoyclaprobda{Q<:Float}
 end
 
 struct Clustprobda
-    fitm::Protoyclaprobda
+    fitm::Clustyclaprobda
     fitm_emb::Union{Nothing, Plsr}
     fitm_clust::Clustering.KmeansResult
     ycla::Vector{String}

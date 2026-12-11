@@ -162,7 +162,7 @@ include("lwplsr.jl")
 include("lwplsravg.jl")
 
 include("protoplsr.jl")
-include("protoyclaplsr.jl")
+include("clustyclaplsr.jl")
 include("clustplsr.jl")
 
 include("svmr.jl")
@@ -223,7 +223,7 @@ include("knnda.jl")
 include("lwplslda.jl")
 include("lwplsqda.jl")
 
-include("protoyclaplsqda.jl")
+include("clustyclaplsqda.jl")
 include("clustplsqda.jl")
 
 include("svmda.jl")
