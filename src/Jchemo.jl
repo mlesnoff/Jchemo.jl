@@ -223,6 +223,7 @@ include("knnda.jl")
 include("lwplslda.jl")
 include("lwplsqda.jl")
 
+include("protoplsqda.jl")
 include("clustyclaplsqda.jl")
 include("clustplsqda.jl")
 
@@ -516,7 +517,7 @@ export
     lwmlrda,
     lwplsrda, 
     lwplslda, lwplsqda,
-    clustplsqda,
+    protoplsqda, clustplsqda,
 
     # One-class
     outstah, 

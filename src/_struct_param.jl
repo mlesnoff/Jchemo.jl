@@ -385,7 +385,7 @@ end
 Base.@kwdef mutable struct ParLwmlr{Q<:Float}    # lwmlr, lwmlrda                
     metric::Symbol = :eucl                  
     h::Q = Inf                        
-    k::Int = 1                              
+    k::Int = 30                              
     criw::Q = 4.                       
     squared::Bool = false                   
     tolw::Q = 1e-4                               
@@ -397,7 +397,7 @@ end
 Base.@kwdef mutable struct ParLwplsr{Q<:Float}  
     nlvdis::Int = 0                         
     metric::Symbol = :eucl                  
-    k::Int = 1                              
+    k::Int = 30                              
     h::Q = Inf                        
     criw::Q = 4.                       
     squared::Bool = false                   
@@ -412,7 +412,7 @@ end
 Base.@kwdef mutable struct ParLwplsravg{Q<:Float}
     nlvdis::Int = 0                         
     metric::Symbol = :eucl                  
-    k::Int = 1                              
+    k::Int = 30                              
     h::Q = Inf                        
     criw::Q = 4.                       
     squared::Bool = false                   
@@ -428,7 +428,7 @@ Base.@kwdef mutable struct ParProtoplsr{Q<:Float}
     nlvdis::Int = 0                         
     metric::Symbol = :eucl  
     nproto::Int = 2
-    k::Int = 1 
+    k::Int = 30 
     centroid::Bool = false
     typsamp::Symbol = :rand
     nlv::Int = 1  
@@ -444,7 +444,7 @@ Base.@kwdef mutable struct ParProtoplsr{Q<:Float}
 end
 
 Base.@kwdef mutable struct ParClustplsr{Q<:Float} 
-    nlvdis::Int = 0    # To do                         
+    nlvdis::Int = 0                             
     metric::Symbol = :eucl  
     nproto::Int = 2
     nlv::Int = 1
@@ -702,7 +702,7 @@ Base.@kwdef mutable struct ParLwplsda{Q<:Float}    # lwplsrda, lwplslda
     nlvdis::Int = 0                         
     metric::Symbol = :eucl                  
     h::Q = Inf                        
-    k::Int = 1                              
+    k::Int = 30                              
     criw::Q = 4.                       
     squared::Bool = false                   
     tolw::Q = 1e-4                    
@@ -717,7 +717,7 @@ Base.@kwdef mutable struct ParLwplsqda{Q<:Float}
     nlvdis::Int = 0                         
     metric::Symbol = :eucl                  
     h::Q = Inf                        
-    k::Int = 1                              
+    k::Int = 30                              
     criw::Q = 4.                       
     squared::Bool = false                   
     tolw::Q = 1e-4                    
@@ -729,8 +729,27 @@ Base.@kwdef mutable struct ParLwplsqda{Q<:Float}
     verbose::Bool = false                   
 end 
 
-Base.@kwdef mutable struct ParClustprobda{Q<:Float} 
-    nlvdis::Int = 0    # To do                         
+Base.@kwdef mutable struct ParProtoplsqda{Q<:Float}
+    nlvdis::Int = 0                             
+    metric::Symbol = :eucl  
+    nproto::Int = 2
+    k::Int = 30 
+    centroid::Bool = false
+    typsamp::Symbol = :rand
+    nlv::Int = 1
+    alpha::Q = .0
+    K::Int = 5   
+    kavg::Int = 1                              
+    h::Q = Inf                        
+    criw::Q = 4.                       
+    squared::Bool = false                   
+    tolw::Q = 1e-4                    
+    scalx::Symbol = :none  
+    seed::Union{Nothing, Int} = nothing
+end
+
+Base.@kwdef mutable struct ParClustplsqda{Q<:Float} 
+    nlvdis::Int = 0                             
     metric::Symbol = :eucl  
     nproto::Int = 2
     nlv::Int = 1

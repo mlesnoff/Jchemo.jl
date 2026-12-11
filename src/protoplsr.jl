@@ -1,7 +1,7 @@
 """
     protoplsr(; kwargs...)
     protoplsr(X, Y; kwargs...)
-Averaging prototype PLSR models (built on the neighborhood of prototype observations).
+Averaging prototype PLSR models.
 * `X` : X-data (n, p).
 * `Y` : Y-data (n, q).
 Keyword arguments:
@@ -12,8 +12,8 @@ Keyword arguments:
     `:sam` (spectral angular distance), `:cos` (cosine distance), `:cor` (correlation distance).
 * `nproto`: Nb. prototypes to define.
 * `k`: Nb. observations considered for the neighborhood of each prototype (= prototype neighborhood).
-* `centroid`: Boolean. If `true`, the prototype is defined by the mean of the neighborhood, else (default) it is defined 
-    directely by the sampled observation.
+* `centroid`: Boolean. If `true`, the prototype is defined by the mean of the neighborhood, 
+    else (default) it is defined directely by the sampled observation.
 * `typsamp`: Type of sampling used in `X` to sample the prototypes. Possible values are: `:rand`, `:ks`. 
 * `nlv` : Maximum nb. latent variables (LVs) for each PLSR prototype model.
 * `K` : Nb. folds (segments) in the K-fold cross-validation. 
@@ -129,17 +129,26 @@ function protoplsr(X, Y; kwargs...)
         resnn = getknn(fitm_emb.T, transf(fitm_emb, vrow(X, s_proto)); k = par.k, 
             metric = par.metric)
     end
-    # Prepare the optimization, the fit and the storage of the nproto prototype models 
-    segm = segmkf(par.k, par.K; rep = 1, seed = 1234)  # K-fold CV within each prototype neighborood (size k)    
-    fitm = list(Plsr, par.nproto)
-    coefs = list(NamedTuple, par.nproto)
-    # Will store the prototype centers (can be redefined by centroids, see below)
+    # Will store the prototype centers (eventually redefined later by centroids)
     Xproto = similar(X, par.nproto, p)
     Yproto = similar(Y, par.nproto, q)
+    # Prepare the optimization/fit/storage of the nproto prototype models 
+    segm = segmkf(par.k, par.K; rep = 1, seed = par.seed)  # K-fold CV within each prototype neighborood (size k)    
+    fitm = list(Plsr, par.nproto)
+    coefs = list(NamedTuple, par.nproto)
     #@inbounds for i in eachindex(s_proto) 
     Threads.@threads for i in eachindex(s_proto)
         vX = vrow(X, resnn.ind[i])
         vY = vrow(Y, resnn.ind[i])
+        # Eventually redefine the prototype centers
+        if par.centroid          
+            Xproto[i, :] .= colmean(vX)
+            Yproto[i, :] .= colmean(vY)    
+        else
+            Xproto[i, :] .= vrow(X, s_proto[i])
+            Yproto[i, :] .= vrow(Y, s_proto[i])
+        end
+        # End
         pars = mpar(scalx = [par.scalx], scaly = [par.scaly])
         model = plskern()
         rescv = gridcv(model, vX, vY; segm, score = rmsep, pars, nlv = 0:par.nlv).res
@@ -151,20 +160,12 @@ function protoplsr(X, Y; kwargs...)
             A = Matrix(rescv[:, (s - q + 1):end])
             vscor = sqrt.(rowsum(A.^2))
         end
+        # End
         u = findall(vscor .== minimum(vscor))[1]
-        # Fit and store the optimized model
+        # Fit/store the optimized model
         fitm[i] = plskern(vX, vY; nlv = rescv.nlv[u], scalx = rescv.scalx[u], scaly = rescv.scaly[u])
         coefs[i] = coef(fitm[i])
-        # Eventually redefine the prototype centers
-        if par.centroid          
-            Xproto[i, :] .= colmean(vX)
-            Yproto[i, :] .= colmean(vY)    
-        else
-            Xproto[i, :] .= vrow(X, s_proto[i])
-            Yproto[i, :] .= vrow(Y, s_proto[i])
-        end
     end
-    # Outputs
     Protoplsr(fitm, fitm_emb, Xproto, Yproto, coefs, resnn, par)  
 end
 
@@ -198,7 +199,7 @@ function predict(object::Protoplsr, X)
     # Compute the predictions
     listw = list(Vector{Q}, m)
     pred = zeros(Q, m, q)
-    #@inbounds for i = 1:m
+    #@inbounds for i in eachindex(listnn)
     Threads.@threads for i in eachindex(listnn)  
         s = listnn[i]
         w = winvs(res.d[i]; h, criw, squared)

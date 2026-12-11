@@ -59,6 +59,7 @@ kavg = 1
 model = clustplsqda(; nlvdis, metric, nproto, nlv, alpha, kavg, seed = 1234) ;
 fit!(model, Xtrain, ytrain)
 @names model
+@names model.fitm
 
 res = predict(model, Xtest) ;
 @names res 
@@ -73,13 +74,13 @@ function clustplsqda(X, y; kwargs...)
     X = ensure_mat(X)
     y = ensure_vec(y)
     Q = eltype(X)
-    par = recovkw(ParClustprobda{Q}, kwargs).par 
+    par = recovkw(ParClustplsqda{Q}, kwargs).par 
     if par.nlvdis == 0
         fitm_emb = nothing
         csx = cscale(X; centrx = :none, scalx = par.scalx)
         zX = fscale(X, csx.scales)
     else
-        prior = :unif  # assume unbalanced clusters
+        prior = :unif  # assume unbalanced classes
         fitm_emb = plsrda(X, y; nlv = par.nlvdis, prior, scalx = par.scalx).fitm_emb
         zX = fitm_emb.T
     end
@@ -103,10 +104,10 @@ function clustplsqda(X, y; kwargs...)
         metric = par.metric, nlv = par.nlv, alpha = par.alpha, 
         K = par.K, kavg = par.kavg, h = par.h, criw = par.criw, 
         squared = par.squared, tolw = par.tolw, scalx = par.scalx) 
-    Clustprobda(fitm, fitm_emb, fitm_clust, ycla, par)   
+    Clustplsprobda(fitm, fitm_emb, fitm_clust, ycla, par)   
 end
 
-function predict(object::Clustprobda, X)
+function predict(object::Clustplsprobda, X)
     Jchemo.predict(object.fitm, X) 
 end
 

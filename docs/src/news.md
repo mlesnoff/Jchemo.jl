@@ -3,7 +3,8 @@
 ## *Version 0.12.1 dev*
 
 - News
-    - **clustplsqda** Clustered PLS-QDA
+    - **protoplsqda** Averaging prototype PLSQDA models.
+    - **clustplsqda** Clustered PLS-QDA.
 
 - Modifications
     - Code cleaning.

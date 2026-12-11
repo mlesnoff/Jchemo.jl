@@ -247,6 +247,7 @@
     - **lwplsqda** kNN Locally weighted PLS-QDA (kNN-LWPLS-QDA, with continuum)
 
     *Prototype-based models*
+    - **protoplsqda** Averaging prototype PLSQDA models
     - **clustplsqda** Clustered PLS-QDA
 
 ### Vote within neighbors

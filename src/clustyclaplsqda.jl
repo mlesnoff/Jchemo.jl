@@ -1,14 +1,12 @@
 # Not exported
 
-function clustyclaplsqda(
-        X::AbstractMatrix{Q}, y::AbstractVector{String}, ycla::AbstractVector{String}; 
+function clustyclaplsqda(X::AbstractMatrix{Q}, y::AbstractVector{String}, ycla::AbstractVector{String}; 
         nlvdis::Int = 0, metric::Symbol = :eucl, 
         nlv::Int, alpha::Q = .0, 
         K::Int = 5, rep::Int = 1, 
         kavg::Int = 1, h::Q = 1., criw::Q = 4., squared::Bool = false, tolw::Q = 1e-4, 
-        scalx::Symbol = :none
-        ) where {Q<:Float}
-    prior = :unif   # assume unbalanced clusters, and unblanced classes within each cluster
+        scalx::Symbol = :none) where {Q<:Float}
+    prior = :unif   # assume unbalanced clusters, and unbalanced classes within each cluster
     par = (nlvdis = nlvdis, metric, nlv, alpha, K, kavg, h, criw, squared, tolw, scalx)
     taby = tab(ycla)
     lev = taby.lev         # clusters (each cluster = one prototype)
@@ -18,7 +16,7 @@ function clustyclaplsqda(
     if par.nlvdis == 0
         fitm_emb = nothing
     else
-        fitm_emb = plsrda(X, y; nlv = par.nlvdis, prior, scalx = par.scalx).fitm_emb
+        fitm_emb = plsrda(X, ycla; nlv = par.nlvdis, prior, scalx = par.scalx).fitm_emb
     end
     # Prepare the fit and the storage of the nproto prototype models 
     fitm = Array{Union{Nothing, Plsprobda}}(undef, nproto)
@@ -40,17 +38,17 @@ function clustyclaplsqda(
             rescv = gridcv(model, vX, vy; segm, score = merrp, pars, nlv = 1:nlv).res
             vscor = rescv.y1
             u = findall(vscor .== minimum(vscor))[1]
-            # Fit and store the optimized model
+            # Fit/store the optimized model
             fitm[i] = plsqda(vX, vy; nlv = rescv.nlv[u], prior = rescv.prior[u], alpha = rescv.alpha[u], 
                 scalx = rescv.scalx[u])
         else 
             fitm[i] = nothing
         end
     end
-    Clustyclaprobda(fitm, fitm_emb, Xproto, tabproto, ni, lev, par) 
+    Clustyclaplsprobda(fitm, fitm_emb, Xproto, tabproto, ni, lev, par) 
 end
 
-function predict(object::Clustyclaprobda, X)
+function predict(object::Clustyclaplsprobda, X)
     X = ensure_mat(X)
     m = nro(X)
     Q = eltype(object.Xproto)

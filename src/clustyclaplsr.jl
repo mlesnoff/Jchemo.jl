@@ -1,12 +1,10 @@
 # Not exported
 
-function clustyclaplsr(
-        X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, ycla::AbstractVector{String}; 
+function clustyclaplsr(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, ycla::AbstractVector{String}; 
         nlvdis::Int = 0, metric::Symbol = :eucl, 
         nlv::Int, K::Int = 5, 
         kavg::Int = 1, h::Q = 1., criw::Q = 4., squared::Bool = false, 
-        tolw::Q = 1e-4, scalx::Symbol = :none, scaly::Symbol = :none
-        ) where {Q<:Float}
+        tolw::Q = 1e-4, scalx::Symbol = :none, scaly::Symbol = :none) where {Q<:Float}
     par = (nlvdis = nlvdis, metric, nlv, K, kavg, h, criw, squared, tolw, scalx, scaly)
     q = nco(Y)
     taby = tab(ycla)
@@ -19,12 +17,12 @@ function clustyclaplsr(
     else
         fitm_emb = plskern(X, Y; nlv = par.nlvdis, scalx = par.scalx, scaly = par.scaly)
     end
-    # Prepare the fit and the storage of the nproto prototype models 
-    fitm = list(Plsr, nproto)
-    coefs = list(NamedTuple, nproto)
     # Will store the prototype centers (in this version, = cluster centroids)
     Xproto = similar(X, nproto, nco(X))
     Yproto = similar(Y, nproto, nco(Y))
+    # Prepare the fit/storage of the nproto prototype models 
+    fitm = list(Plsr, nproto)
+    coefs = list(NamedTuple, nproto)
     #@inbounds for i in eachindex(lev)
     Threads.@threads for i in eachindex(lev)
         ind = ycla .== lev[i]
@@ -44,8 +42,9 @@ function clustyclaplsr(
             A = Matrix(rescv[:, (s - q + 1):end])
             vscor = sqrt.(rowsum(A.^2))
         end
+        # end
         u = findall(vscor .== minimum(vscor))[1]
-        # Fit and store the optimized model
+        # Fit/store the optimized model
         fitm[i] = plskern(vX, vY; nlv = rescv.nlv[u], scalx = rescv.scalx[u], scaly = rescv.scaly[u])
         coefs[i] = coef(fitm[i])
     end

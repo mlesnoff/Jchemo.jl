@@ -797,7 +797,15 @@ struct Lwplsqda{Q<:Float}
     par::ParLwplsqda
 end
 
-struct Clustyclaprobda{Q<:Float}
+struct Protoplsprobda{Q<:Float}
+    fitm::Vector{Union{Nothing, Plsprobda}}    
+    fitm_emb::Union{Nothing, Plsr}
+    Xproto::Matrix{Q}
+    tabproto::Vector{DataFrame}
+    par::ParProtoplsqda
+end
+
+struct Clustyclaplsprobda{Q<:Float}
     fitm::Vector{Union{Nothing, Plsprobda}}    
     fitm_emb::Union{Nothing, Plsr}
     Xproto::Matrix{Q}
@@ -807,12 +815,12 @@ struct Clustyclaprobda{Q<:Float}
     par::NamedTuple
 end
 
-struct Clustprobda
-    fitm::Clustyclaprobda
+struct Clustplsprobda
+    fitm::Clustyclaplsprobda
     fitm_emb::Union{Nothing, Plsr}
     fitm_clust::Clustering.KmeansResult
     ycla::Vector{String}
-    par::ParClustprobda
+    par::ParClustplsqda
 end
 
 # Svm, Trees
