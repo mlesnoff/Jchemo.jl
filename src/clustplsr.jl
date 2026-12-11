@@ -121,7 +121,8 @@ function clustplsr(X, Y; kwargs...)
         rng = Random.MersenneTwister(par.seed)
         ) 
     ycla = string.(fitm_clust.assignments)
-    fitm = Jchemo.clustyclaplsr(X, Y, ycla; metric = par.metric, nlv = par.nlv, K = par.K,
+    fitm = Jchemo.clustyclaplsr(X, Y, ycla; nlvdis = par.nlvdis, metric = par.metric, 
+        nlv = par.nlv, K = par.K,
         kavg = par.kavg, h = par.h, criw = par.criw, squared = par.squared, tolw = par.tolw, 
         scalx = par.scalx, scaly = par.scaly) 
     Clustplsr(fitm, fitm_emb, fitm_clust, ycla, par)   

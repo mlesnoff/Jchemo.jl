@@ -11,8 +11,8 @@ Keyword arguments:
     the `kavg` prototype models. Possible values are (see function `getknn`): `:eucl` (Euclidean), `:mah` (Mahalanobis), 
     `:sam` (spectral angular distance), `:cos` (cosine distance), `:cor` (correlation distance).
 * `nproto`: Nb. prototypes to define.
-* `k`: Nb. observations considered for the neighborhood of each prototype (= prototype neighborhood).
 * `typsamp`: Type of sampling used in `X` to sample the prototypes. Possible values are: `:rand`, `:ks`. 
+* `k`: Nb. observations considered for the neighborhood of each prototype (= prototype neighborhood).
 * `centroid`: Boolean. If `true`, the prototype is defined by the mean of the neighborhood, 
     else (default) it is defined directely by the sampled observation.
 * `nlv` : Maximum nb. latent variables (LVs) for each PLSR prototype model.

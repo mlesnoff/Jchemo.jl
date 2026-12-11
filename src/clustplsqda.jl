@@ -100,10 +100,10 @@ function clustplsqda(X, y; kwargs...)
         rng = Random.MersenneTwister(par.seed)
         ) 
     ycla = string.(fitm_clust.assignments)
-    fitm = Jchemo.clustyclaplsqda(X, y, ycla; 
-        metric = par.metric, nlv = par.nlv, alpha = par.alpha, 
-        K = par.K, kavg = par.kavg, h = par.h, criw = par.criw, 
-        squared = par.squared, tolw = par.tolw, scalx = par.scalx) 
+    fitm = Jchemo.clustyclaplsqda(X, y, ycla; nlvdis = par.nlvdis, metric = par.metric, 
+        nlv = par.nlv, alpha = par.alpha, K = par.K, 
+        kavg = par.kavg, h = par.h, criw = par.criw, squared = par.squared, 
+        tolw = par.tolw, scalx = par.scalx) 
     Clustplsprobda(fitm, fitm_emb, fitm_clust, ycla, par)   
 end
 
