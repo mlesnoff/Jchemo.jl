@@ -24,7 +24,7 @@ Keyword arguments:
 * `seed` : Eventual seed for the `Random.MersenneTwister` generator used to initialize the kmeans algorithm. 
 
 Function `clustplsr` implements an averaging of prototype PLSR models, where prototypes are defined as mutually 
-exclusive clusters (in this function, the clusters are defined using kmeans).
+exclusive clusters. In this function, the clusters are defined using kmeans.
 
 *Distance computations*
 * In the actual version of the function, the dissimilarities between observations are computed on the original X-data or 

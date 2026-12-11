@@ -1,6 +1,12 @@
 # News
 
-## *Version 0.12.1 dev*
+## *Version 0.12.2 dev*
+
+- Modifications
+    - Code cleaning.
+
+
+## *Version 0.12.1*
 
 - News
     - **protoplsqda** Averaging prototype PLSQDA models.
