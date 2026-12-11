@@ -30,39 +30,41 @@ is used instead of PLSR (and the averaging is replaced by a weighted vote). See 
 ```julia
 using Jchemo, JchemoData, JLD2, CairoMakie
 path_jdat = dirname(dirname(pathof(JchemoData)))
-db = joinpath(path_jdat, "data/cassav.jld2") 
+db = joinpath(path_jdat, "data/forages2.jld2")
 @load db dat
 @names dat
-X = dat.X 
-y = dat.Y.tbc
-year = dat.Y.year
-tab(year)
-s = year .<= 2012
-Xtrain = X[s, :]
-ytrain = y[s]
-Xtest = rmrow(X, s)
-ytest = rmrow(y, s)
+@head X = dat.X
+@head Y = dat.Y
+y = Y.typ 
+tab(y)
+n = nro(X) 
+s = Bool.(Y.test)
+Xtrain = rmrow(X, s)
+ytrain = rmrow(y, s)
+Xtest = X[s, :]
+ytest = y[s]
+ntrain = nro(Xtrain)
+ntest = nro(Xtest)
+(ntot = n, ntrain, ntest)
+tab(ytrain)
+tab(ytest)
 
-nlvdis = 0 ; metric = :eucl 
-#nlvdis = 15 ; metric = :mah 
-nproto = 3
-nlv = 17
+nproto = 2
+nlvdis = 0 ; metric = :eucl
+#nlvdis = 10 ; metric = :eucl
+#nlvdis = 10 ; metric = :mah
+#nlvdis = 0 ; metric = :cos
+nlv = 15 ; alpha = .5
 kavg = 1
-model = clustplsqda(; nlvdis, metric, nproto, nlv, kavg, seed = 1234) ; 
+model = clustplsqda(; nlvdis, metric, nproto, nlv, alpha, kavg, seed = 1234) ;
 fit!(model, Xtrain, ytrain)
 @names model
-@names model.fitm 
-@names fitm = model.fitm
-tab(fitm.ycla)
-@names fitm.fitm
-fitm.fitm.coefs
 
-res = predict(model, Xtest) ; 
+res = predict(model, Xtest) ;
 @names res 
 @head res.pred
-@show rmsep(res.pred, ytest)
-plotxy(res.pred, ytest; color = (:red, .5), bisect = true, xlabel = "Prediction",  
-    ylabel = "Observed").f    
+@show merrp(res.pred, ytest)
+conf(res.pred, ytest).cnt   
 ```
 """ 
 clustplsqda(; kwargs...) = JchemoModel(clustplsqda, nothing, kwargs)
@@ -97,12 +99,10 @@ function clustplsqda(X, y; kwargs...)
         rng = Random.MersenneTwister(par.seed)
         ) 
     ycla = string.(fitm_clust.assignments)
-    fitm = Jchemo.clustyclaplsqda(
-        X, y, ycla; 
+    fitm = Jchemo.clustyclaplsqda(X, y, ycla; 
         metric = par.metric, nlv = par.nlv, alpha = par.alpha, 
         K = par.K, kavg = par.kavg, h = par.h, criw = par.criw, 
-        squared = par.squared, tolw = par.tolw, scalx = par.scalx
-        ) 
+        squared = par.squared, tolw = par.tolw, scalx = par.scalx) 
     Clustprobda(fitm, fitm_emb, fitm_clust, ycla, par)   
 end
 
