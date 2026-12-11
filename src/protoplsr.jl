@@ -12,9 +12,9 @@ Keyword arguments:
     `:sam` (spectral angular distance), `:cos` (cosine distance), `:cor` (correlation distance).
 * `nproto`: Nb. prototypes to define.
 * `k`: Nb. observations considered for the neighborhood of each prototype (= prototype neighborhood).
+* `typsamp`: Type of sampling used in `X` to sample the prototypes. Possible values are: `:rand`, `:ks`. 
 * `centroid`: Boolean. If `true`, the prototype is defined by the mean of the neighborhood, 
     else (default) it is defined directely by the sampled observation.
-* `typsamp`: Type of sampling used in `X` to sample the prototypes. Possible values are: `:rand`, `:ks`. 
 * `nlv` : Maximum nb. latent variables (LVs) for each PLSR prototype model.
 * `K` : Nb. folds (segments) in the K-fold cross-validation. 
 * `kavg` : Nb. prototype models whose predictions are averaged to compute the final prediction.
@@ -81,10 +81,9 @@ Xtest = rmrow(X, s)
 ytest = rmrow(y, s)
 
 nlvdis = 15 ; metric = :mah 
-nproto = 100
-k = 80
+nproto = 100 ; k = 80
 nlv = 15
-kavg = 5 ; h = 1 
+kavg = 5 ; h = 1. 
 model = protoplsr(; nlvdis, metric, nproto, k, nlv, kavg, h, seed = 1234) 
 #model = protoplsr(; nlvdis, metric, nproto, k, nlv, kavg, h, scalx = :std, seed = 1234) 
 fit!(model, Xtrain, ytrain)
@@ -98,7 +97,7 @@ res = predict(model, Xtest) ;
 @head res.pred
 @show rmsep(res.pred, ytest)
 plotxy(res.pred, ytest; color = (:red, .5), bisect = true, xlabel = "Prediction",  
-    ylabel = "Observed").f           
+    ylabel = "Observed").f             
 ```
 """ 
 protoplsr(; kwargs...) = JchemoModel(protoplsr, nothing, kwargs)

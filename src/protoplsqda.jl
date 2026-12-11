@@ -12,9 +12,9 @@ Keyword arguments:
     `:sam` (spectral angular distance), `:cos` (cosine distance), `:cor` (correlation distance).
 * `nproto`: Nb. prototypes to define.
 * `k`: Nb. observations considered for the neighborhood of each prototype (= prototype neighborhood).
+* `typsamp`: Type of sampling used in `X` to sample the prototypes. Possible values are: `:rand`, `:ks`. 
 * `centroid`: Boolean. If `true`, the prototype is defined by the mean of the neighborhood, 
     else (default) it is defined directely by the sampled observation.
-* `typsamp`: Type of sampling used in `X` to sample the prototypes. Possible values are: `:rand`, `:ks`. 
 * `nlv` : Maximum nb. latent variables (LVs) for each PLSR prototype model.
 * `alpha` : Scalar (∈ [0, 1]) defining the continuum between QDA (`alpha = 0`) and LDA (`alpha = 1`).
 * `K` : Nb. folds (segments) in the K-fold cross-validation. 
@@ -59,8 +59,8 @@ nlvdis = 0 ; metric = :eucl
 #nlvdis = 0 ; metric = :cos
 nproto = 200 ; k = 60
 nlv = 15 ; alpha = .5
-kavg = 1
-model = protoplsqda(; nlvdis, metric, nproto, k, nlv, alpha, kavg, seed = 1234) ;
+kavg = 10 ; h = 3.
+model = protoplsqda(; nlvdis, metric, nproto, k, nlv, alpha, kavg, h, seed = 1234) ;
 fit!(model, Xtrain, ytrain)
 @names model
 @names model.fitm

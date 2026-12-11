@@ -429,8 +429,8 @@ Base.@kwdef mutable struct ParProtoplsr{Q<:Float}
     metric::Symbol = :eucl  
     nproto::Int = 2
     k::Int = 30 
-    centroid::Bool = false
     typsamp::Symbol = :rand
+    centroid::Bool = false
     nlv::Int = 1  
     K::Int = 5    
     kavg::Int = 1                              
@@ -734,8 +734,8 @@ Base.@kwdef mutable struct ParProtoplsqda{Q<:Float}
     metric::Symbol = :eucl  
     nproto::Int = 2
     k::Int = 30 
-    centroid::Bool = false
     typsamp::Symbol = :rand
+    centroid::Bool = false
     nlv::Int = 1
     alpha::Q = .0
     K::Int = 5   
