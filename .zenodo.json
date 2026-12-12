@@ -3,7 +3,7 @@
   "upload_type": "software",
   "communities": [
     {
-      "identifier": "Jchemo"
+      "identifier": "Jchemo - Chemometrics and Machine learning with Julia"
     }
   ]
 }

@@ -396,7 +396,9 @@ contact: **matthieu.lesnoff@cirad.fr**
 ### **How to cite**
 
 Lesnoff, M. 2021. Jchemo: A Julia tool-box for chemometrics and machine learning. https://github.com/mlesnoff/Jchemo.jl. 
-UMR SELMET, Univ Montpellier, CIRAD, INRA, Institut Agro, Montpellier, France
+UMR SELMET, Univ Montpellier, CIRAD, INRA, Institut Agro, Montpellier, France. 
+https://zenodo.org/records/25096229
+
 
 ###  **Acknowledgments**
 
