@@ -74,12 +74,14 @@ function getknn(Xtrain, X; metric::Symbol = :eucl, k::Int = 1)
     #    tree = NearestNeighbors.BruteTree(Xtrain', Jchemo.WasDist())
     # End
     end
-    # 'ind' and 'd' are lists
-    mt = methods(knn).ms[1] 
-    if mt.nargs == 5   # Clustering 0.4
+    # Manage the case NN 0.4 vs 1.0
+    m = length(methods(NearestNeighbors.knn).ms)
+    if m > 1       # NN 0.4
         ind, d = NearestNeighbors.knn(tree, X', k, true)
-    else               # Clustering 1.0
+    elseif m == 1  # NN 1.0
         ind, d = NearestNeighbors.knn(tree, X', k)
+        ind = collect.(ind)
+        d = collect.(d)
     end       
     # Possible alternative for output 'ind': ind = reduce(hcat, ind)'
     (ind = ind, d)
