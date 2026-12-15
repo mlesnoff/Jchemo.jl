@@ -30,9 +30,9 @@ pweight(T::DataType, x::AbstractVector{Q}) where Q<:Real = pweight(T.(x))
 
 """ 
     pweightcla(y::AbstractVector{String}; 
-        prior::Union{Symbol, Vector{Q}} = :prop) where {Q<:Float}
+        prior::Union{Symbol, AbstractVector{Q}} = :prop) where {Q<:Float}
     pweightcla(T::DataType, y::AbstractVector{String}; 
-        prior::Union{Symbol, Vector{Q}} = :prop) where {Q<:Float}
+        prior::Union{Symbol, AbstractVector{Q}} = :prop) where {Q<:Float}
 Compute observation weights for a categorical variable, given specified sub-total weights for the classes.
 * `y` : A categorical variable (class membership) (n). Must be a vector of `String`.
 * `Q` : A data type (e.g., `Float32`).
@@ -59,10 +59,10 @@ res = aggsumv(weights.values, y)
 ```
 """
 pweightcla(y::AbstractVector{String}; 
-    prior::Union{Symbol, Vector{Q}} = :prop) where {Q<:Float} = pweightcla(Float64, y; prior) 
+    prior::Union{Symbol, AbstractVector{Q}} = :prop) where {Q<:Float} = pweightcla(Float64, y; prior) 
 
 function pweightcla(T::DataType, y::AbstractVector{String}; 
-        prior::Union{Symbol, Vector{Q}} = :prop) where {Q<:Float}
+        prior::Union{Symbol, AbstractVector{Q}} = :prop) where {Q<:Float}
     n = length(y)
     res = tab(y)
     lev = res.lev
@@ -86,8 +86,8 @@ end
 ##### Weighting rows or columns
 
 """
-    fweightr(X::AbstMatVec{Q}, v::Vector{Q}) where {Q<:Float}
-    fweightr!(X::AbstMatVec{Q}, v::Vector{Q}) where {Q<:Float}
+    fweightr(X::AbstMatVec{Q}, v::AbstractVector{Q}) where {Q<:Float}
+    fweightr!(X::AbstMatVec{Q}, v::AbstractVector{Q}) where {Q<:Float}
 Weight each row of a matrix.
 * `X` : Matrix (n, p) or vector (n).
 * `v` : A weighting vector (n).
@@ -105,13 +105,13 @@ fweightr!(X, v)
 X
 ```
 """ 
-fweightr(X::AbstMatVec{Q}, v::Vector{Q}) where {Q<:Float} = v .* X
+fweightr(X::AbstMatVec{Q}, v::AbstractVector{Q}) where {Q<:Float} = v .* X
 
-fweightr!(X::AbstMatVec{Q}, v::Vector{Q}) where {Q<:Float} = X .= v .* X
+fweightr!(X::AbstMatVec{Q}, v::AbstractVector{Q}) where {Q<:Float} = X .= v .* X
 
 """
-    fweightc(X::AbstractMatrix{Q}, v::Vector{Q}) where {Q<:Float}
-    fweightc!(X::AbstractMatrix{Q}, v::Vector{Q}) where {Q<:Float}
+    fweightc(X::AbstractMatrix{Q}, v::AbstractVector{Q}) where {Q<:Float}
+    fweightc!(X::AbstractMatrix{Q}, v::AbstractVector{Q}) where {Q<:Float}
 Weight each column of a matrix.
 * `X` : Matrix (n, p) or vector (n).
 * `v` : A weighting vector (p).
@@ -129,8 +129,8 @@ fweightc!(X, v)
 X
 ```
 """ 
-fweightc(X::AbstractMatrix{Q}, v::Vector{Q}) where {Q<:Float} = v' .* X
+fweightc(X::AbstractMatrix{Q}, v::AbstractVector{Q}) where {Q<:Float} = v' .* X
 
-fweightc!(X::AbstractMatrix{Q}, v::Vector{Q}) where {Q<:Float} = X .= v' .* X
+fweightc!(X::AbstractMatrix{Q}, v::AbstractVector{Q}) where {Q<:Float} = X .= v' .* X
 
 

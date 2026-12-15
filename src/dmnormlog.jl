@@ -3,7 +3,7 @@
     dmnormlog(X; kwargs...)
     dmnormlog!(X::Matrix{Q}; kwargs...) where {Q<:Float}
     dmnormlog(mu, S; kwargs...)
-    dmnormlog!(mu::Vector{Q}, S::Matrix{Q}; kwargs...) where {Q<:Float}
+    dmnormlog!(mu::AbstractVector{Q}, S::Matrix{Q}; kwargs...) where {Q<:Float}
 Logarithm of the normal probability density estimation.
     * `X` : X-data (n, p) used to estimate the mean `mu` and the covariance matrix `S`. If `X` is not given, 
         `mu` and `S` must be provided in `kwargs`.
@@ -73,7 +73,7 @@ function dmnormlog(mu, S; kwargs...)
     dmnormlog!(copy(vec(mu)), copy(ensure_mat(S)); kwargs...) 
 end
 
-function dmnormlog!(mu::Vector{Q}, S::Matrix{Q}; kwargs...) where {Q<:Float}
+function dmnormlog!(mu::AbstractVector{Q}, S::Matrix{Q}; kwargs...) where {Q<:Float}
     par = recovkw(ParDmnorm, kwargs).par
     U = cholesky!(Hermitian(copy(S))).U   # cholesky! modifies S
     if par.simpl 

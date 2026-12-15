@@ -1,9 +1,9 @@
 """
     locwlv(Xtrain::Matrix{Q}, Ytrain::Matrix{Q}, X::Matrix{Q}; listnn::Vector{Vector{Int}}, 
-        listw::Union{Nothing, Vector{Vector{Q}}} = nothing, algo::Function, nlv::Union{Int, AbstractVector{Int}}, 
+        listw::Union{Nothing, Vector{AbstractVector{Q}}} = nothing, algo::Function, nlv::Union{Int, AbstractVector{Int}}, 
         store::Bool = false, kwargs...) where {Q<:Float}
     locwlv(Xtrain::Matrix{Q}, ytrain::Vector{String}, X::Matrix{Q}; listnn::Vector{Vector{Int}}, 
-        listw::Union{Nothing, Vector{Vector{Q}}} = nothing, algo::Function, nlv::Union{Int, AbstractVector{Int}}, 
+        listw::Union{Nothing, Vector{AbstractVector{Q}}} = nothing, algo::Function, nlv::Union{Int, AbstractVector{Int}}, 
         store::Bool = false, kwargs...) where {Q<:Float}
 * `Xtrain` : Training X-data (n, p).
 * `Ytrain` : Training Y-data (n, q).
@@ -21,7 +21,7 @@ Keyword arguments:
 Same as [`locw`](@ref) but specific and much faster for LV-based models (e.g., PLSR).
 """
 function locwlv(Xtrain::Matrix{Q}, Ytrain::Matrix{Q}, X::Matrix{Q}; listnn::Vector{Vector{Int}}, 
-        listw::Union{Nothing, Vector{Vector{Q}}} = nothing, algo::Function, nlv::Union{Int, AbstractVector{Int}}, 
+        listw::Union{Nothing, Vector{AbstractVector{Q}}} = nothing, algo::Function, nlv::Union{Int, AbstractVector{Int}}, 
         store::Bool = false, kwargs...) where {Q<:Float}
     p = nco(Xtrain)
     q = nco(Ytrain)
@@ -61,7 +61,7 @@ function locwlv(Xtrain::Matrix{Q}, Ytrain::Matrix{Q}, X::Matrix{Q}; listnn::Vect
 end
 
 function locwlv(Xtrain::Matrix{Q}, ytrain::Vector{String}, X::Matrix{Q}; listnn::Vector{Vector{Int}}, 
-        listw::Union{Nothing, Vector{Vector{Q}}} = nothing, algo::Function, nlv::Union{Int, AbstractVector{Int}}, 
+        listw::Union{Nothing, Vector{AbstractVector{Q}}} = nothing, algo::Function, nlv::Union{Int, AbstractVector{Int}}, 
         store::Bool = false, kwargs...) where {Q<:Float}
     p = nco(Xtrain)
     m = nro(X)

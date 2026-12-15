@@ -52,8 +52,8 @@ function sampdatf(Y::DataFrame, k::Union{Int, Vector{Int}}, id::Vector = collect
     p = nco(Y)
     nam = names(Y)
     Q = eltype(id)
-    train = list(Vector{Q}, p)  
-    test = list(Vector{Q}, p)
+    train = list(AbstractVector{Q}, p)  
+    test = list(AbstractVector{Q}, p)
     if length(k) == 1
         k = fill(k, p)
     end

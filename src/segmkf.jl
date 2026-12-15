@@ -47,7 +47,7 @@ group[segm[i][3]]
 function segmkf(n::Int, K::Int; rep = 1, seed::Union{Nothing, Int} = nothing)
     Q = Vector{Int}
     m = K - n % K ;
-    s = list(Vector{Q}, rep)
+    s = list(AbstractVector{Q}, rep)
     if isnothing(seed)
         vseed = [nothing for i in eachindex(s)]
     else 
@@ -66,7 +66,7 @@ end
 
 function segmkf(group::Vector{String}, K::Int; rep = 1, seed::Union{Nothing, Int} = nothing)
     Q = Vector{Int}
-    s = list(Vector{Q}, rep)
+    s = list(AbstractVector{Q}, rep)
     if isnothing(seed)
         vseed = [nothing for i in eachindex(s)]
     else 

@@ -1,6 +1,6 @@
 """
-    winvs(d::Vector{T}; h::T = 2., criw::T = 4., squared::Bool = false) where {T<:Float}
-    winvs!(d::Vector{T}; h::T = 2., criw::T = 4., squared::Bool = false) where {T<:Float}
+    winvs(d::AbstractVector{Q}; h::Q = 2., criw::Q = 4., squared::Bool = false) where {Q<:Float}
+    winvs!(d::AbstractVector{Q}; h::Q = 2., criw::Q = 4., squared::Bool = false) where {Q<:Float}
 Compute weights from distances using an inverse scaled exponential function.
 * `d` : A vector of distances.
 Keyword arguments:
@@ -44,39 +44,39 @@ d = collect(0:.5:15) ;
 h = [.5, 1, 1.5, 2.5, 5, 10, Inf] 
 #h = [1, 2, 5, Inf] 
 w = winvs(d; h = h[1]) 
-f = Figure(size = (500, 400))
-ax = Axis(f, xlabel = "Distance", ylabel = "Weight")
+f = Figure(size = (500, 300))
+ax = Axis(f[1, 1], xlabel = "Distance", ylabel = "Weight")
 lines!(ax, d, w, label = string("h = ", h[1]))
 for i = 2:length(h)
     w = winvs(d; h = h[i])
     lines!(ax, d, w, label = string("h = ", h[i]))
 end
-axislegend("Values of h"; position = :lb)
-f[1, 1] = ax
+f[1, 2] = Legend(f, ax, framevisible = false)
+#axislegend("Values of h"; position = :lb)
 f
 ```
 """  
-function winvs(d::Vector{T}; h::T = 2., criw::T = 4., squared::Bool = false) where {T<:Float}
+function winvs(d::AbstractVector{Q}; h::Q = 2., criw::Q = 4., squared::Bool = false) where {Q<:Float}
     w = copy(d)
     winvs!(w; h, criw, squared)
     w
 end
 
-function winvs!(d::Vector{T}; h::T = 2., criw::T = 4., squared::Bool = false) where {T<:Float}
+function winvs!(d::AbstractVector{Q}; h::Q = 2., criw::Q = 4., squared::Bool = false) where {Q<:Float}
     if squared
         @. d = d^2 
     end
     sigma = madv(d)
-    if sigma == 0 ; sigma = eps(T) ; end
+    if sigma == 0 ; sigma = eps(Q) ; end
     cutoff_d = medv(d) + criw * sigma
-    @. d = ifelse(d <= cutoff_d, exp(-d / (h * sigma)), zero(T))
+    @. d = ifelse(d <= cutoff_d, exp(-d / (h * sigma)), zero(Q))
     # Alternative, e.g.: 
     # d .= wdis(d; typw = :bisquare)
     dmax = maximum(d) 
     if dmax > 0
         @. d = d / dmax
     else
-        d .= ones(T)
+        d .= ones(Q)
     end
     return
 end

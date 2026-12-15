@@ -1,9 +1,9 @@
 """
     locw(Xtrain::Matrix{Q}, Ytrain::Matrix{Q}, X::Matrix{Q}; listnn::Vector{Vector{Int}}, 
-        listw::Union{Nothing, Vector{Vector{Q}}} = nothing, algo::Function, store::Bool = false, 
+        listw::Union{Nothing, Vector{AbstractVector{Q}}} = nothing, algo::Function, store::Bool = false, 
         kwargs...) where {Q<:Float}
     locw(Xtrain::Matrix{Q}, ytrain::Vector{String}, X::Matrix{Q}; listnn::Vector{Vector{Int}}, 
-        listw::Union{Nothing, Vector{Vector{Q}}} = nothing, algo::Function, store::Bool = false, 
+        listw::Union{Nothing, Vector{AbstractVector{Q}}} = nothing, algo::Function, store::Bool = false, 
         kwargs...) where {Q<:Float}
 Compute predictions for a given kNN model.
 * `Xtrain` : Training X-data (n, p).
@@ -22,7 +22,7 @@ Each component i of `listnn` and `listw` contains the indexes and weights, respe
 of x_i in Xtrain. The sizes of the neighborhood for i = 1,...,m can be different.
 """
 function locw(Xtrain::Matrix{Q}, Ytrain::Matrix{Q}, X::Matrix{Q}; listnn::Vector{Vector{Int}}, 
-        listw::Union{Nothing, Vector{Vector{Q}}} = nothing, algo::Function, store::Bool = false, 
+        listw::Union{Nothing, Vector{AbstractVector{Q}}} = nothing, algo::Function, store::Bool = false, 
         kwargs...) where {Q<:Float}
     m = nro(X)
     q = nco(Ytrain)
@@ -48,7 +48,7 @@ function locw(Xtrain::Matrix{Q}, Ytrain::Matrix{Q}, X::Matrix{Q}; listnn::Vector
 end
 
 function locw(Xtrain::Matrix{Q}, ytrain::Vector{String}, X::Matrix{Q}; listnn::Vector{Vector{Int}}, 
-        listw::Union{Nothing, Vector{Vector{Q}}} = nothing, algo::Function, store::Bool = false, 
+        listw::Union{Nothing, Vector{AbstractVector{Q}}} = nothing, algo::Function, store::Bool = false, 
         kwargs...) where {Q<:Float}
     m = nro(X)
     pred = similar(ytrain, m, 1)

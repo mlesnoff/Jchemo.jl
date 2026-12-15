@@ -162,7 +162,7 @@ function predict(object::Protoplsprobda, X)
     end
     listnn = res.ind
     # Compute the predictions
-    listw = list(Vector{Q}, m)
+    listw = list(AbstractVector{Q}, m)
     zpred = Array{String}(undef, m, kavg)
     pred = similar(zpred, m, 1)
     #@inbounds for i in eachindex(listnn)

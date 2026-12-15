@@ -159,7 +159,7 @@ end
 
 """
     fblockscal(Xbl, bscales)
-    fblockscal!(Xbl::Vector{Matrix{Q}}, bscales::Vector{Q}) where {Q<:Float}
+    fblockscal!(Xbl::Vector{Matrix{Q}}, bscales::AbstractVector{Q}) where {Q<:Float}
 Scale multiblock X-data.
 * `Xbl` : List of blocks (vector of matrices) of X-data. For instance, output of function `mblock` from data (n, p).  
 * `bscales` : A vector (of length equal to the nb. of blocks) of the scalars diving the blocks.
@@ -193,7 +193,7 @@ function fblockscal(Xbl, bscales)
     fblockscal!(vXbl, bscales)
 end
 
-function fblockscal!(Xbl::Vector{Matrix{Q}}, bscales::Vector{Q}) where {Q<:Float}
+function fblockscal!(Xbl::Vector{Matrix{Q}}, bscales::AbstractVector{Q}) where {Q<:Float}
     #Threads not faster
     @inbounds for k in eachindex(Xbl)
         Xbl[k] ./= bscales[k]

@@ -48,8 +48,8 @@ Base.@kwdef mutable struct ParFdif
 end 
 
 Base.@kwdef mutable struct ParInterpl{Q<:Float}
-    wl::Union{Vector{Q}, UnitRange{Q}, StepRangeLen{Q}} = range(1, 10; length = 3)
-    wlfin::Union{Vector{Q}, UnitRange{Q}, StepRangeLen{Q}} = range(1, 10; length = 3)
+    wl::Union{AbstractVector{Q}, UnitRange{Q}, StepRangeLen{Q}} = range(1, 10; length = 3)
+    wlfin::Union{AbstractVector{Q}, UnitRange{Q}, StepRangeLen{Q}} = range(1, 10; length = 3)
 end 
 
 Base.@kwdef mutable struct ParMavg
@@ -166,7 +166,7 @@ end
 Base.@kwdef mutable struct ParFda{Q<:Float}
     nlv::Int = 1     
     lb::Q = 1e-6 
-    prior::Union{Symbol, Vector{Q}} = :prop                  
+    prior::Union{Symbol, AbstractVector{Q}} = :prop                  
     scalx::Symbol = :none 
 end 
 
@@ -491,12 +491,12 @@ end
 ############---- Discrimination
 
 Base.@kwdef mutable struct ParMlrda{Q<:Float}
-    prior::Union{Symbol, Vector{Q}} = :prop                   
+    prior::Union{Symbol, AbstractVector{Q}} = :prop                   
 end 
 
 Base.@kwdef mutable struct ParRrda{Q<:Float}
     lb::Q = 1e-6
-    prior::Union{Symbol, Vector{Q}} = :prop   
+    prior::Union{Symbol, AbstractVector{Q}} = :prop   
     scalx::Symbol = :none                    
 end 
 
@@ -506,7 +506,7 @@ Base.@kwdef mutable struct ParKrrda{Q<:Float}
     gamma::Q = 1.  
     coef0::Q = 0.
     degree::Int = 1      
-    prior::Union{Symbol, Vector{Q}} = :prop   
+    prior::Union{Symbol, AbstractVector{Q}} = :prop   
     scalx::Symbol = :none                    
 end 
 
@@ -517,27 +517,27 @@ Base.@kwdef mutable struct ParDmnorm
 end 
 
 Base.@kwdef mutable struct ParDmkern{Q<:Float}
-    h::Union{Nothing, Q, Vector{Q}} = nothing  
+    h::Union{Nothing, Q, AbstractVector{Q}} = nothing  
     a::Q = 1. 
 end 
 
 Base.@kwdef mutable struct ParLda{Q<:Float}
-    prior::Union{Symbol, Vector{Q}} = :prop                     
+    prior::Union{Symbol, AbstractVector{Q}} = :prop                     
 end 
 
 Base.@kwdef mutable struct ParQda{Q<:Float}
-    prior::Union{Symbol, Vector{Q}} = :prop
+    prior::Union{Symbol, AbstractVector{Q}} = :prop
     alpha::Q = 0.                      
 end 
 
 Base.@kwdef mutable struct ParKdeda{Q<:Float}
-    prior::Union{Symbol, Vector{Q}} = :prop
-    h::Union{Nothing, Q, Vector{Q}} = nothing  
+    prior::Union{Symbol, AbstractVector{Q}} = :prop
+    h::Union{Nothing, Q, AbstractVector{Q}} = nothing  
     a::Q = 1. 
 end 
 
 Base.@kwdef mutable struct ParRda{Q<:Float}
-    prior::Union{Symbol, Vector{Q}} = :prop
+    prior::Union{Symbol, AbstractVector{Q}} = :prop
     alpha::Q = 0.
     lb::Q = 1e-6
     simpl::Bool = false 
@@ -546,21 +546,21 @@ end
 
 Base.@kwdef mutable struct ParPlsda{Q<:Float}    # plsrda, plslda
     nlv::Int = 1
-    prior::Union{Symbol, Vector{Q}} = :prop   
+    prior::Union{Symbol, AbstractVector{Q}} = :prop   
     scalx::Symbol = :none                    
 end 
 
 Base.@kwdef mutable struct ParPlsqda{Q<:Float}
     nlv::Int = 1
-    prior::Union{Symbol, Vector{Q}} = :prop
+    prior::Union{Symbol, AbstractVector{Q}} = :prop
     alpha::Q = 0. 
     scalx::Symbol = :none                 
 end 
 
 Base.@kwdef mutable struct ParPlskdeda{Q<:Float}
     nlv::Int = 1
-    prior::Union{Symbol, Vector{Q}} = :prop
-    h::Union{Nothing, Q, Vector{Q}} = nothing  
+    prior::Union{Symbol, AbstractVector{Q}} = :prop
+    h::Union{Nothing, Q, AbstractVector{Q}} = nothing  
     a::Q = 1. 
     scalx::Symbol = :none 
 end 
@@ -569,7 +569,7 @@ Base.@kwdef mutable struct ParSplsda{Q<:Float}    # splsrda, splslda
     nlv::Int = 1
     meth::Symbol = :soft 
     nvar::Union{Int, Vector{Int}} = 1  
-    prior::Union{Symbol, Vector{Q}} = :prop   
+    prior::Union{Symbol, AbstractVector{Q}} = :prop   
     tol::Q = 1e-8 
     maxit::Int = 200   
     scalx::Symbol = :none                    
@@ -579,7 +579,7 @@ Base.@kwdef mutable struct ParSplsqda{Q<:Float}
     nlv::Int = 1
     meth::Symbol = :soft 
     nvar::Union{Int, Vector{Int}} = 1  
-    prior::Union{Symbol, Vector{Q}} = :prop
+    prior::Union{Symbol, AbstractVector{Q}} = :prop
     alpha::Q = 0.   
     tol::Q = 1e-8 
     maxit::Int = 200    
@@ -590,8 +590,8 @@ Base.@kwdef mutable struct ParSplskdeda{Q<:Float}
     nlv::Int = 1
     meth::Symbol = :soft 
     nvar::Union{Int, Vector{Int}} = 1  
-    prior::Union{Symbol, Vector{Q}} = :prop
-    h::Union{Nothing, Q, Vector{Q}} = nothing  
+    prior::Union{Symbol, AbstractVector{Q}} = :prop
+    h::Union{Nothing, Q, AbstractVector{Q}} = nothing  
     a::Q = 1. 
     tol::Q = 1e-8 
     maxit::Int = 200   
@@ -606,7 +606,7 @@ Base.@kwdef mutable struct ParMwplsqda{Q<:Float}
     score::Function = errp                    
     nlv::Int = 15
     prior::Union{Symbol, Vector{Symbol}} = :prop
-    alpha::Union{Q, Vector{Q}} = 0. 
+    alpha::Union{Q, AbstractVector{Q}} = 0. 
     scalx::Union{Symbol, Vector{Symbol}} = :none
 end 
 
@@ -616,7 +616,7 @@ Base.@kwdef mutable struct ParKplsda{Q<:Float}    # kplsrda, kplslda
     gamma::Q = 1.  
     coef0::Q = 0.
     degree::Int = 1      
-    prior::Union{Symbol, Vector{Q}} = :prop   
+    prior::Union{Symbol, AbstractVector{Q}} = :prop   
     scalx::Symbol = :none                    
 end 
 
@@ -626,7 +626,7 @@ Base.@kwdef mutable struct ParKplsqda{Q<:Float}
     gamma::Q = 1.  
     coef0::Q = 0.
     degree::Int = 1 
-    prior::Union{Symbol, Vector{Q}} = :prop
+    prior::Union{Symbol, AbstractVector{Q}} = :prop
     alpha::Q = 0.    
     scalx::Symbol = :none                    
 end 
@@ -637,8 +637,8 @@ Base.@kwdef mutable struct ParKplskdeda{Q<:Float}
     gamma::Q = 1.  
     coef0::Q = 0.
     degree::Int = 1 
-    prior::Union{Symbol, Vector{Q}} = :prop
-    h::Union{Nothing, Q, Vector{Q}} = nothing  
+    prior::Union{Symbol, AbstractVector{Q}} = :prop
+    h::Union{Nothing, Q, AbstractVector{Q}} = nothing  
     a::Q = 1. 
     scalx::Symbol = :none 
 end 
@@ -647,14 +647,14 @@ end
 
 Base.@kwdef mutable struct ParMbplsda{Q<:Float}  # mbplsrda, mbplslda
     nlv::Int = 1
-    prior::Union{Symbol, Vector{Q}} = :prop   
+    prior::Union{Symbol, AbstractVector{Q}} = :prop   
     scalx::Union{Symbol, Vector{Symbol}} = :none                    
     bscal::Symbol = :none   
 end 
 
 Base.@kwdef mutable struct ParMbplsqda{Q<:Float}  
     nlv::Int = 1
-    prior::Union{Symbol, Vector{Q}} = :prop 
+    prior::Union{Symbol, AbstractVector{Q}} = :prop 
     alpha::Q = 0.   
     scalx::Union{Symbol, Vector{Symbol}} = :none                    
     bscal::Symbol = :none   
@@ -662,8 +662,8 @@ end
 
 Base.@kwdef mutable struct ParMbplskdeda{Q<:Float}  
     nlv::Int = 1
-    prior::Union{Symbol, Vector{Q}} = :prop 
-    h::Union{Nothing, Q, Vector{Q}} = nothing  
+    prior::Union{Symbol, AbstractVector{Q}} = :prop 
+    h::Union{Nothing, Q, AbstractVector{Q}} = nothing  
     a::Q = 1.  
     scalx::Union{Symbol, Vector{Symbol}} = :none                   
     bscal::Symbol = :none   
@@ -673,21 +673,21 @@ end
 
 Base.@kwdef mutable struct ParSoplsda{Q<:Float}  # soplsrda, soplslda
     nlv::Union{Int, Vector{Int}} = 1     
-    prior::Union{Symbol, Vector{Q}} = :prop   
+    prior::Union{Symbol, AbstractVector{Q}} = :prop   
     scalx::Union{Symbol, Vector{Symbol}} = :none                     
 end 
 
 Base.@kwdef mutable struct ParSoplsqda{Q<:Float}  
     nlv::Union{Int, Vector{Int}} = 1       
-    prior::Union{Symbol, Vector{Q}} = :prop 
+    prior::Union{Symbol, AbstractVector{Q}} = :prop 
     alpha::Q = 0.   
     scalx::Union{Symbol, Vector{Symbol}} = :none                  
 end 
 
 Base.@kwdef mutable struct ParSoplskdeda{Q<:Float}  
     nlv::Union{Int, Vector{Int}} = 1     
-    prior::Union{Symbol, Vector{Q}} = :prop 
-    h::Union{Nothing, Q, Vector{Q}} = nothing  
+    prior::Union{Symbol, AbstractVector{Q}} = :prop 
+    h::Union{Nothing, Q, AbstractVector{Q}} = nothing  
     a::Q = 1.  
     scalx::Union{Symbol, Vector{Symbol}} = :none                     
 end 
@@ -702,7 +702,7 @@ Base.@kwdef mutable struct ParLwplsda{Q<:Float}    # lwplsrda, lwplslda
     criw::Q = 4.                       
     squared::Bool = false                   
     tolw::Q = 1e-4                    
-    prior::Union{Symbol, Vector{Q}} = :prop
+    prior::Union{Symbol, AbstractVector{Q}} = :prop
     nlv::Int = 1      
     scalx::Symbol = :none 
     store::Bool = false                    
@@ -716,7 +716,7 @@ Base.@kwdef mutable struct ParLwplsqda{Q<:Float}
     criw::Q = 4.                       
     squared::Bool = false                   
     tolw::Q = 1e-4                    
-    prior::Union{Symbol, Vector{Q}} = :prop
+    prior::Union{Symbol, AbstractVector{Q}} = :prop
     nlv::Int = 1 
     alpha::Q = 0.        
     scalx::Symbol = :none 

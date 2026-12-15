@@ -109,11 +109,11 @@ function rosaplsr!(Xbl::Vector{AbstractMatrix{Q}}, Y::AbstractMatrix{Q}, weights
     t  = similar(Xbl[1], n)
     dt = similar(t)   
     c  = similar(Xbl[1], q)
-    vbl = list(Vector{Q}, nbl)
+    vbl = list(AbstractVector{Q}, nbl)
     v  = similar(Xbl[1], ptot)
     corr = similar(Xbl[1], nbl)
     Wbl = list(Array{Q}, nbl)
-    wbl = list(Vector{Q}, nbl)      # List of the weights "w" by block for a given "a"
+    wbl = list(AbstractVector{Q}, nbl)      # List of the weights "w" by block for a given "a"
     zT = similar(Xbl[1], n, nbl)    # Matrix gathering the nbl scores for a given "a"
     bl = fill(zero(Int), nlv)
     # Old

@@ -196,7 +196,7 @@ function predict(object::Protoplsr, X)
     end
     listnn = res.ind
     # Compute the predictions
-    listw = list(Vector{Q}, m)
+    listw = list(AbstractVector{Q}, m)
     pred = zeros(Q, m, q)
     #@inbounds for i in eachindex(listnn)
     Threads.@threads for i in eachindex(listnn)  

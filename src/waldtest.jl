@@ -1,5 +1,5 @@
 """
-    waldtest(L::Union{AbstractMatrix{Int}, AbstractMatrix{Q}}, b::Vector{Q}, varb::AbstractMatrix{Q}; 
+    waldtest(L::Union{AbstractMatrix{Int}, AbstractMatrix{Q}}, b::AbstractVector{Q}, varb::AbstractMatrix{Q}; 
         h0 = zeros(Q, nro(L)), dfden::Union{Nothing, Real} = nothing, digits::Int = 4) where {Q<:Float}
 Wald or F test for model coefficients.
 * `L` : Matrix (m, p) such as `L` * `b` gives the linear combination(s) of the coefficients 
@@ -89,7 +89,7 @@ waldtest(L, b, varb; dfden = df_r)
 waldtest(L, b, varb) 
 ```
 """
-function waldtest(L::Union{AbstractMatrix{Int}, AbstractMatrix{Q}}, b::Vector{Q}, varb::AbstractMatrix{Q}; 
+function waldtest(L::Union{AbstractMatrix{Int}, AbstractMatrix{Q}}, b::AbstractVector{Q}, varb::AbstractMatrix{Q}; 
         h0 = zeros(Q, nro(L)), dfden::Union{Nothing, Real} = nothing, digits::Int = 4) where {Q<:Float}
     dfnum = nro(L)
     h = L * b - h0 

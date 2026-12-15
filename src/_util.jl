@@ -227,7 +227,7 @@ ensure_vec(X::AbstractMatrix) = Vector(vec(X))
 
 """
     findmaxcla(x::Vector{String})
-    findmaxcla(x::Vector{String}, v::Vector{Q})
+    findmaxcla(x::Vector{String}, v::AbstractVector{Q})
 Find the most occurent level in `x`.
 * `x` : A categorical variable (class membership) (n). Must be a vector of `String`.
 * `v` : A quantitative variable on which is computed the occurency of the `x` levels.
@@ -245,7 +245,7 @@ findmaxcla(x)
 """
 findmaxcla(x::Vector{String}) = findmaxcla(x, ones(length(x))) 
 
-function findmaxcla(x::Vector{String}, v::Vector{Q}) where Q<:Real
+function findmaxcla(x::Vector{String}, v::AbstractVector{Q}) where Q<:Real
     res = aggsumv(v, x)
     res.lev[argmax(res.val)]   # if equal, argmax takes the first   
 end
@@ -353,7 +353,7 @@ list(n::Int) = Vector{Any}(nothing, n)
 
 """
     list(Q::Union{DataType, UnionAll}, n::Int)
-Create a Vector{Q}(undef, n).
+Create a AbstractVector{Q}(undef, n).
 
 `isassigned(object, i)` can be used to check if cell i is empty.
 
@@ -366,7 +366,7 @@ list(Array{Float64}, 5)
 list(Matrix{Int}, 5)
 ```
 """  
-list(Q::Union{DataType, UnionAll}, n::Int) = Vector{Q}(undef, n)
+list(Q::Union{DataType, UnionAll}, n::Int) = AbstractVector{Q}(undef, n)
 
 """ 
     mlev(X::AbstractArray{String})
@@ -432,7 +432,7 @@ Return the nb. rows of `X`.
 nro(X) = size(X, 1)
 
 """ 
-    out(x::AbstractVector{Q}, y::Union{Vector{Q}, Vector{Union{Missing, Q}}}) where {Q<:Float}
+    out(x::AbstractVector{Q}, y::Union{AbstractVector{Q}, Vector{Union{Missing, Q}}}) where {Q<:Float}
 Return if items of a vector are strictly outside of a given range.
 * `x` : A quantititative variable whose each item is evaluated to be out of or in the range 
     (min, max) defined from `y`.
@@ -450,12 +450,12 @@ out(x, [-1., 1])
 ```
 """
 out(x::AbstractVector{Q}, 
-    y::Union{Vector{Q}, Vector{Union{Missing, Q}}}) where {Q<:Float} = (x .< minimum(y)) .| (x .> maximum(y))
+    y::Union{AbstractVector{Q}, Vector{Union{Missing, Q}}}) where {Q<:Float} = (x .< minimum(y)) .| (x .> maximum(y))
 
 """
-    pval(d::Distribution, q::Union{Q, Vector{Q}}) where Q <:Float
-    pval(x::AbstractVector{Q}, q::Union{Q, Vector{Q}}) where Q <:Float
-    pval(e_cdf::ECDF, q::Union{Q, Vector{Q}}) where Q <:Float
+    pval(d::Distribution, q::Union{Q, AbstractVector{Q}}) where Q <:Float
+    pval(x::AbstractVector{Q}, q::Union{Q, AbstractVector{Q}}) where Q <:Float
+    pval(e_cdf::ECDF, q::Union{Q, AbstractVector{Q}}) where Q <:Float
 Compute p-value(s) from a distribution, an ECDF or a vector.
 * `d` : A distribution computed from `Distribution.jl`.
 * `x` : A quantitative variable.
@@ -485,11 +485,11 @@ pval(e_cdf, q)          # = 1 .- e_cdf(q)
 pval(x, q)
 ```
 """
-pval(d::Distribution, q::Union{Q, Vector{Q}}) where Q <:Float = Distributions.ccdf(d, q)
+pval(d::Distribution, q::Union{Q, AbstractVector{Q}}) where Q <:Float = Distributions.ccdf(d, q)
 
-pval(e_cdf::ECDF, q::Union{Q, Vector{Q}}) where Q <:Float = 1 .- e_cdf(q)
+pval(e_cdf::ECDF, q::Union{Q, AbstractVector{Q}}) where Q <:Float = 1 .- e_cdf(q)
 
-pval(x::AbstractVector{Q}, q::Union{Q, Vector{Q}}) where {Q<:Float} = pval(StatsBase.ecdf(x), q)
+pval(x::AbstractVector{Q}, q::Union{Q, AbstractVector{Q}}) where {Q<:Float} = pval(StatsBase.ecdf(x), q)
 
 """
     recovkw(ParStruct, kwargs)
@@ -724,7 +724,7 @@ end
 
 """
     vcatdf(dat::Vector{DataFrame}; 
-        cols::Union{Q, Vector{String}, Vector{Q}} = :intersect) where Q<:Symbol
+        cols::Union{Q, Vector{String}, AbstractVector{Q}} = :intersect) where Q<:Symbol
 Vertical concatenation of a list of dataframes.
 * `dat` : List (vector) of dataframes.
 * `cols` : Determines the columns of the returned dataframe. See ?DataFrames.vcat.
@@ -752,7 +752,7 @@ vcatdf(dat; cols = :intersect)
 ```
 """ 
 function vcatdf(dat::Vector{DataFrame}; 
-        cols::Union{Q, Vector{String}, Vector{Q}} = :intersect) where Q<:Symbol
+        cols::Union{Q, Vector{String}, AbstractVector{Q}} = :intersect) where Q<:Symbol
     n = length(dat) 
     X = copy(dat[1])
     group = fill(1, nro(X))

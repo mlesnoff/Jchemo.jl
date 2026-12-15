@@ -78,7 +78,7 @@ function sampcla(x::Vector{String}, k::Union{Int, Vector{Int}}, y = nothing; see
     (train = zn[setdiff(1:end, s)], test = s, ni, lev, k)
 end
 
-function sampcla(x::Vector{String}, k::Union{Q, Vector{Q}}, y = nothing; seed::Union{Nothing, Int} = nothing) where Q<:Float
+function sampcla(x::Vector{String}, k::Union{Q, AbstractVector{Q}}, y = nothing; seed::Union{Nothing, Int} = nothing) where Q<:Float
     tabx = tab(x)
     lev = tabx.lev
     ni = tabx.n
