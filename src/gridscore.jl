@@ -7,7 +7,7 @@
         pars::Union{Nothing, NamedTuple} = nothing, 
         nlv::Union{Nothing, Int, AbstractVector{Int}} = nothing, 
         lb::Union{Nothing, Float, Vector{Float}} = nothing, 
-        verbose::Bool = false) 
+        verbose::Bool = false)
 Test-set validation of a model over a grid of parameters.
 * `model` : Model to evaluate.
 * `Xtrain` : Training X-data (n, p).
