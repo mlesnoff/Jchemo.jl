@@ -1,5 +1,5 @@
 """ 
-    sampdatf(Y::DataFrame, k::Union{Int, Vector{Int}}, id::Vector = collect(1:nro(Y)); 
+    sampdatf(Y::DataFrame, k::Union{Int, AbstractVector{Int}}, id::Vector = collect(1:nro(Y)); 
         meth::Symbol = :rand, seed::Union{Nothing, Int} = nothing)
 Build training vs. test sets from each column of a dataframe. 
 * `Y` : DataFrame (n, p). Typivally, contains a set of response variables to predict. Can contain missing values.
@@ -46,7 +46,7 @@ ids[i].test[j]
 ids[i].nam[j]
 ```
 """
-function sampdatf(Y::DataFrame, k::Union{Int, Vector{Int}}, id::Vector = collect(1:nro(Y)); 
+function sampdatf(Y::DataFrame, k::Union{Int, AbstractVector{Int}}, id::Vector = collect(1:nro(Y)); 
         meth::Symbol = :rand, seed::Union{Nothing, Int} = nothing)
     @assert in([:rand; :sys])(meth) "Wrong value for argument 'meth'."
     p = nco(Y)

@@ -1,5 +1,5 @@
 """
-    predictcv(model, X, Y; segm::Vector{Vector{Vector{Int64}}}, score::Function)
+    predictcv(model, X, Y; segm::Vector{Vector{Vector{Int}}}, score::Function)
 Return the data and predictions per replication and segment from a cross-validated model.
 * `model` : Model to evaluate.
 * `X` : Training X-data (n, p).
@@ -58,7 +58,7 @@ plotxy(matpred.y1, maty.y1; bisect = true,  color = (:red, .3), xlabel = "Predic
     ylabel = "Observed").f 
 ```
 """
-predictcv = function(model, X, Y; segm::Vector{Vector{Vector{Int64}}}, score::Function)
+predictcv = function(model, X, Y; segm::Vector{Vector{Vector{Int}}}, score::Function)
     X = ensure_mat(X)
     Y = ensure_mat(Y)
     q = nco(Y)

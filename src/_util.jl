@@ -366,7 +366,7 @@ list(Array{Float64}, 5)
 list(Matrix{Int}, 5)
 ```
 """  
-list(Q::Union{DataType, UnionAll}, n::Int) = AbstractVector{Q}(undef, n)
+list(Q::Union{DataType, UnionAll}, n::Int) = Vector{Q}(undef, n)
 
 """ 
     mlev(X::AbstractArray{String})
@@ -517,8 +517,8 @@ end
 recovkw(ParStruct::DataType) = (kwargs = nothing, par = ParStruct())
 
 """
-    rmrow(X::Union{AbstractMatrix, DataFrame}, s::Union{Int, BitVector, Vector{Int}, UnitRange})
-    rmrow(x::Vector, s::Union{Int, BitVector, Vector{Int}, UnitRange})
+    rmrow(X::Union{AbstractMatrix, DataFrame}, s::Union{Int, BitVector, AbstractVector{Int}, UnitRange})
+    rmrow(x::Vector, s::Union{Int, BitVector, AbstractVector{Int}, UnitRange})
 Remove the rows of a matrix or the components of a vector having indexes `s`.
 * `X`, `x` : Matrix and vector, respectively.
 * `s` : Vector of the row indexes.
@@ -535,18 +535,18 @@ x = rand(5)
 rmrow(x, [1, 3])
 ```
 """
-function rmrow(X::Union{AbstractMatrix, DataFrame}, s::Union{Int, BitVector, Vector{Int}, UnitRange})  # 
+function rmrow(X::Union{AbstractMatrix, DataFrame}, s::Union{Int, BitVector, AbstractVector{Int}, UnitRange})  # 
     if isa(s, BitVector) ; s = findall(s .== 1) ; end
     X[setdiff(1:end, s), :]
 end
 
-function rmrow(x::AbstractVector, s::Union{Int, BitVector, Vector{Int}, UnitRange})
+function rmrow(x::AbstractVector, s::Union{Int, BitVector, AbstractVector{Int}, UnitRange})
     if isa(s, BitVector) ; s = findall(s .== 1) ; end
     x[setdiff(1:end, s)]
 end
 
 """
-    rmcol(X::Union{AbstractMatrix, DataFrame}, s::Union{Int, BitVector, Vector{Int}, UnitRange})
+    rmcol(X::Union{AbstractMatrix, DataFrame}, s::Union{Int, BitVector, AbstractVector{Int}, UnitRange})
 Remove the columns of a matrix or the components of a vector having indexes `s`.
 * `X` : A data set (n, p).
 * `s` : Vector of the column indexes.
@@ -560,7 +560,7 @@ rmcol(X, [1, 3])
 rmcol(X, 1:2)
 ```
 """
-function rmcol(X::Union{AbstractMatrix, DataFrame}, s::Union{Int, BitVector, Vector{Int}, UnitRange})
+function rmcol(X::Union{AbstractMatrix, DataFrame}, s::Union{Int, BitVector, AbstractVector{Int}, UnitRange})
     if isa(s, BitVector) ; s = findall(s .== 1) ; end
     X[:, setdiff(1:end, s)]
 end

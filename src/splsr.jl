@@ -161,7 +161,7 @@ function splsr!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probability
     tmpXtY = similar(XtY)
     u = list(Int64, p)
     niter = ones(Int, nlv)
-    sellv = list(Vector{Int}, nlv)
+    sellv = list(AbstractVector{Int}, nlv)
     @inbounds for a = 1:nlv
         if q == 1
             w .= vcol(XtY, 1)

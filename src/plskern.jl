@@ -251,8 +251,7 @@ function predict(object::Union{Plsr, Plswold, Splsr, Pcr}, X)
     (pred = pred, nlv = object.par.nlv)
 end
 
-function predict(object::Union{Plsr, Plswold, Splsr, Pcr}, X, 
-        nlv::Union{Int, AbstractVector{Int}})
+function predict(object::Union{Plsr, Plswold, Splsr, Pcr}, X, nlv::Union{Int, AbstractVector{Int}})
     X = ensure_mat(X)
     Q = eltype(X)
     a = object.par.nlv

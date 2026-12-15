@@ -139,7 +139,7 @@ function spca!(X::Matrix{Q}, weights::ProbabilityWeights{Q}; kwargs...) where {Q
     niter = list(Int, nlv)
     b = similar(X, 1, p)
     beta = similar(V)
-    sellv = list(Vector{Int}, nlv)
+    sellv = list(AbstractVector{Int}, nlv)
     for a = 1:nlv
         res = fnipals(X; meth = par.meth, nvar = nvar[a], tol = par.tol, maxit = par.maxit)
         # Deflation

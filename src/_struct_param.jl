@@ -72,7 +72,7 @@ Base.@kwdef mutable struct ParSnv
 end 
 
 Base.@kwdef mutable struct ParRmgap
-    indexcol::Union{Int, Vector{Int}} = 10 
+    indexcol::Union{Int, AbstractVector{Int}} = 10 
     npoint::Int = 5  
 end 
 
@@ -85,7 +85,7 @@ end
 
 Base.@kwdef mutable struct ParSnipals{Q<:Float}
     meth::Symbol = :soft
-    nvar::Union{Int, Vector{Int}} = 1    
+    nvar::Union{Int, AbstractVector{Int}} = 1    
     tol::Q = 1e-8 
     maxit::Int = 200                    
 end 
@@ -120,7 +120,7 @@ Base.@kwdef mutable struct ParSpca{Q<:Float}
     meth::Symbol = :soft 
     algo::Symbol = :shen  # masked in the API
     defl::Symbol = :v
-    nvar::Union{Int, Vector{Int}} = 1  
+    nvar::Union{Int, AbstractVector{Int}} = 1  
     tol::Q = 1e-8 
     maxit::Int = 200   
     scalx::Symbol = :none                   
@@ -278,7 +278,7 @@ end
 Base.@kwdef mutable struct ParSplsr{Q<:Float}
     nlv::Int = 1 
     meth::Symbol = :soft
-    nvar::Union{Int, Vector{Int}} = 1
+    nvar::Union{Int, AbstractVector{Int}} = 1
     tol::Q = 1e-8 # used when Y (n, q) (snipals)
     maxit::Int = 200              # used when Y (n, q) (snipals)
     scalx::Symbol = :none  
@@ -290,7 +290,7 @@ Base.@kwdef mutable struct ParSpcr{Q}
     meth::Symbol = :soft 
     algo::Symbol = :shen  # masked in the API
     defl::Symbol = :v
-    nvar::Union{Int, Vector{Int}} = 1  
+    nvar::Union{Int, AbstractVector{Int}} = 1  
     tol::Q = 1e-8 
     maxit::Int = 200   
     scalx::Symbol = :none  
@@ -344,7 +344,7 @@ Base.@kwdef mutable struct ParRosaplsr
 end 
 
 Base.@kwdef mutable struct ParSoplsr
-    nlv::Union{Int, Vector{Int}} = 1     
+    nlv::Union{Int, AbstractVector{Int}} = 1     
     scalx::Union{Symbol, Vector{Symbol}} = :none
     scaly::Symbol = :none    
 end 
@@ -568,7 +568,7 @@ end
 Base.@kwdef mutable struct ParSplsda{Q<:Float}    # splsrda, splslda
     nlv::Int = 1
     meth::Symbol = :soft 
-    nvar::Union{Int, Vector{Int}} = 1  
+    nvar::Union{Int, AbstractVector{Int}} = 1  
     prior::Union{Symbol, AbstractVector{Q}} = :prop   
     tol::Q = 1e-8 
     maxit::Int = 200   
@@ -578,7 +578,7 @@ end
 Base.@kwdef mutable struct ParSplsqda{Q<:Float}
     nlv::Int = 1
     meth::Symbol = :soft 
-    nvar::Union{Int, Vector{Int}} = 1  
+    nvar::Union{Int, AbstractVector{Int}} = 1  
     prior::Union{Symbol, AbstractVector{Q}} = :prop
     alpha::Q = 0.   
     tol::Q = 1e-8 
@@ -589,7 +589,7 @@ end
 Base.@kwdef mutable struct ParSplskdeda{Q<:Float}
     nlv::Int = 1
     meth::Symbol = :soft 
-    nvar::Union{Int, Vector{Int}} = 1  
+    nvar::Union{Int, AbstractVector{Int}} = 1  
     prior::Union{Symbol, AbstractVector{Q}} = :prop
     h::Union{Nothing, Q, AbstractVector{Q}} = nothing  
     a::Q = 1. 
@@ -672,20 +672,20 @@ end
 # 
 
 Base.@kwdef mutable struct ParSoplsda{Q<:Float}  # soplsrda, soplslda
-    nlv::Union{Int, Vector{Int}} = 1     
+    nlv::Union{Int, AbstractVector{Int}} = 1     
     prior::Union{Symbol, AbstractVector{Q}} = :prop   
     scalx::Union{Symbol, Vector{Symbol}} = :none                     
 end 
 
 Base.@kwdef mutable struct ParSoplsqda{Q<:Float}  
-    nlv::Union{Int, Vector{Int}} = 1       
+    nlv::Union{Int, AbstractVector{Int}} = 1       
     prior::Union{Symbol, AbstractVector{Q}} = :prop 
     alpha::Q = 0.   
     scalx::Union{Symbol, Vector{Symbol}} = :none                  
 end 
 
 Base.@kwdef mutable struct ParSoplskdeda{Q<:Float}  
-    nlv::Union{Int, Vector{Int}} = 1     
+    nlv::Union{Int, AbstractVector{Int}} = 1     
     prior::Union{Symbol, AbstractVector{Q}} = :prop 
     h::Union{Nothing, Q, AbstractVector{Q}} = nothing  
     a::Q = 1.  

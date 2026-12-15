@@ -1,8 +1,8 @@
 """
-    gridcv(model, X, Y; segm::Vector{Vector{Vector{Int64}}}, 
+    gridcv(model, X, Y; segm::Vector{Vector{Vector{Int}}}, 
         score::Function, pars::Union{Nothing, NamedTuple} = nothing, 
         nlv::Union{Nothing, Int, AbstractVector{Int}} = nothing, 
-        lb::Union{Nothing, Float64, AbstractVector{Float64}} = nothing,  
+        lb::Union{Nothing, Float, Vector{Float}} = nothing,  
         verbose::Bool = false)
 Cross-validation (CV) of a model over a grid of parameters.
 * `model` : Model to evaluate.
@@ -348,10 +348,10 @@ respred = reduce(vcat, matpred)
 conf(respred[:, 1], respred[:, 2]).pct
 ```
 """
-function  gridcv(model, X, Y; segm::Vector{Vector{Vector{Int64}}}, 
+function  gridcv(model, X, Y; segm::Vector{Vector{Vector{Int}}}, 
         score::Function, pars::Union{Nothing, NamedTuple} = nothing, 
         nlv::Union{Nothing, Int, AbstractVector{Int}} = nothing, 
-        lb::Union{Nothing, Float64, AbstractVector{Float64}} = nothing,  
+        lb::Union{Nothing, Float, Vector{Float}} = nothing,  
         verbose::Bool = false) 
     # The function works for mono- and multiblock X
     # Monoblock

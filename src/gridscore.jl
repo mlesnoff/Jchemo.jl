@@ -1,12 +1,12 @@
 """
     gridscore(model, Xtrain, Ytrain, X, Y; score::Function, pars::Union{Nothing, NamedTuple} = nothing, 
         nlv::Union{Nothing, Int, AbstractVector{Int}} = nothing, 
-        lb::Union{Nothing, Float64, AbstractVector{Float64}} = nothing, 
+        lb::Union{Nothing, Float, Vector{Float}} = nothing, 
         verbose::Bool = false)
     gridscore(model::Pipeline, Xtrain, Ytrain, X, Y; score::Function, 
         pars::Union{Nothing, NamedTuple} = nothing, 
         nlv::Union{Nothing, Int, AbstractVector{Int}} = nothing, 
-        lb::Union{Nothing, Float64, AbstractVector{Float64}} = nothing, 
+        lb::Union{Nothing, Float, Vector{Float}} = nothing, 
         verbose::Bool = false) 
 Test-set validation of a model over a grid of parameters.
 * `model` : Model to evaluate.
@@ -317,7 +317,7 @@ conf(pred, ytest).pct
 """
 function gridscore(model, Xtrain, Ytrain, X, Y; score::Function, pars::Union{Nothing, NamedTuple} = nothing, 
         nlv::Union{Nothing, Int, AbstractVector{Int}} = nothing, 
-        lb::Union{Nothing, Float64, AbstractVector{Float64}} = nothing, 
+        lb::Union{Nothing, Float, Vector{Float}} = nothing, 
         verbose::Bool = false)
     # Multiblock Xbl is allowed
     algo = model.algo
@@ -334,7 +334,7 @@ end
 function gridscore(model::Pipeline, Xtrain, Ytrain, X, Y; score::Function, 
     pars::Union{Nothing, NamedTuple} = nothing, 
     nlv::Union{Nothing, Int, AbstractVector{Int}} = nothing, 
-    lb::Union{Nothing, Float64, AbstractVector{Float64}} = nothing, 
+    lb::Union{Nothing, Float, Vector{Float}} = nothing, 
     verbose::Bool = false)
     fit!(model, Xtrain, Ytrain)
     K = length(model.model)

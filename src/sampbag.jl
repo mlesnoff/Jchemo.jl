@@ -33,9 +33,9 @@ function sampbag(n::Int, p::Int; rep::Int = 50, replace::Bool = true, psamprow::
     mrow = Int(round(psamprow * n))
     mcol = max(1, Int(round(psampcol * p)))    
     ##
-    srow = list(Vector{Int}, rep)
-    srow_oob = list(Vector{Int}, rep)
-    scol = list(Vector{Int}, rep)
+    srow = list(AbstractVector{Int}, rep)
+    srow_oob = list(AbstractVector{Int}, rep)
+    scol = list(AbstractVector{Int}, rep)
     ##
     ordered = true
     Threads.@threads for i in eachindex(srow)
@@ -62,9 +62,9 @@ function sampbag(n::Int, p::Int, colweight::ProbabilityWeights{Q}; rep::Int = 50
     mrow = Int(round(psamprow * n))
     mcol = max(1, Int(round(psampcol * p)))    
     ##
-    srow = list(Vector{Int}, rep)
-    srow_oob = list(Vector{Int}, rep)
-    scol = list(Vector{Int}, rep)
+    srow = list(AbstractVector{Int}, rep)
+    srow_oob = list(AbstractVector{Int}, rep)
+    scol = list(AbstractVector{Int}, rep)
     ##
     ordered = true
     Threads.@threads for i in eachindex(srow)

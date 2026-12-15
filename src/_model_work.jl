@@ -30,33 +30,33 @@ end
 
 transf(model::JchemoModel, X) = transf(model.fitm, X)
 
-transf(model::JchemoModel, X, nlv::Union{Int, AbstractVector{Int}}) = transf(model.fitm, X, nlv)
+transf(model::JchemoModel, X, nlv::Int) = transf(model.fitm, X, nlv)
 
 # 2-block
 
 transf(model::JchemoModel, X, Y) = transf(model.fitm, X, Y)
 
-transf(model::JchemoModel, X, Y, nlv::Union{Int, AbstractVector{Int}}) = transf(model.fitm, X, Y, nlv)
+transf(model::JchemoModel, X, Y, nlv::Int) = transf(model.fitm, X, Y, nlv)
 
 # Multiblock
 
 transfbl(model::JchemoModel, X) = transfbl(model.fitm, X)
 
-transfbl(model::JchemoModel, X, nlv::Union{Int, AbstractVector{Int}}) = transfbl(model.fitm, X, nlv)
+transfbl(model::JchemoModel, X, nlv::Int) = transfbl(model.fitm, X, nlv)
 
 transfbl(model::JchemoModel, X, Y) = transfbl(model.fitm, X, Y)
 
-transfbl(model::JchemoModel, X, Y, nlv::Union{Int, AbstractVector{Int}}) = transfbl(model.fitm, X, Y, nlv)
+transfbl(model::JchemoModel, X, Y, nlv::Int) = transfbl(model.fitm, X, Y, nlv)
 
 ######## Coef 
 
 coef(model::JchemoModel) = coef(model.fitm)
 
-function coef(model::JchemoModel, nlv::Union{Q, AbstractVector{Q}}) where {Q<:Integer}
+function coef(model::JchemoModel, nlv::Int)
     coef(model.fitm, nlv)
 end
 
-function coef(model::JchemoModel, lb::Union{Q, AbstractVector{Q}}) where {Q<:Float}
+function coef(model::JchemoModel, lb::Float)
     coef(model.fitm, lb)
 end
 

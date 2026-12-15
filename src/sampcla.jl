@@ -1,5 +1,5 @@
 """
-    sampcla(x::Vector{String}, k::Union{Int, Vector{Int}}, y = nothing; seed::Union{Nothing, Int} = nothing)
+    sampcla(x::Vector{String}, k::Union{Int, AbstractVector{Int}}, y = nothing; seed::Union{Nothing, Int} = nothing)
 Build training vs. test sets using a stratified sampling.  
 * `x` : Class membership (n) of the observations. Must be a vector of `String`.
 * `k` : Nb. (if integer value) or proportion [0, 1] (if floating value) of test observations to sample 
@@ -52,7 +52,7 @@ x[res.test]
 tab(x[res.test])
 ```
 """ 
-function sampcla(x::Vector{String}, k::Union{Int, Vector{Int}}, y = nothing; seed::Union{Nothing, Int} = nothing)
+function sampcla(x::Vector{String}, k::Union{Int, AbstractVector{Int}}, y = nothing; seed::Union{Nothing, Int} = nothing)
     n = length(x)
     tabx = tab(x)
     lev = tabx.lev
@@ -61,7 +61,7 @@ function sampcla(x::Vector{String}, k::Union{Int, Vector{Int}}, y = nothing; see
     if length(k) == 1
         k = fill(k, nlev)
     end
-    s = list(Vector{Int}, nlev)
+    s = list(AbstractVector{Int}, nlev)
     @inbounds for i in eachindex(lev)
         k[i] = min(k[i], ni[i])
         zs = findall(x .== lev[i])

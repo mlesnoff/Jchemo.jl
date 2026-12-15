@@ -46,7 +46,7 @@ group[segm[i][1]]
 """ 
 function segmts(n::Int, k::Int; rep = 1, seed::Union{Nothing, Int} = nothing)
     Q = Vector{Int}
-    s = list(AbstractVector{Q}, rep)
+    s = list(Vector{Q}, rep)
     if isnothing(seed)
         vseed = [nothing for i in eachindex(s)]
     else 
@@ -61,7 +61,7 @@ end
 
 function segmts(group::Vector{String}, k::Int; rep = 1, seed::Union{Nothing, Int} = nothing)
     Q = Vector{Int}
-    s = list(AbstractVector{Q}, rep)
+    s = list(Vector{Q}, rep)
     if isnothing(seed)
         vseed = [nothing for i in eachindex(s)]
     else 
