@@ -105,11 +105,11 @@ function clustplsr(X, Y; kwargs...)
         fitm_emb = plskern(X, Y; nlv = par.nlvdis, scalx = par.scalx, scaly = par.scaly)
         zX = fitm_emb.T
     end
-    if par.metric == :eucl
+    if par.metric === :eucl
         distance = Distances.Euclidean()
-    elseif par.metric == :mah
+    elseif par.metric === :mah
         distance = Distances.Mahalanobis(covm(zX))
-    elseif par.metric == :cos
+    elseif par.metric === :cos
         distance = Jchemo.CosDist()
         zX .= Matrix(1 ./ rownorm(zX) .* zX) 
     end

@@ -36,9 +36,9 @@ end
 function rd(X::AbstMatVec{Q}, Y::AbstMatVec{Q}, weights::ProbabilityWeights{Q}; 
         typ::Symbol = :cor) where {Q<:Float}
     @assert @in(typ, [:cor, :cov]) "Wrong value for argument 'typ'." 
-    if typ == :cor
+    if typ === :cor
         A = corm(X, Y, weights).^2
-    elseif typ == :cov
+    elseif typ === :cov
         A = covm(X, Y, weights).^2
     end    
     mean(A; dims = 1)  # use 'mean' since keep matrix format

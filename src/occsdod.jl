@@ -202,11 +202,11 @@ function occsdod(fitm_emb, X; kwargs...)
     fitm_od = fitm_sdod.fitm_od
     ##
     d = fitm_sdod.d  # outlierness consensus
-    if par.typcut == :std
+    if par.typcut === :std
         cutoff_d = meanv(d) + par.cri * stdv(d)    
-    elseif par.typcut == :mad
+    elseif par.typcut === :mad
         cutoff_d = medv(d) + par.cri * madv(d)
-    elseif par.typcut == :q
+    elseif par.typcut === :q
         cutoff_d = quantv(d, 1 - par.alpha)
     end
     e_cdf = StatsBase.ecdf(d)

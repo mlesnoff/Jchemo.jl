@@ -84,9 +84,9 @@ function protoplsqda(X, y::AbstractVector{String}; kwargs...)
     nlv = min(par.k, p, par.nlv)
     par.nlv = nlv
     # Selection of the nproto prototype centers
-    if par.typsamp == :rand      
+    if par.typsamp === :rand      
         s_proto = samprand(n, par.nproto; seed = par.seed).test
-    elseif par.typsamp == :ks
+    elseif par.typsamp === :ks
         s_proto = sampks(X, par.nproto; metric = par.metric).test
     end
     # Compute the neighborhood of each prototype

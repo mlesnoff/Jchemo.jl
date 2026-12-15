@@ -71,19 +71,19 @@ function wdis(d; typw = :bisquare, alpha = 0)
     zd = d[isnan.(d) .== 0]
     q = quantile(zd, 1 - alpha)  # = max when alpha = 0
     d ./= q                      # normalization (d = 1 for max when alpha = 0 ==> w = 0)
-    if typw == :bisquare ; w = (1 .- d.^2).^2 ; end
-    if typw == :cauchy ; w = 1 ./ (1 .+ d.^2) ; end 
-    if typw == :epan ; w = 1 .- d.^2 ; end
-    if typw == :fair ; w =  1 ./ (1 .+ d).^2 ; end
-    #if typw == :inv
+    if typw === :bisquare ; w = (1 .- d.^2).^2 ; end
+    if typw === :cauchy ; w = 1 ./ (1 .+ d.^2) ; end 
+    if typw === :epan ; w = 1 .- d.^2 ; end
+    if typw === :fair ; w =  1 ./ (1 .+ d).^2 ; end
+    #if typw === :inv
     #    w = 1 ./ d
     #    w ./= maximum(w[isnan.(w) .== 0])
     #end 
-    if typw == :invexp ; w = exp.(-d) ; end
-    if typw == :invexp2 ; w = exp.(-d / 2) ; end 
-    if typw == :gauss ; w = exp.(-d.^2) ; end
-    if typw == :trian ; w = 1 .- d ; end 
-    if typw == :tricube ; w = (1 .- d.^3).^3 ; end  
+    if typw === :invexp ; w = exp.(-d) ; end
+    if typw === :invexp2 ; w = exp.(-d / 2) ; end 
+    if typw === :gauss ; w = exp.(-d.^2) ; end
+    if typw === :trian ; w = 1 .- d ; end 
+    if typw === :tricube ; w = (1 .- d.^3).^3 ; end  
     w[d .> 1] .= 0
     w[isnan.(w)] .= 0 
     w

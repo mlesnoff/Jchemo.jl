@@ -162,9 +162,9 @@ function occknn(X; kwargs...)
         d[i] = par.algo(res.d[i][2:end])
     end
     # End 
-    if par.typcut == :mad
+    if par.typcut === :mad
         cutoff_d = median(d) + par.cri * madv(d)
-    elseif par.typcut == :q
+    elseif par.typcut === :q
         cutoff_d = quantile(d, 1 - par.alpha)
     end
     e_cdf = StatsBase.ecdf(d)

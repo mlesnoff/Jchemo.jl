@@ -119,9 +119,9 @@ function spca!(X::Matrix{Q}, weights::ProbabilityWeights{Q}; kwargs...) where {Q
     par.nlv = nlv
     # Argument 'algo' is volontary masked (not recommended)
     @assert in([:shen; :post])(par.algo) "Wrong value for argument 'algo'." 
-    if par.algo == :shen 
+    if par.algo === :shen 
         fnipals = snipals_shen
-    elseif par.algo == :post 
+    elseif par.algo === :post 
         fnipals = Jchemo.snipals_post  # not exported
     end
     # End 
@@ -143,9 +143,9 @@ function spca!(X::Matrix{Q}, weights::ProbabilityWeights{Q}; kwargs...) where {Q
     for a = 1:nlv
         res = fnipals(X; meth = par.meth, nvar = nvar[a], tol = par.tol, maxit = par.maxit)
         # Deflation
-        if par.defl == :v          # regression of X' on v (Shen & Huang 2008 p.1033 in Th.A.2)
+        if par.defl === :v          # regression of X' on v (Shen & Huang 2008 p.1033 in Th.A.2)
             X .-= res.t * res.v'   # = X - X * v * v' = X - t * v'
-        elseif par.defl == :t      # Regression of X on t (e.g., used in R mixOmics::spca)
+        elseif par.defl === :t      # Regression of X on t (e.g., used in R mixOmics::spca)
             tt = dot(res.t, res.t)
             b .= res.t' * X / tt   # = inv(t' * t) * t' * X  =  t' X / tt       
             X .-= res.t * b        # = X - t * t' X / tt
@@ -183,9 +183,9 @@ function transf(object::Spca, X, nlv::Int)
     for a = 1:nlv
         T[:, a] .= zX * vcol(object.V, a)
         # Deflation
-        if defl == :v       
+        if defl === :v       
             zX .-= vcol(T, a) * vcol(object.V, a)'
-        elseif defl == :t   
+        elseif defl === :t   
             zX .-= vcol(T, a) * vcol(object.beta, a)'
         end
         # End   
@@ -209,7 +209,7 @@ function Base.summary(object::Spca, X)
     TT = fweightr(object.T.^2, weights.values)
     tt = colsum(TT)
     defl = object.par.defl 
-    if defl == :v      
+    if defl === :v      
         # Adjusted variance and CPEV (cumulative percentage of explained variance) of Shen & Huang 2008
         # section 2.3: based on the orthogonal projection of the rows of the deflated X[a] on the space 
         # spanned by the columns of matrix V[a] = [v1 v2 ... va]  
@@ -223,7 +223,7 @@ function Base.summary(object::Spca, X)
         cumpvar = ss / sstot
         pvar = [cumpvar[1]; diff(cumpvar)]
         explvarx = DataFrame(nlv = collect(1:nlv), pvar = pvar, cumpvar = cumpvar)
-    elseif defl == :t
+    elseif defl === :t
         # Proportion of variance of X explained by each column of T 
         A = X' * fweightr(object.T, weights.values)
         ss = colnorm(A).^2 ./ colnorm(object.T, object.weights).^2

@@ -62,16 +62,16 @@ function fit!(model::Pipeline, X, Y = nothing; verbose = :false)
     end
     if verbose ; show(typ) ; end
     @inbounds for i = 1:(K - 1)
-        if typ[i] == :X
+        if typ[i] === :X
             fit!(model.model[i], X)
-        elseif typ[i] == :XY
+        elseif typ[i] === :XY
             fit!(model.model[i], X, Y)
         end 
         X = transf(model.model[i], X)
     end
-    if typ[K] == :X
+    if typ[K] === :X
         fit!(model.model[K], X)
-    elseif typ[K] == :XY
+    elseif typ[K] === :XY
         fit!(model.model[K], X, Y)
     end 
 end

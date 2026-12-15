@@ -1,9 +1,9 @@
 function snipals_shen(X::AbstractMatrix{Q}; kwargs...) where {Q<:Float}
     par = recovkw(Jchemo.ParSnipals{Q}, kwargs).par 
     p = nco(X)
-    if par.meth == :soft 
+    if par.meth === :soft 
         fthresh = thresh_soft
-    elseif par.meth == :hard 
+    elseif par.meth === :hard 
         fthresh = thresh_hard
     end 
     nvar = par.nvar

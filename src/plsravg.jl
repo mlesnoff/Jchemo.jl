@@ -77,7 +77,7 @@ end
 
 function plsravg!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::ProbabilityWeights{Q}; kwargs...) where {Q<:Float}
     par = recovkw(ParPlsravg, kwargs).par
-    if par.algo == :unif
+    if par.algo === :unif
         fitm = plsravg_unif!(X, Y, weights; kwargs...)
     end
     Plsravg(fitm, par)  

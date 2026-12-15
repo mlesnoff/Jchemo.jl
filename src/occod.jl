@@ -169,11 +169,11 @@ function occod(fitm_emb, X; kwargs...)
         par.nlv = min(par.nlv, nco(fitm_emb.T))
     end
     d = outod(fitm_emb, X; par.nlv).d
-    if par.typcut == :std
+    if par.typcut === :std
         cutoff_d = meanv(d) + par.cri * stdv(d)    
-    elseif par.typcut == :mad
+    elseif par.typcut === :mad
         cutoff_d = medv(d) + par.cri * madv(d)
-    elseif par.typcut == :q
+    elseif par.typcut === :q
         cutoff_d = quantv(d, 1 - par.alpha)
     end
     e_cdf = StatsBase.ecdf(d)

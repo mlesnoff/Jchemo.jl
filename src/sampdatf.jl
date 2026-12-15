@@ -60,7 +60,7 @@ function sampdatf(Y::DataFrame, k::Union{Int, AbstractVector{Int}}, id::Vector =
     @inbounds for i in axes(Y, 2)
         y = Y[:, nam[i]]
         s_all = findall(ismissing.(y) .== 0)
-        if meth == :rand   
+        if meth === :rand   
             n = length(s_all)
             res = samprand(n, k[i]; seed)
         else

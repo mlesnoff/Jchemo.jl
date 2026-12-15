@@ -53,11 +53,11 @@ end
 function center(X::AbstractMatrix{Q}, weights::ProbabilityWeights{Q}; kwargs...) where {Q<:Float}
     par = Jchemo.recovkw(ParCenter, kwargs).par
     @assert @in(par.centrx, [:none, :mean, :med]) "Wrong value for argument 'centrx'."
-    if par.centrx == :none
+    if par.centrx === :none
         v = zeros(Q, nco(X))
-    elseif par.centrx == :mean 
+    elseif par.centrx === :mean 
          v = colmean(X, weights)
-    elseif par.centrx == :med 
+    elseif par.centrx === :med 
         v = colmed(X)   # no weighting for medians
     end
     Center(v, par)
@@ -77,7 +77,7 @@ function transf(object::Center, X)
 end
 
 function transf!(object::Center, X::AbstractMatrix{Q}) where {Q<:Float}
-    if !(object.par.centrx == :none)
+    if !(object.par.centrx === :none)
         fcenter!(X, object.centers)
     end
 end
@@ -137,13 +137,13 @@ end
 function scale(X::AbstractMatrix{Q}, weights::ProbabilityWeights{Q}; kwargs...) where {Q<:Float}
     par = Jchemo.recovkw(ParScale, kwargs).par
     @assert @in(par.scalx, [:none, :std, :prt, :mad]) "Wrong value for argument 'scalx'."
-    if par.scalx == :none
+    if par.scalx === :none
         v = ones(Q, nco(X))
-    elseif par.scalx == :std
+    elseif par.scalx === :std
         v = colstd(X, weights)
-    elseif par.scalx == :prt
+    elseif par.scalx === :prt
         v = colprt(X, weights)
-    elseif par.scalx == :mad
+    elseif par.scalx === :mad
         v = colmad(X, weights)
     end
     Scale(v, par)
@@ -163,7 +163,7 @@ function transf(object::Scale, X)
 end
 
 function transf!(object::Scale, X::AbstractMatrix{Q}) where {Q<:Float}
-    if !(object.par.scalx == :none)
+    if !(object.par.scalx === :none)
         fscale!(X, object.scales)
     end
 end
@@ -247,10 +247,10 @@ function transf(object::Cscale, X)
 end
 
 function transf!(object::Cscale, X::AbstractMatrix{Q}) where {Q<:Float}
-    if !(object.par.centrx == :none)
+    if !(object.par.centrx === :none)
         fcenter!(X, object.centers)
     end
-    if !(object.par.scalx == :none)
+    if !(object.par.scalx === :none)
         fscale!(X, object.scales)
     end
 end

@@ -113,7 +113,7 @@ function viperm!(model, X, Y; perm::Symbol = :val, score::Function = rmsep, rep:
         vXval = similar(Xval)
         @inbounds for j = 1:p
             vseed = isnothing(seed) ? seed : seed + j - 1        
-            if perm == :val
+            if perm === :val
                 vXval .= copy(Xval)
                 # Permutation of variable j
                 vs = StatsBase.sample(MersenneTwister(vseed), 1:nval, nval; replace = false)
@@ -162,7 +162,7 @@ function viperm!(model, X, Y, group::Vector{String}; perm::Symbol = :val, score:
         vXval = similar(Xval)
         @inbounds for j = 1:p
             vseed = isnothing(seed) ? seed : seed + j - 1        
-            if perm == :val
+            if perm === :val
                 vXval .= copy(Xval)
                 # Permutation of variable j
                 vs = StatsBase.sample(MersenneTwister(vseed), 1:nval, nval; replace = false)

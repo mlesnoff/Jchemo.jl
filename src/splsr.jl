@@ -130,9 +130,9 @@ function splsr!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probability
     par.nlv = nlv
     nvar = par.nvar
     if length(nvar) == 1 ; nvar = fill(nvar, nlv) ; end
-    if par.meth == :soft 
+    if par.meth === :soft 
         fthresh = thresh_soft
-    elseif par.meth == :hard 
+    elseif par.meth === :hard 
         fthresh = thresh_hard
     end
     # Centering and scaling

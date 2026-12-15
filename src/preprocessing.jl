@@ -729,20 +729,20 @@ function transf!(object::Snv, X::Matrix{Q}) where {Q<:Float}
     n = nro(X)
     centrx = object.par.centrx
     scalx = object.par.scalx
-    if centrx == :none
+    if centrx === :none
         mu = zeros(Q, n)
-    elseif centrx == :mean 
+    elseif centrx === :mean 
         mu = rowmean(X)
-    elseif centrx == :med 
+    elseif centrx === :med 
         mu = colmed(X')
     end
-    if scalx == :none
+    if scalx === :none
         sigma = ones(Q, n)
-    elseif scalx == :std
+    elseif scalx === :std
         sigma = rowstd(X)
-    elseif scalx == :prt
+    elseif scalx === :prt
         sigma = colprt(X')
-    elseif scalx == :mad
+    elseif scalx === :mad
         sigma = colmad(X')
     end
     # Not faster: @Threads.threads

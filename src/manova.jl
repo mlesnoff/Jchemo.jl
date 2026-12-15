@@ -83,7 +83,7 @@ function manova(Y::AbstMatVec{Q}, f::StatsModels.FormulaTerm, datf::DataFrame;
         s = min(p, q)
         m = (abs(p - q) - 1) / 2
         n = (nu - p - 1) / 2
-        if test == :wilks
+        if test === :wilks
             c = p^2 + q^2 - 5
             if c > 0
                 t = sqrt(((p * q)^2 - 4) / c)
@@ -97,13 +97,13 @@ function manova(Y::AbstMatVec{Q}, f::StatsModels.FormulaTerm, datf::DataFrame;
             F[i] = a / b * (1 - val[i]^(1 / t)) / val[i]^(1 / t) 
             dfnum[i] = b 
             dfden[i] = a
-        elseif test == :pillai
+        elseif test === :pillai
             a = 2 * n + s + 1
             b = 2 * m + s + 1
             F[i] = a / b * val[i] / (s - val[i]) 
             dfnum[i] = s * b
             dfden[i] = s * a
-        elseif test == :hotelling
+        elseif test === :hotelling
             # Approximation McKeon, 1974
             F[i] = 2 * (s * n + 1) * val[i] / (s^2 * (2 * m + s + 1))
             dfnum[i] = s * (2 * m + s + 1)
@@ -116,7 +116,7 @@ function manova(Y::AbstMatVec{Q}, f::StatsModels.FormulaTerm, datf::DataFrame;
             # dfnum[i] = p * q
             # dfden[i] = 4 + (p * q + 2) / (b - 1)
             # End
-        elseif test == :roy
+        elseif test === :roy
             r = max(p, q)
             a = nu - r + q
             F[i] = a / r * val[i]

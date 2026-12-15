@@ -165,9 +165,9 @@ function occstah(X; kwargs...)
     V = rand(MersenneTwister(par.seed), Q.(0:1), p, par.nlv)
     res = outstah(X, V; scalx = par.scalx)
     d = res.d
-    if par.typcut == :mad
+    if par.typcut === :mad
         cutoff_d = median(d) + par.cri * madv(d)
-    elseif par.typcut == :q
+    elseif par.typcut === :q
         cutoff_d = quantile(d, 1 - par.alpha)
     end
     e_cdf = StatsBase.ecdf(d)

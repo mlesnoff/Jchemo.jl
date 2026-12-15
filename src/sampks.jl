@@ -59,7 +59,7 @@ f
 function sampks(X, k::Int; metric::Symbol = :eucl)
     @assert in([:eucl, :mah, :sam, :cos, :cor])(metric) "Wrong value for argument 'metric'."
     X = ensure_mat(X)
-    if metric == :eucl
+    if metric === :eucl
         D = eucl2(X, X)
     else
         D = mah2chol(X, X)

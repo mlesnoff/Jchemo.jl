@@ -75,7 +75,7 @@ function predict(object::Clustyclaplsr, X)
         end
     else
         # When 'metric = :mah': since nproto is low, a procedure is used to prevent singularity  
-        if metric == :mah
+        if metric === :mah
             Tproto = transf(object.fitm_emb, object.Xproto)
             Tnew = transf(object.fitm_emb, X)
             S = covm(object.fitm_emb.T)

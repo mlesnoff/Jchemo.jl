@@ -50,7 +50,7 @@ function rp!(X::Matrix{Q}, weights::ProbabilityWeights{Q}; kwargs...) where {Q<:
     csx = cscale(X, weights; centrx = :mean, scalx = par.scalx)
     transf!(csx, X)
     # End
-    if par.meth == :gauss
+    if par.meth === :gauss
         V = rpmatgauss(p, par.nlv, Q)
     else
         V = rpmatli(p, par.nlv, Q; s = par.s)

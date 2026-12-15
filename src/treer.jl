@@ -98,7 +98,7 @@ Compute Y-predictions from a fitted model.
 function predict(object::Treer, X)
     X = ensure_mat(X)
     # Tree
-    if (@names object.fitm)[1] == :node
+    if (@names object.fitm)[1] === :node
         pred = apply_tree(object.fitm, fscale(X, object.csx.scales))
     # Forest 
     else

@@ -96,13 +96,13 @@ function svmda(X, y::Vector{String}; kwargs...)
     priors = taby.n / n  # output not used, only for information  
     csx = cscale(X; centrx = :none, scalx = par.scalx)
     X = transf(csx, X)
-    if kern == :rbf
+    if kern === :rbf
         fkern = LIBSVM.Kernel.RadialBasis
-    elseif kern == :pol
+    elseif kern === :pol
         fkern = LIBSVM.Kernel.Polynomial
-    elseif kern == :lin
+    elseif kern === :lin
         fkern = LIBSVM.Kernel.Linear
-    elseif kern == :tan
+    elseif kern === :tan
         fkern = LIBSVM.Kernel.Sigmoid
     end
     fitm = svmtrain(X', y;

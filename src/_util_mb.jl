@@ -122,14 +122,14 @@ function blockscal(Xbl::Vector{Matrix{Q}}, weights::ProbabilityWeights{Q}; kwarg
         csx[k] = cscale(zX, weights; centrx = par.centrx[k], scalx = par.scalx[k])
         transf!(csx[k], zX)  # only required to compute bscal 
         # Block scales
-        if par.bscal == :frob
+        if par.bscal === :frob
             bscales[k] = frob(zX, weights)
-        elseif par.bscal == :mfa
+        elseif par.bscal === :mfa
             fweightr!(zX, sqrt.(weights.values))
             bscales[k] = nipals(zX).sv
-        elseif par.bscal == :ncol
+        elseif par.bscal === :ncol
             bscales[k] = nco(zX)
-        elseif par.bscal == :std
+        elseif par.bscal === :std
             bscales[k] = sqrt(sum(colvar(zX, weights)))
         end        
     end

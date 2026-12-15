@@ -45,10 +45,10 @@ function getknn(Xtrain, X; metric::Symbol = :eucl, k::Int = 1)
     X = ensure_mat(X)
     n, p = size(Xtrain)
     if k > n ; k = n ; end
-    if metric == :eucl
+    if metric === :eucl
         tree = NearestNeighbors.BruteTree(Xtrain', Distances.Euclidean())
     # Below for mah:, since tree = BruteTree(Xtrain', Mahalanobis(Sinv)) is very slow
-    elseif metric == :mah
+    elseif metric === :mah
         S = covm(Xtrain)
         if p == 1
             Uinv = inv(sqrt(S)) 
@@ -63,14 +63,14 @@ function getknn(Xtrain, X; metric::Symbol = :eucl, k::Int = 1)
         X = X * Uinv
         tree = NearestNeighbors.BruteTree(Xtrain', Distances.Euclidean())
     # End :mah
-    elseif metric == :cos
+    elseif metric === :cos
         tree = NearestNeighbors.BruteTree(Xtrain', Jchemo.CosDist())
-    elseif metric == :sam
+    elseif metric === :sam
         tree = NearestNeighbors.BruteTree(Xtrain', Jchemo.SamDist())
-    elseif metric == :cor
+    elseif metric === :cor
         tree = NearestNeighbors.BruteTree(Xtrain', Jchemo.CorDist())
     # Tentative (not still working)
-    #elseif metric == :was
+    #elseif metric === :was
     #    tree = NearestNeighbors.BruteTree(Xtrain', Jchemo.WasDist())
     # End
     end

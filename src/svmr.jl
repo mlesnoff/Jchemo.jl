@@ -97,13 +97,13 @@ function svmr(X, y; kwargs...)
     par = recovkw(ParSvm{Q}, kwargs).par
     kern = par.kern 
     @assert in([:rbf, :pol, :lin, :tan])(kern) "Wrong value for argument 'kern'." 
-    if kern == :rbf
+    if kern === :rbf
         fkern = LIBSVM.Kernel.RadialBasis
-    elseif kern == :pol
+    elseif kern === :pol
         fkern = LIBSVM.Kernel.Polynomial
-    elseif kern == :lin
+    elseif kern === :lin
         fkern = LIBSVM.Kernel.Linear
-    elseif kern == :tan
+    elseif kern === :tan
         fkern = LIBSVM.Kernel.Sigmoid
     end
     csx = cscale(X; centrx = :none, scalx = par.scalx)
