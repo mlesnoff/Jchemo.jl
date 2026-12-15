@@ -23,7 +23,6 @@ Keyword arguments:
 * `scaly` : Same as `scalx` for `Y`.
 * `store` : Boolean. If `true`, the local models fitted on the neighborhoods are stored and returned
     by function `predict`.
-* `verbose` : Boolean. If `true`, predicting information are printed.
 
 Function `lwplsr` fits kNN-LWPLSR models such as in Lesnoff et al. 2020. The general principle of 
 the pipeline is as follows (many other variants of pipelines can be built):
@@ -174,8 +173,7 @@ function predict(object::Lwplsr, X, nlv::Union{Int, AbstractVector{Int}})
     end
     # End
     reslocw = locwlv(object.X, object.Y, X; listnn = res.ind, listw, algo = plskern, nlv, 
-        scalx = object.par.scalx, scaly = object.par.scaly, store = object.par.store, 
-        verbose = object.par.verbose)
+        scalx = object.par.scalx, scaly = object.par.scaly, store = object.par.store)
     (pred = reslocw.pred, fitm = reslocw.fitm, listnn = res.ind, listd = res.d, 
         listw, nlv)
 end

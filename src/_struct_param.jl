@@ -378,8 +378,7 @@ Base.@kwdef mutable struct ParKnn{Q<:Float}    # knnr, knnda
     criw::Q = 4.                       
     squared::Bool = false                   
     tolw::Q = 1e-4                               
-    scalx::Symbol = :none 
-    verbose::Bool = false                   
+    scalx::Symbol = :none                   
 end 
 
 Base.@kwdef mutable struct ParLwmlr{Q<:Float}    # lwmlr, lwmlrda                
@@ -390,8 +389,7 @@ Base.@kwdef mutable struct ParLwmlr{Q<:Float}    # lwmlr, lwmlrda
     squared::Bool = false                   
     tolw::Q = 1e-4                               
     scalx::Symbol = :none 
-    store::Bool = false 
-    verbose::Bool = false                   
+    store::Bool = false                
 end 
 
 Base.@kwdef mutable struct ParLwplsr{Q<:Float}  
@@ -405,8 +403,7 @@ Base.@kwdef mutable struct ParLwplsr{Q<:Float}
     nlv::Int =  1   
     scalx::Symbol = :none  
     scaly::Symbol = :none
-    store::Bool = false 
-    verbose::Bool = false                   
+    store::Bool = false                    
 end 
 
 Base.@kwdef mutable struct ParLwplsravg{Q<:Float}
@@ -420,8 +417,7 @@ Base.@kwdef mutable struct ParLwplsravg{Q<:Float}
     nlv::AbstractVector{Int} = 1:1     
     scalx::Symbol = :none  
     scaly::Symbol = :none
-    store::Bool = false 
-    verbose::Bool = false                   
+    store::Bool = false                  
 end 
 
 Base.@kwdef mutable struct ParProtoplsr{Q<:Float}
@@ -709,8 +705,7 @@ Base.@kwdef mutable struct ParLwplsda{Q<:Float}    # lwplsrda, lwplslda
     prior::Union{Symbol, Vector{Q}} = :prop
     nlv::Int = 1      
     scalx::Symbol = :none 
-    store::Bool = false 
-    verbose::Bool = false                   
+    store::Bool = false                    
 end 
 
 Base.@kwdef mutable struct ParLwplsqda{Q<:Float}    
@@ -725,8 +720,7 @@ Base.@kwdef mutable struct ParLwplsqda{Q<:Float}
     nlv::Int = 1 
     alpha::Q = 0.        
     scalx::Symbol = :none 
-    store::Bool = false 
-    verbose::Bool = false                   
+    store::Bool = false                  
 end 
 
 Base.@kwdef mutable struct ParProtoplsqda{Q<:Float}

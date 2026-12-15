@@ -1,10 +1,10 @@
 """
     locwlv(Xtrain::Matrix{Q}, Ytrain::Matrix{Q}, X::Matrix{Q}; listnn::Vector{Vector{Int}}, 
         listw::Union{Nothing, Vector{Vector{Q}}} = nothing, algo::Function, nlv::Union{Int, AbstractVector{Int}}, 
-        store::Bool = false, verbose::Bool = true, kwargs...) where {Q<:Float}
+        store::Bool = false, kwargs...) where {Q<:Float}
     locwlv(Xtrain::Matrix{Q}, ytrain::Vector{String}, X::Matrix{Q}; listnn::Vector{Vector{Int}}, 
         listw::Union{Nothing, Vector{Vector{Q}}} = nothing, algo::Function, nlv::Union{Int, AbstractVector{Int}}, 
-        store::Bool = false, verbose::Bool = true, kwargs...) where {Q<:Float}
+        store::Bool = false, kwargs...) where {Q<:Float}
 * `Xtrain` : Training X-data (n, p).
 * `Ytrain` : Training Y-data (n, q).
 * `ytrain` : Training Y-data (n) (class membership). Must be a vector of `String`.
@@ -16,14 +16,13 @@ Keyword arguments:
 * `nlv` : Nb., or collection of nb., of latent variables (LVs).
 * `store` : Boolean. If `true`, the local models fitted on the neighborhoods are stored and returned 
     by function `predict` (output `fitm`).
-* `verbose` : Boolean. If `true`, predicting information are printed.
 * `kwargs` : Keywords arguments to pass in function `algo`. Each argument must have length = 1 (not be a collection).
 
 Same as [`locw`](@ref) but specific and much faster for LV-based models (e.g., PLSR).
 """
 function locwlv(Xtrain::Matrix{Q}, Ytrain::Matrix{Q}, X::Matrix{Q}; listnn::Vector{Vector{Int}}, 
         listw::Union{Nothing, Vector{Vector{Q}}} = nothing, algo::Function, nlv::Union{Int, AbstractVector{Int}}, 
-        store::Bool = false, verbose::Bool = true, kwargs...) where {Q<:Float}
+        store::Bool = false, kwargs...) where {Q<:Float}
     p = nco(Xtrain)
     q = nco(Ytrain)
     m = nro(X)
@@ -37,7 +36,6 @@ function locwlv(Xtrain::Matrix{Q}, Ytrain::Matrix{Q}, X::Matrix{Q}; listnn::Vect
     fitm = list(m)
     #@inbounds for i = 1:m
     Threads.@threads for i in eachindex(fitm)
-        if verbose ; print(i, " ") ; end
         s = listnn[i]
         if length(s) == 1
             s = s:s
@@ -54,8 +52,7 @@ function locwlv(Xtrain::Matrix{Q}, Ytrain::Matrix{Q}, X::Matrix{Q}; listnn::Vect
             zpred[i, :, a] = vpred[a]
         end
         if store ; fitm[i] = zfitm ; end 
-    end 
-    if verbose ; println() ; end    
+    end  
     pred = list(Matrix, le_nlv)
     @inbounds for a in eachindex(nlv)
         pred[a] = zpred[:, :, a]
@@ -65,7 +62,7 @@ end
 
 function locwlv(Xtrain::Matrix{Q}, ytrain::Vector{String}, X::Matrix{Q}; listnn::Vector{Vector{Int}}, 
         listw::Union{Nothing, Vector{Vector{Q}}} = nothing, algo::Function, nlv::Union{Int, AbstractVector{Int}}, 
-        store::Bool = false, verbose::Bool = true, kwargs...) where {Q<:Float}
+        store::Bool = false, kwargs...) where {Q<:Float}
     p = nco(Xtrain)
     m = nro(X)
     if isa(nlv, Int)
@@ -78,7 +75,6 @@ function locwlv(Xtrain::Matrix{Q}, ytrain::Vector{String}, X::Matrix{Q}; listnn:
     fitm = list(m)
     #@inbounds for i = 1:m
     Threads.@threads for i in eachindex(fitm)
-        if verbose ; print(i, " ") ; end
         s = listnn[i]
         if length(s) == 1
             s = s:s
@@ -104,7 +100,6 @@ function locwlv(Xtrain::Matrix{Q}, ytrain::Vector{String}, X::Matrix{Q}; listnn:
             if store ; fitm[i] = zfitm ; end 
         end
     end 
-    if verbose ; println() ; end    
     pred = list(Matrix, le_nlv)
     @inbounds for a in eachindex(nlv)
         pred[a] = zpred[:, :, a]

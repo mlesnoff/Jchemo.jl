@@ -77,13 +77,16 @@ function getknn(Xtrain, X; metric::Symbol = :eucl, k::Int = 1)
     # Manage the case NN 0.4 vs 1.0
     m = length(methods(NearestNeighbors.knn).ms)
     if m > 1       # NN 0.4
+        # ind, d are Vectors of Vectors
         ind, d = NearestNeighbors.knn(tree, X', k, true)
     elseif m == 1  # NN 1.0
+        # ind, d are NearestNeighbors.VectorOfVectors: ind[i], d[i] are views
+        # NearestNeighbors.VectorOfVectors is an AbstractVector
         ind, d = NearestNeighbors.knn(tree, X', k)
-        ind = collect.(ind)
-        d = collect.(d)
+        #ind = collect.(ind)
+        #d = collect.(d)
     end       
-    # Possible alternative for output 'ind': ind = reduce(hcat, ind)'
+    # Possible alternative for output 'ind' vould be: ind = reduce(hcat, ind)'
     (ind = ind, d)
 end
 

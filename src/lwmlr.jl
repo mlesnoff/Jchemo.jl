@@ -19,7 +19,6 @@ Keyword arguments:
     neighborhood (local level) before the weighted MLR.
 * `store` : Boolean. If `true`, the local models fitted on the neighborhoods are stored and returned
     by function `predict`.
-* `verbose` : Boolean. If `true`, predicting information are printed.
     
 This is the same principle as function `lwplsr` except that MLR models are fitted on the neighborhoods,
 instead of PLSR models.  The neighborhoods are computed directly on `X` (there is no preliminary dimension 
@@ -135,7 +134,7 @@ function predict(object::Lwmlr, X)
     end
     # End
     reslocw = locw(object.X, object.Y, X; listnn = res.ind, listw, algo = mlr, 
-        store = object.par.store, verbose = object.par.verbose)
+        store = object.par.store)
     (pred = reslocw.pred, fitm = reslocw.fitm, listnn = res.ind, listd = res.d, listw)
 end
 

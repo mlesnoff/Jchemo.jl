@@ -22,7 +22,6 @@ Keyword arguments:
     the computation of the distances and local weights), and (b) the X scaling is also done within each 
     neighborhood (local level) before the weighted PLSR.
 * `scaly` : Same as `scalx` for `Y`.
-* `verbose` : Boolean. If `true`, predicting information are printed.
 
 Ensemblist method where the predictions are computed by averaging the predictions of a set of models built with 
 different numbers of LVs, such as in Lesnoff 2023. On each neighborhood, a PLSR-averaging (Lesnoff et al. 2022) is done 
@@ -130,7 +129,7 @@ function predict(object::Lwplsravg, X)
     end
     # End
     pred = locw(object.X, object.Y, X; listnn = res.ind, listw, algo = plsravg, nlv, 
-        scalx = object.par.scalx, scaly = object.par.scaly, verbose = object.par.verbose).pred
+        scalx = object.par.scalx, scaly = object.par.scaly).pred
     (pred = pred, listnn = res.ind, listd = res.d, listw)
 end
 

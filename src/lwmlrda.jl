@@ -17,7 +17,6 @@ Keyword arguments:
     `:prt` (Pareto) and `:mad` (MAD). If not `:none`, (a) each column of the global `X` is scaled (before 
     the computation of the distances and local weights), and (b) the X scaling is also done within each 
     neighborhood (local level) before the weighted MLR.
-* `verbose` : Boolean. If `true`, predicting information are printed.
 
 This is the same principle as function `lwmlr` except that MLR-DA models, instead of MLR models, are fitted on the 
 neighborhoods.
@@ -107,8 +106,8 @@ function predict(object::Lwmlrda, X)
     end
     # End
     # In each neighborhood, the observation weights used in 'algo' are given by listw
-    reslocw = locw(object.X, object.y, X; listnn = res.ind, listw, algo = mlrda, store = object.par.store, 
-        verbose = object.par.verbose)
+    reslocw = locw(object.X, object.y, X; listnn = res.ind, listw, algo = mlrda, 
+        store = object.par.store)
     (pred = reslocw.pred, fitm = reslocw.fitm, listnn = res.ind, listd = res.d, listw)
 end
 

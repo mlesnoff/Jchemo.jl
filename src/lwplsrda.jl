@@ -27,7 +27,6 @@ Keyword arguments:
     neighborhood (local level) before the weighted PLSR.
 * `store` : Boolean. If `true`, the local models fitted on the neighborhoods are stored and returned
     by function `predict`.
-* `verbose` : Boolean. If `true`, predicting information are printed.
 
 This is the same principle as function `lwplsr` except that PLSR-DA models, instead of PLSR models, are fitted 
 on the neighborhoods.
@@ -156,8 +155,7 @@ function predict(object::Lwplsrda, X, nlv::Union{Int, AbstractVector{Int}})
     # End
     # In each neighborhood, the observation weights used in 'algo' are given by listw, not by priors
     reslocw = locwlv(object.X, object.y, X; listnn = res.ind, listw, algo = plsrda, nlv, 
-        scalx = object.par.scalx, store = object.par.store, verbose = object.par.verbose)
-    (pred = reslocw.pred, fitm = reslocw.fitm, listnn = res.ind, listd = res.d, 
-        listw, nlv)
+        scalx = object.par.scalx, store = object.par.store)
+    (pred = reslocw.pred, fitm = reslocw.fitm, listnn = res.ind, listd = res.d, listw, nlv)
 end
 
