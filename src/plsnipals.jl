@@ -51,8 +51,9 @@ function plsnipals!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probabi
     transf!(csx, X)
     csy = cscale(Y, weights; centrx = :mean, scalx = par.scaly)
     transf!(csy, Y)
+    # XtY = X' * (D * Y) : computed once, then deflated by rank-one updates
+    XtY = X' * fweightr(Y, weights.values)
     # Pre-allocation
-    XtY = similar(X, p, q)
     T  = similar(X, n, nlv)
     W  = similar(X, p, nlv)
     V  = similar(W)
@@ -63,14 +64,16 @@ function plsnipals!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probabi
     w  = similar(X, p)
     v  = similar(w)
     c  = similar(X, q)
+    tmpXtY = similar(XtY)   # work matrix (also protects XtY from 'svd!')
+    tmpX   = similar(X)     # work matrix for the deflation of X
+    tmpY   = similar(Y)     # work matrix for the deflation of Y
     # End
     @inbounds for a = 1:nlv
-        XtY .= X' * fweightr(Y, weights.values)
         if q == 1
             w .= vec(XtY)
             w ./= normv(w)
         else
-            w .= svd!(XtY).U[:, 1]
+            w .= svd!(copyto!(tmpXtY, XtY)).U[:, 1]
         end
         mul!(t, X, w)
         @. dt = weights.values * t
@@ -80,8 +83,13 @@ function plsnipals!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probabi
         mul!(c, Y', dt)
         c ./= tt                      
         # Deflation with respect to t: asymetric PLS
-        X .-= t * v'
-        Y .-= t * c'
+        # X'*(D*Y) after deflation of X and Y: XtY_new = XtY - tt * v * c'
+        mul!(tmpXtY, v, c')
+        @. XtY -= tt * tmpXtY
+        mul!(tmpX, t, v')
+        X .-= tmpX
+        mul!(tmpY, t, c')
+        Y .-= tmpY
         # End
         V[:, a] .= v  
         T[:, a] .= t
