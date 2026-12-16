@@ -1,7 +1,7 @@
 """
     soplskdeda(; kwargs...)
     soplskdeda(Xbl, y; kwargs...)
-    soplskdeda(Xbl::Vector{AbstractMatrix{Q}}, y::AbstractVector{String}, weights::ProbabilityWeights{Q}; 
+    soplskdeda(Xbl::Vector{Matrix{Q}}, y::AbstractVector{String}, weights::ProbabilityWeights{Q}; 
         kwargs...) where {Q<:Float}
 KDEDA on SOPLS latent variables (SOPLS-KDEDA).
 * `Xbl` : List of blocks (vector of matrices) of X-data. For instance, output of function `mblock` from data (n, p).  
@@ -44,7 +44,7 @@ function soplskdeda(Xbl, y; kwargs...)
     soplskdeda(Xbl, y, weights; kwargs...)
 end
 
-function soplskdeda(Xbl::Vector{AbstractMatrix{Q}}, y::AbstractVector{String}, weights::ProbabilityWeights{Q}; 
+function soplskdeda(Xbl::Vector{Matrix{Q}}, y::AbstractVector{String}, weights::ProbabilityWeights{Q}; 
         kwargs...) where {Q<:Float}
     par = recovkw(ParSoplskdeda{Q}, kwargs).par
     res = dummy(Q, y)

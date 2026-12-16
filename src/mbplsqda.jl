@@ -1,7 +1,7 @@
 """
     mbplsqda(; kwargs...)
     mbplsqda(Xbl, y; kwargs...)
-    mbplsqda(Xbl::Vector{AbstractMatrix{Q}}, y::AbstractVector{String}, weights::ProbabilityWeights{Q}; 
+    mbplsqda(Xbl::Vector{Matrix{Q}}, y::AbstractVector{String}, weights::ProbabilityWeights{Q}; 
         kwargs...) where {Q<:Float}
 Multiblock PLS-QDA.
 * `Xbl` : List of blocks (vector of matrices) of X-data. For instance, output of function `mblock` from data (n, p).  
@@ -55,7 +55,7 @@ function mbplsqda(Xbl, y; kwargs...)
     mbplsqda(Xbl, y, weights; kwargs...)
 end
 
-function mbplsqda(Xbl::Vector{AbstractMatrix{Q}}, y::AbstractVector{String}, weights::ProbabilityWeights{Q}; 
+function mbplsqda(Xbl::Vector{Matrix{Q}}, y::AbstractVector{String}, weights::ProbabilityWeights{Q}; 
         kwargs...) where {Q<:Float}
     par = recovkw(ParMbplsqda{Q}, kwargs).par
     @assert par.nlv >= 1 "Argument 'nlv' must be in >= 1"   

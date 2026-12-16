@@ -1,7 +1,7 @@
 """
     gridscore_lb(Xtrain, Ytrain, X, Y; algo::Function, score::Function, 
         pars::Union{Nothing, NamedTuple} = nothing, 
-        lb::Union{Float, AbstractVector{Float}}, verbose::Bool = false)
+        lb::Union{T, AbstractVector{T}}, verbose::Bool = false) where {T<:Float}
 Working function for `gridscore`.
 
 Specific, and faster than `gridscore_br`, for models using ridge regularization (e.g., RR). 
@@ -11,7 +11,7 @@ See function `gridscore` for examples.
 """
 function gridscore_lb(Xtrain, Ytrain, X, Y; algo::Function, score::Function, 
         pars::Union{Nothing, NamedTuple} = nothing, 
-        lb::Union{Float, AbstractVector{Float}}, verbose::Bool = false)
+        lb::Union{T, AbstractVector{T}}, verbose::Bool = false) where {T<:Float}
     Xtrain = ensure_mat(Xtrain)
     X = ensure_mat(X)
     if eltype(Ytrain) == String
@@ -26,7 +26,7 @@ function gridscore_lb(Xtrain, Ytrain, X, Y; algo::Function, score::Function,
     lb = sort(unique(lb))
     le_lb = length(lb)
     if isnothing(pars)    # e.g.: case of RR
-        if verbose ; println("-- Nb. combinations = 0.") ; end
+        if verbose ; println("-- Nb. combinations = 0.") ; end      
         fitm = algo(Xtrain, Ytrain, lb = maximum(lb))
         pred = predict(fitm, X, lb).pred
         res = zeros(Q, le_lb, q)

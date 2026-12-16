@@ -1,7 +1,7 @@
 """
     mbplsrda(; kwargs...)
     mbplsrda(Xbl, y; kwargs...)
-    mbplsrda(Xbl::Vector{AbstractMatrix{Q}}, y::AbstractVector{String}, weights::ProbabilityWeights{Q}; 
+    mbplsrda(Xbl::Vector{Matrix{Q}}, y::AbstractVector{String}, weights::ProbabilityWeights{Q}; 
         kwargs...) where {Q<:Float}
 Discrimination by multiblock partial least squares regression (MBPLSR-DA).
 * `Xbl` : List of blocks (vector of matrices) of X-data. For instance, output of function `mblock` from data (n, p).  
@@ -114,7 +114,7 @@ function mbplsrda(Xbl, y; kwargs...)
     mbplsrda(Xbl, y, weights; kwargs...)
 end
 
-function mbplsrda(Xbl::Vector{AbstractMatrix{Q}}, y::AbstractVector{String}, weights::ProbabilityWeights{Q}; 
+function mbplsrda(Xbl::Vector{Matrix{Q}}, y::AbstractVector{String}, weights::ProbabilityWeights{Q}; 
         kwargs...) where {Q<:Float}
     par = recovkw(ParMbplsda{Q}, kwargs).par
     res = dummy(Q, y)

@@ -36,14 +36,14 @@ ntest = nro(Xtest)
 ntot = ntrain + ntest
 (ntot = ntot, ntrain, ntest)
 
-K = 3 ; rep = 10
+K = 3 ; rep = 5
 segm = segmkf(ntrain, K; rep)
 model = plskern()
 pars = mpar(scalx = [:std])
 rescv = gridcv(model, Xtrain, ytrain; segm, score = rmsep, pars, nlv = 0:10)
 res = rescv.res
 plotgrid(res.nlv, res.y1; step = 2, xlabel = "Nb. LVs", ylabel = "RMSEP").f
-u = findall(res.y1 .== minimum(res.y1))[1] 
+u = first(findall(res.y1 .== minimum(res.y1))) 
 res[u, :]  # best model
 
 ## Within-CV predictions for the best model

@@ -1,7 +1,7 @@
 """
     gridscore_lv(Xtrain, Ytrain, X, Y; algo::Function, score::Function, 
         pars::Union{Nothing, NamedTuple} = nothing, 
-        nlv::Union{Int, AbstractVector{Int}}, verbose::Bool = false)
+        nlv::Union{T, AbstractVector{T}}, verbose::Bool = false) where {T<:Int}
 Working function for `gridscore`.
 
 Specific, and faster than `gridscore_br`, for models using latent variables (e.g., PLSR). 
@@ -13,7 +13,7 @@ See function `gridscore` for examples.
 """
 function gridscore_lv(Xtrain, Ytrain, X, Y; algo::Function, score::Function, 
         pars::Union{Nothing, NamedTuple} = nothing, 
-        nlv::Union{Int, AbstractVector{Int}}, verbose::Bool = false)
+        nlv::Union{T, AbstractVector{T}}, verbose::Bool = false) where {T<:Int}
     # Monoblock
     if isa(Xtrain[1, 1], Number)
         Xtrain = ensure_mat(Xtrain)
