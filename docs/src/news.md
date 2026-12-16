@@ -3,6 +3,7 @@
 ## *Version 0.12.2 dev*
 
 - Modifications
+    - Manage update to NearestNeighbors 1.0
     - Code cleaning.
 
 
