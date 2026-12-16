@@ -133,9 +133,9 @@ function plskern!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probabili
     # End
     @inbounds for a = 1:nlv
         if q == 1
-            xTy = view(XtY, :, 1)
-            norm_xTy = normv(xTy) 
-            @. w = xTy / norm_xTy
+            xty = view(XtY, :, 1)
+            norm_xty = normv(xty) 
+            @. w = xty / norm_xty
         else
             w .= svd(XtY).U[:, 1]
         end                                  

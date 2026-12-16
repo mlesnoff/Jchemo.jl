@@ -64,9 +64,10 @@ function plsnipals!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probabi
     w  = similar(X, p)
     v  = similar(w)
     c  = similar(X, q)
-    tmpXtY = similar(XtY)   # work matrix (also protects XtY from 'svd!')
-    tmpX   = similar(X)     # work matrix for the deflation of X
-    tmpY   = similar(Y)     # work matrix for the deflation of Y
+    # For deflation
+    tmpXtY = similar(XtY)   # also protects XtY from 'svd!'
+    tmpX   = similar(X)     
+    tmpY   = similar(Y)     
     # End
     @inbounds for a = 1:nlv
         if q == 1

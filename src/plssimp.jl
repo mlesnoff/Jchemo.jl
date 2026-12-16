@@ -59,17 +59,17 @@ function plssimp!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probabili
     v  = similar(X, p)
     r  = similar(v)
     c  = similar(X, q)
-    zXtY = similar(XtY)
+    tmpXtY = similar(XtY)
     # End
     # de Jong Chemolab 1993 Table 1 (as fast as Appendix) 
     @inbounds for a = 1:nlv
         if a == 1
-            zXtY .= XtY
+            tmpXtY .= XtY
         else
             Pa = vcol(V, 1:(a - 1))
-            zXtY .= XtY .- Pa * inv(Pa' * Pa) * Pa' * XtY
+            tmpXtY .= XtY .- Pa * inv(Pa' * Pa) * Pa' * XtY
         end
-        r .= svd!(zXtY).U[:, 1] 
+        r .= svd!(tmpXtY).U[:, 1] 
         mul!(t, X, r)                 
         @. dt = weights.values * t            
         tt = dot(t, dt)
