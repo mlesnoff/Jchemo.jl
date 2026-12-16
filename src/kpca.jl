@@ -82,7 +82,8 @@ function kpca(X::Matrix{Q}, weights::ProbabilityWeights{Q}; kwargs...) where {Q<
     DKt = fweightr(Kt, weights.values)
     vtot = sum(DKt; dims = 1)  # keep matrix format
     Kc = K .- vtot' .- vtot .+ sum(fweightr(DKt', weights.values))    # = K .- vtot' .- vtot .+ sum(D * DKt')
-    Kd = fweightr(Kc, sqrtw) * Diagonal(sqrtw)    # = sqrtD * Kc * sqrtD
+    Kd = Kc .* sqrtw .* sqrtw' # = sqrtD * Kc * sqrtD
+    # Faster than: Kd = fweightr(Kc, sqrtw) * Diagonal(sqrtw)
     res = LinearAlgebra.svd(Kd)
     U = vcol(res.V, 1:nlv)
     eig = res.S
