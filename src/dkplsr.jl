@@ -111,7 +111,7 @@ function dkplsr!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probabilit
     csy = cscale(Y, weights; centrx = :none, scalx = par.scaly)
     transf!(csy, Y)
     # End
-    fkern = eval(Meta.parse(string("Jchemo.k", par.kern)))
+    fkern = par.kern === :rbf ? krbf : kpol
     K = fkern(X, X; kwargs...)     
     fitm = plskern!(K, Y, weights; nlv = par.nlv, scalx = :none, scaly = :none)
     Dkplsr(fitm, X, K, csx, csy, kwargs, par) 
@@ -126,13 +126,13 @@ Compute latent variables (LVs; = scores) from a fitted model.
 * `nlv` : Nb. LVs to consider.
 """ 
 function transf(object::Dkplsr, X)
-    fkern = eval(Meta.parse(string("Jchemo.k", object.par.kern)))
+    fkern = object.par.kern === :rbf ? krbf : kpol
     K = fkern(fscale(X, object.csx.scales), object.X; values(object.kwargs)...)
     transf(object.fitm, K)
 end
 
 function transf(object::Dkplsr, X, nlv::Int)
-    fkern = eval(Meta.parse(string("Jchemo.k", object.par.kern)))
+    fkern = object.par.kern === :rbf ? krbf : kpol
     K = fkern(fscale(X, object.csx.scales), object.X; values(object.kwargs)...)
     transf(object.fitm, K, nlv)
 end
@@ -157,7 +157,7 @@ Compute Y-predictions from a fitted model.
 * `nlv` : Nb. LVs, or collection of nb. LVs, to consider. 
 """ 
 function predict(object::Dkplsr, X)
-    fkern = eval(Meta.parse(string("Jchemo.k", object.par.kern)))
+    fkern = object.par.kern === :rbf ? krbf : kpol
     K = fkern(fscale(X, object.csx.scales), object.X; object.kwargs...)
     pred = predict(object.fitm, K).pred * Diagonal(object.csy.scales)
     (pred = pred, nlv = object.par.nlv) 
@@ -170,7 +170,7 @@ function predict(object::Dkplsr, X, nlv::Union{Int, AbstractVector{Int}})
     else
         nlv = min(minimum(nlv), a):min(maximum(nlv), a)
     end
-    fkern = eval(Meta.parse(string("Jchemo.k", object.par.kern)))
+    fkern = object.par.kern === :rbf ? krbf : kpol
     K = fkern(fscale(X, object.csx.scales), object.X; object.kwargs...)
     pred = predict(object.fitm, K, nlv).pred
     D = Diagonal(object.csy.scales)

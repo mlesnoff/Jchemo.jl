@@ -103,7 +103,7 @@ function kplsr!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probability
     csy = cscale(Y, weights; centrx = :mean, scalx = par.scaly)
     transf!(csy, Y)
     # End    
-    fkern = eval(Meta.parse(string("Jchemo.k", par.kern)))
+    fkern = par.kern === :rbf ? krbf : kpol
     K = fkern(X, X; kwargs...)
     Kt = K'    
     DKt = fweightr(Kt, weights.values)
@@ -172,7 +172,7 @@ transf(object::Kplsr, X) = transf(object, X, object.par.nlv)
 
 function transf(object::Kplsr, X, nlv::Int)
     nlv = min(nlv, object.par.nlv)
-    fkern = eval(Meta.parse(string("Jchemo.k", object.par.kern)))
+    fkern = object.par.kern === :rbf ? krbf : kpol
     K = fkern(fscale(X, object.csx.scales), object.X; object.kwargs...)
     DKt = fweightr(K', object.weights.values) 
     vtot = sum(DKt; dims = 1)  # keep matrix format

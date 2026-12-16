@@ -124,7 +124,7 @@ function krr!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::ProbabilityWe
     csy = cscale(Y; centrx = :mean, scalx = :none)
     transf!(csy, Y)
     # End
-    fkern = eval(Meta.parse(string("Jchemo.k", par.kern)))
+    fkern = par.kern === :rbf ? krbf : kpol
     K = fkern(X, X; kwargs...)
     sqrtw = sqrt.(weights.values)
     DKt = fweightr(K', weights.values)
@@ -170,7 +170,7 @@ Compute Y-predictions from a fitted model.
 * `lb` : Regularization parameter, or collection of regularization parameters, 'lambda' to consider. 
 """ 
 function predict(object::Krr, X)
-    fkern = eval(Meta.parse(string("Jchemo.k", object.par.kern)))
+    fkern = object.par.kern === :rbf ? krbf : kpol
     K = fkern(fscale(X, object.csx.scales), object.X; object.kwargs...)
     DKt = fweightr(K', object.weights.values)
     vtot = sum(DKt; dims = 1)  # keep matrix format
@@ -182,7 +182,7 @@ function predict(object::Krr, X)
 end
 
 function predict(object::Krr, X, lb::Union{T, AbstractVector{T}})  where {T<:Float}
-    fkern = eval(Meta.parse(string("Jchemo.k", object.par.kern)))
+    fkern = object.par.kern === :rbf ? krbf : kpol
     K = fkern(fscale(X, object.csx.scales), object.X; object.kwargs...)
     DKt = fweightr(K', object.weights.values)
     vtot = sum(DKt; dims = 1)  # keep matrix format

@@ -75,7 +75,7 @@ function kpca(X::Matrix{Q}, weights::ProbabilityWeights{Q}; kwargs...) where {Q<
     csx = cscale(X, weights; centrx = :none, scalx = par.scalx)
     transf!(csx, X)
     # End
-    fkern = eval(Meta.parse(string("Jchemo.k", par.kern)))
+    fkern = par.kern === :rbf ? krbf : kpol
     K = fkern(X, X; kwargs...)  
     sqrtw = sqrt.(weights.values)
     Kt = K'    
@@ -105,7 +105,7 @@ transf(object::Kpca, X) = transf(object, X, object.par.nlv)
 
 function transf(object::Kpca, X, nlv::Int)
     nlv = min(nlv, object.par.nlv)
-    fkern = eval(Meta.parse(string("Jchemo.k", object.par.kern)))
+    fkern = object.par.kern === :rbf ? krbf : kpol
     K = fkern(fscale(X, object.csx.scales), object.X; object.kwargs...)
     w = object.weights.values
     DKt = fweightr(K', w)
