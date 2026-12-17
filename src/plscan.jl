@@ -122,6 +122,8 @@ function plscan!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probabilit
     vx = similar(wx)
     vy = similar(wy)
     delta = similar(TTx)
+    tmpX = similar(X)
+    tmpY = similar(Y)
     # End
     @inbounds for a = 1:nlv
         XtY .= X' * fweightr(Y, weights.values)
@@ -144,8 +146,8 @@ function plscan!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probabilit
         mul!(vy, Y', dty)
         vy ./= tty
         # Symmetric deflation
-        X .-= tx * vx'
-        Y .-= ty * vy'
+        X .-= mul!(tmpX, tx, vx')
+        Y .-= mul!(tmpY, ty, vy')
         # End
         Vx[:, a] .= vx
         Vy[:, a] .= vy
