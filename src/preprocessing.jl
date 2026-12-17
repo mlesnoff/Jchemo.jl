@@ -547,7 +547,7 @@ function savgk(nhwindow::Int, degree::Int, deriv::Int)
     @inbounds for j in 0:degree
         S[:, j + 1] .= u.^j
     end
-    G = S * inv(S' * S)
+    G = S / (S' * S)
     kern = (-1)^deriv * factorial(deriv) * vcol(G, deriv + 1) # = h_d in Luo et al. 2005 Eq.5
     (S = S, G, kern)
 end

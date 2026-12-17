@@ -179,7 +179,7 @@ function rrr!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::ProbabilityWe
         Wytild[:, a] .= wytild
         TTx[a] = ttx
      end
-     Rx = Wx * inv(Vx' * Wx)
+     Rx = Wx / (Vx' * Wx)
      fweightr!(Tx, invsqrtw)
      Plswold(Tx, Vx, Rx, Wx, Wytild, TTx, csx, csy, weights, niter, par)
 end

@@ -217,7 +217,7 @@ function Base.summary(object::Spca, X)
         ss = zeros(nlv)
         for a = 1:nlv
             V = vcol(object.V, 1:a)
-            Xadj = zX * V * inv(V' * V) * V'
+            Xadj = zX * V / (V' * V) * V'
             ss[a] = frob2(Xadj)
         end
         cumpvar = ss / sstot

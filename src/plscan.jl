@@ -158,8 +158,8 @@ function plscan!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probabilit
         TTx[a] = ttx
         TTy[a] = tty
      end
-     Rx = Wx * inv(Vx' * Wx)
-     Ry = Wy * inv(Vy' * Wy)
+     Rx = Wx / (Vx' * Wx)
+     Ry = Wy / (Vy' * Wy)
      Plscan(Tx, Ty, Vx, Vy, Rx, Ry, Wx, Wy, TTx, TTy, delta, fitm_bl, 
          weights, par)
 end

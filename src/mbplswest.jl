@@ -196,7 +196,7 @@ function mbplswest!(Xbl::Vector{Matrix{Q}}, Y::AbstractMatrix{Q}, weights::Proba
         Y .-= tx * wytild'
     end
     fweightr!(Tx, invsqrtw)
-    Rx = Wx * inv(Vx' * Wx)
+    Rx = Wx / (Vx' * Wx)
     lb = nothing
     Mbplswest(Tx, Vx, Rx, Wx, Wytild, Tb, Tbl, Vbl, TTx, fitm_bl, csy, weights, 
         lb, niter, par)

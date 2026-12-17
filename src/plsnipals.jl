@@ -98,7 +98,7 @@ function plsnipals!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probabi
         C[:, a] .= c
         TT[a] = tt
     end
-    R = W * inv(V' * W)
+    R = W / (V' * W)
     Plsr(T, V, R, W, C, TT, csx, csy, weights, par)
 end
 

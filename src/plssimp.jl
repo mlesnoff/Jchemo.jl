@@ -67,7 +67,7 @@ function plssimp!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probabili
             tmpXtY .= XtY
         else
             Pa = vcol(V, 1:(a - 1))
-            tmpXtY .= XtY .- Pa * inv(Pa' * Pa) * Pa' * XtY
+            tmpXtY .= XtY .- Pa / (Pa' * Pa) * Pa' * XtY
         end
         r .= svd!(tmpXtY).U[:, 1] 
         mul!(t, X, r)                 
@@ -82,7 +82,7 @@ function plssimp!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probabili
         C[:, a] .= c
         TT[a] = tt
     end
-    # B = R * inv(T' * D * T) * T' * D * Y
+    # B = R / (T' * D * T) * T' * D * Y
     # W does not exist in SIMPLS ==> below it is filled by R (for 'vip')
     Plsr(T, V, R, R, C, TT, csx, csy, weights, par)
 end

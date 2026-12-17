@@ -156,7 +156,7 @@ function kplsr!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probability
         U[:, a] .= u
     end
     DU = fweightr(U, weights.values)
-    zR = DU * inv(T' * fweightr(Kc, weights.values) * DU)   # = DU * inv(T' * D * Kc * DU)
+    zR = DU / (T' * fweightr(Kc, weights.values) * DU)   # = DU / (T' * D * Kc * DU)
     Kplsr(X, Kt, T, C, U, zR, DKt, vtot, csx, csy, weights, iter, kwargs, par) 
 end
 
