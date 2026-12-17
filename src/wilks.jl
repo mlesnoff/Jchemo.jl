@@ -17,7 +17,7 @@ https://documentation.sas.com/doc/en/statug/15.2/statug_introreg_sect038.htm#sta
 
 # Examples 
 ```julia
-using Jchemo, JchemoData, JLD2
+using Jchemo, JchemoData, JLD2, StatsModels
 path_jdat = dirname(dirname(pathof(JchemoData)))
 db = joinpath(path_jdat, "data/reaction_bertinetto.jld2")
 @load db dat
@@ -32,7 +32,7 @@ tab(fact)
 
 B = matB(Y, fact, pweight(ones(n))).B
 W = matW(Y, fact, pweight(ones(n))).W
-@show wilks(B * inv(W))
+@show wilks(B / W)
 manova(Y, @formula(0 ~ temp), datf)
 ```
 """
