@@ -66,9 +66,9 @@ function plswold!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probabili
     wy = similar(X, q)
     wytild = similar(wy)     
     vx = similar(wx)
+    niter = zeros(Int, nlv)
     tmpX = similar(X)
     tmpY = similar(Y)
-    niter = zeros(Int, nlv)
     # End
     @inbounds for a = 1:nlv       
         ty .= vcol(Y, 1)
@@ -94,10 +94,8 @@ function plswold!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probabili
         mul!(vx, X', tx)
         vx ./= ttx
         # Deflation with respect to tx (asymetric PLS)
-        mul!(tmpX, tx, vx')
-        X .-= tmpX
-        mul!(tmpY, tx, wytild')
-        Y .-= tmpY
+        X .-= mul!(tmpX, tx, vx')
+        Y .-= mul!(tmpY, tx, wytild')
         # End         
         Tx[:, a] .= tx
         Wx[:, a] .= wx
