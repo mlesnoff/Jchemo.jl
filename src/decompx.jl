@@ -93,9 +93,9 @@ function decompx(X::AbstMatVec{Q}, f::StatsModels.FormulaTerm, datf::DataFrame) 
     # if perm
     #     D .= D[randperm(n), :]
     # end
-    # End
-    B = inv(D' * D) * D' * Xc        # no intercept
-    dfm = nco(D) + 1                 # include intercept
+    # End       
+    B = D \ Xc         # no intercept, = (D' * D)^-1 * D' * Xc
+    dfm = nco(D) + 1   # include intercept
     # Assign terms
     term_rhs = fs.rhs.terms
     nterm_rhs = length(term_rhs) 

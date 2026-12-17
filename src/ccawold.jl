@@ -205,8 +205,8 @@ function ccawold!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probabili
     end
     fweightr!(Tx, invsqrtw)
     fweightr!(Ty, invsqrtw)
-    Rx = Wx * inv(Vx' * Wx)
-    Ry = Wy * inv(Vy' * Wy)
+    Rx = Wx / (Vx' * Wx)
+    Ry = Wy / (Vy' * Wy)
     Ccawold(Tx, Ty, Vx, Vy, Rx, Ry, Wx, Wy, TTx, TTy, fitm_bl, weights, 
         niter, par)
 end
