@@ -39,7 +39,8 @@ function hotelling(X::AbstMatVec{Q}, y::Vector{String}; digits::Int = 5) where {
     ni = res.ni 
     xcenters = aggmean(X, y).X
     xdif = xcenters[2, :] - xcenters[1, :]
-    t2 = ni[1] * ni[2] / n * dot(xdif, inv(res.W) * xdif)
+    FW = cholesky(Hermitian(res.W))  # W^-1 * xdif = FW \ xdif
+    t2 = ni[1] * ni[2] / n * dot(xdif, FW \ xdif)
     F = (n - p - 1) / ((n - 2) * p) * t2
     dfnum = p
     dfden = n - p - 1
