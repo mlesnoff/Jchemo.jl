@@ -55,7 +55,7 @@ b = GLM.coef(fitm)   # model coefficients
 varb = vcov(fitm)    # variance-covariance matrix
 ## Same as:
 #s2 = dispersion(fitm.model)^2
-#s2 * inv(D' * D)   # = varb
+#s2 / (D' * D)       # = varb
 
 #### Tests
 ## Hyp. matrices 'L' for contrast 'EffectsCoding' or 'HelmertCoding'
@@ -94,7 +94,7 @@ function waldtest(L::Union{AbstractMatrix{Int}, AbstractMatrix{Q}}, b::AbstractV
     dfnum = nro(L)
     h = L * b - h0 
     varLb = L * varb * L' 
-    val =  h' * inv(varLb) * h
+    val = dot(h, cholesky(Hermitian(varLb)) \ h)   # = h' * varLb^-1 * h
     if isnothing(dfden)
         d = Distributions.Chisq(dfnum)
     else
