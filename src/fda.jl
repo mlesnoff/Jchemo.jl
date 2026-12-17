@@ -113,32 +113,33 @@ function fda!(X::AbstractMatrix{Q}, y::AbstractVector{String}, weights::Probabil
     csx = cscale(X, weights; centrx = :mean, scalx = par.scalx)
     transf!(csx, X)
     # End
-    res = matW(X, y, weights)
-    ni = res.ni
+    resW = matW(X, y, weights)
+    ni = resW.ni
     priors = aggsumv(weights.values, y).val  # output not used, only for information    
-    lev = res.lev
+    lev = resW.lev
     nlev = length(lev)
     nlv = min(n, p, nlev - 1, par.nlv)
     par.nlv = nlv
-    res.W .*= n / (n - nlev)    # unbiased estimate
+    resW.W .*= n / (n - nlev)    # unbiased estimate
     # Regularization
     if par.lb > 0
-        res.W .+= par.lb .* I(p)    # @. does not work with I
+        resW.W .+= par.lb .* I(p)    # @. does not work with I
     end
     # End
-    zres = matB(X, y, weights)
-    Winv = LinearAlgebra.inv!(cholesky(Hermitian(res.W)))
-    # Winv * B (p, p) is not symmetric
-    fitm = eigen!(Winv * zres.B; sortby = x -> -abs(x))
+    resB = matB(X, y, weights)
+    # W^-1 * B(p, p) = cholesky(Hermitian(W)) \ B
+    # is not symmetric
+    F = cholesky(Hermitian(resW.W))
+    fitm = eigen!(F \ resB.B; sortby = x -> -abs(x))
     nlv = min(par.nlv, n, p, nlev - 1)
     V = real.(vcol(fitm.vectors, 1:nlv))
     eig = real.(fitm.values)
     sstot = sum(eig)
-    norm_P = sqrt.(diag(V' * res.W * V))
+    norm_P = sqrt.(diag(V' * resW.W * V))
     fscale!(V, norm_P)
     T = X * V
-    Tcenters = zres.ct * V
-    Fda(T, V, Tcenters, eig, sstot, res.W, ni, priors, lev, csx, weights, par)
+    Tcenters = resB.ct * V
+    Fda(T, V, Tcenters, eig, sstot, resW.W, ni, priors, lev, csx, weights, par)
 end
 
 """

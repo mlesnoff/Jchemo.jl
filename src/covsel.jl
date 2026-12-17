@@ -140,7 +140,7 @@ function covsel!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probabilit
         C[i, :] .= c
         # Deflation of X and Y from variable x
         # P_proj (n, n) matrix of orthogonal projection of X and Y on variable x 
-        # = x * inv(x' * x) * x' = x * x' / dot(x, x)
+        # = x * (x' * x)^-1 * x' = x * x' / dot(x, x)
         # x * x' is heavy ==> not computed
         x .= vcol(X, sel[i])
         Kx .= x' * X

@@ -42,29 +42,26 @@ function fdasvd!(X::AbstractMatrix{Q}, y::AbstractVector{String}, weights::Proba
     csx = cscale(X, weights; centrx = :mean, scalx = par.scalx)
     transf!(csx, X)
     # End
-    res = matW(X, y, weights)
-    ni = res.ni
-    lev = res.lev
+    resW = matW(X, y, weights)
+    ni = resW.ni
+    lev = resW.lev
     nlev = length(lev)
     nlv = min(n, p, nlev - 1, par.nlv)
     par.nlv = nlv
     priors = aggsumv(weights.values, y).val  # output not used, only for information 
-    res.W .*= n / (n - nlev)
+    resW.W .*= n / (n - nlev)
     # Regularization
     if par.lb > 0
-        res.W .+= par.lb .* I(p)    # @. does not work with I
+        resW.W .+= par.lb .* I(p)    # @. does not work with I
     end
     # End
-    #Winv = inv(res.W)
-    Winv = LinearAlgebra.inv!(cholesky(Hermitian(res.W))) 
     ct = similar(X, nlev, p)
     @inbounds for i in eachindex(lev)
         s = findall(y .== lev[i]) 
         ct[i, :] = colmean(vrow(X, s), pweight(weights.values[s]))
     end
-    #ct = aggmean(X, y).X
-    Ut = cholesky!(Hermitian(Winv)).U'
-    Zct = ct * Ut
+    F = cholesky(Hermitian(resW.W))
+    Zct = ct / F.U
     nlv = min(par.nlv, n, p, nlev - 1)
     zweights = pweight(Q.(ni))
     fitm = pcasvd(Zct, zweights; nlv, scalx = :none)
@@ -72,10 +69,10 @@ function fdasvd!(X::AbstractMatrix{Q}, y::AbstractVector{String}, weights::Proba
     Tcenters = Zct * Pz
     eig = (fitm.sv).^2 
     sstot = sum(eig)
-    V = Ut * Pz[:, 1:nlv]
+    V = F.U \ Pz[:, 1:nlv]
     T = X * V
     Tcenters = ct * V
-    Fda(T, V, Tcenters, eig, sstot, res.W, ni, priors, lev, csx, weights, par)
+    Fda(T, V, Tcenters, eig, sstot, resW.W, ni, priors, lev, csx, weights, par)
 end
 
 
