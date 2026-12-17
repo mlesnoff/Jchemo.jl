@@ -104,6 +104,6 @@ function plswold!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probabili
         TTx[a] = ttx
     end
     fweightr!(Tx, 1 ./ sqrtw) 
-    Rx = Wx * inv(Vx' * Wx)
+    Rx = Wx / (Vx' * Wx)
     Plswold(Tx, Vx, Rx, Wx, Wytild, TTx, csx, csy, weights, niter, par)
 end
