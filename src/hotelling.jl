@@ -29,7 +29,7 @@ test = :wilks
 #test = :roy
 B = matB(Y, fact, pweight(ones(n))).B
 W = matW(Y, fact, pweight(ones(n))).W
-@show wilks(B * inv(W))[test]
+@show wilks(B / W)[test]
 manova(Y, @formula(0 ~ catal), datf; test)
 ```
 """

@@ -128,12 +128,10 @@ function krr!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::ProbabilityWe
     K = fkern(X, X; kwargs...)
     sqrtw = sqrt.(weights.values)
     DKt = fweightr(K', weights.values)
-    vtot = sum(DKt; dims = 1)  # keep matrix format
+    vtot = sum(DKt; dims = 1)   # keep matrix format
     Kc = K .- vtot' .- vtot .+ sum(fweightr(DKt', weights.values))
-    # Kd = D^(1/2) * Kc * D^(1/2) 
-    #    = U * Delta^2 * U'    
-    Kd = Kc .* sqrtw .* sqrtw' 
-    # = sqrtD * Kc * sqrtD, and faster than: Kd = fweightr(Kc, sqrtw) * Diagonal(sqrtw)
+    Kd = Kc .* sqrtw .* sqrtw'  # = sqrtD * Kc * sqrtD = U * Delta^2 * U'    
+    #                           # faster than Kd = fweightr(Kc, sqrtw) * Diagonal(sqrtw)
     res = LinearAlgebra.svd(Kd)
     U = Matrix(res.V)
     sv = sqrt.(res.S)
