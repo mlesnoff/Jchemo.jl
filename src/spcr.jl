@@ -104,7 +104,9 @@ function spcr!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::ProbabilityW
         nvar = par.nvar, tol = par.tol, maxit = par.maxit, scalx = par.scalx)
     par.nlv = fitm.par.nlv
     sqrtw = sqrt.(fitm.weights.values)
-    theta = fweightr(fitm.T, sqrtw) \ fweightr(Y, sqrtw)    
+    vT = fweightr(fitm.T, sqrtw)
+    vY = fweightr(Y, sqrtw)
+    theta = vT \ vY    
     Spcr(fitm, Matrix(theta'), csy, par) 
 end
 

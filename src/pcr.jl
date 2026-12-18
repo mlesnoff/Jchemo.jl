@@ -88,8 +88,11 @@ function pcr!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::ProbabilityWe
     # Below, first term of the product is equal to Diagonal(1 ./ fitm.sv[1:nlv].^2) 
     # if T is D-orthogonal. This is the case for the actual version (pcasvd)
     # theta: coefs regression of Y on T (= C')
-    # not needed (same theta): fcenter!(Y, ycenters)
-    theta = inv(fitm.T' * fweightr(fitm.T, fitm.weights.values)) * fitm.T' * fweightr(Y, fitm.weights.values)  # = C'
+    # not needed (same theta): fcenter!(Y, ycenters)    
+    sqrtw = sqrt.(fitm.weights.values)
+    vT = fweightr(fitm.T, sqrtw)
+    vY = fweightr(Y, sqrtw)
+    theta = vT \ vY    
     Pcr(fitm, Matrix(theta'), csy, par) 
 end
 
