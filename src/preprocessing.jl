@@ -81,7 +81,7 @@ function transf!(object::Detrendpol, X::Matrix{Q}) where {Q<:Float}
     end
     Pt = P'
     PtP = Pt * P
-    A = inv(PtP) * Pt
+    A = cholesky(Hermitian(PtP)) \ Pt  # = (P' * P)^-1 * P'
     @inbounds for i in axes(X, 1)
     # Not faster: @Threads.threads
         y = vrow(X, i)
@@ -496,11 +496,8 @@ end
 
 function transf!(object::Emsc, X::Matrix{Q}) where {Q<:Float}
     m, p = size(X)
-    npar = nco(object.Xr)
-    Xt = X'
-    Xrt = object.Xr'
-    XrtXr = Xrt * object.Xr
-    B = inv(XrtXr) * Xrt * Xt 
+    npar = nco(object.Xr)    
+    B = object.Xr \ X'   # (Xr' * Xr)^-1 * Xr' * X'
     u = 2:npar
     @inbounds for i = 1:m
         @inbounds for j = 1:p
