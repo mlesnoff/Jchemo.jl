@@ -93,6 +93,7 @@ function rosaplsr!(Xbl::Vector{Matrix{Q}}, Y::AbstractMatrix{Q}, weights::Probab
     pbl = nco.(Xbl) ; ptot = sum(pbl)
     nlv = min(n, ptot, par.nlv) # to do: consider if ptot should not be replaced by pmin = minimum(pbl)
     par.nlv = nlv
+    sqrtw = sqrt.(weights.values)
     # Xbl: column centering and scaling
     fitm_bl = blockscal(Xbl, weights; centrx = :mean, scalx = par.scalx, bscal = :none)
     transf!(fitm_bl, Xbl)
@@ -136,7 +137,10 @@ function rosaplsr!(Xbl::Vector{Matrix{Q}}, Y::AbstractMatrix{Q}, weights::Probab
         # GS Orthogonalization of the scores
         if a > 1
             z = vcol(T, 1:(a - 1))
-            zT .= zT .- z * inv(z' * fweightr(z, weights.values)) * z' * fweightr(zT, weights.values)
+            zw = fweightr(z, sqrtw)
+            zTw = fweightr(zT, sqrtw)
+            b = zw \ zTw
+            zT .= zT .- z * b
         end
         # Selection of the winner block (opt)
         @inbounds for k in eachindex(Xbl)
@@ -191,7 +195,7 @@ function rosaplsr!(Xbl::Vector{Matrix{Q}}, Y::AbstractMatrix{Q}, weights::Probab
         z[opt] = 1
         W[:, a] .= reduce(vcat, z .* wbl)
     end
-    R = W * inv(V' * W)
+    R = W / (V' * W)
     Rosaplsr(T, V, R, W, C, TT, bl, fitm_bl, csy, weights, par)
 end
 
