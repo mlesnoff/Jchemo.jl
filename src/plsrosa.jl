@@ -42,6 +42,7 @@ function plsrosa!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probabili
     q = nco(Y)
     nlv = min(n, p, par.nlv)
     par.nlv = nlv
+    sqrtw = sqrt.(weights.values)
     # Centering and scaling
     csx = cscale(X, weights; centrx = :mean, scalx = par.scalx)
     transf!(csx, X)
@@ -55,6 +56,7 @@ function plsrosa!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probabili
     C  = similar(X, q, nlv)
     TT = similar(X, nlv)
     t  = similar(X, n)
+    tw = similar(t)
     dt = similar(t)   
     v  = similar(X, p)
     w  = similar(v)
@@ -71,7 +73,10 @@ function plsrosa!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probabili
         mul!(t, X, w)
         if a > 1
             z = vcol(T, 1:(a - 1))
-            t .= t .- z * inv(z' * fweightr(z, weights.values)) * z' * fweightr(t, weights.values)
+            zw = fweightr(z, sqrtw)
+            tw .= fweightr(t, sqrtw)
+            b = zw \ tw
+            t .= t .- z * b
             z = vcol(W, 1:(a - 1))
             w = w .- z * (z' * w)
             w ./= normv(w)
@@ -89,7 +94,7 @@ function plsrosa!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probabili
         C[:, a] .= c
         TT[a] = tt
     end
-    R = W * inv(V' * W)
+    R = W / (V' * W)
     Plsr(T, V, R, W, C, TT, csx, csy, weights, par)
 end
 
