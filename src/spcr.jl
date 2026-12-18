@@ -103,7 +103,8 @@ function spcr!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::ProbabilityW
     fitm = spca!(X, weights; nlv = par.nlv, meth = par.meth, algo = par.algo, defl = par.defl, 
         nvar = par.nvar, tol = par.tol, maxit = par.maxit, scalx = par.scalx)
     par.nlv = fitm.par.nlv
-    theta = inv(fitm.T' * fweightr(fitm.T, fitm.weights.values)) * fitm.T' * fweightr(Y, fitm.weights.values)  # = C'
+    sqrtw = sqrt.(fitm.weights.values)
+    theta = fweightr(fitm.T, sqrtw) \ fweightr(Y, sqrtw)    
     Spcr(fitm, Matrix(theta'), csy, par) 
 end
 
