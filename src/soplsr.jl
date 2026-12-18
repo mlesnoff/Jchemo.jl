@@ -105,6 +105,7 @@ function soplsr!(Xbl::Vector{Matrix{Q}}, Y::AbstractMatrix{Q}, weights::Probabil
         end
     end 
     par.nlv = nlv
+    sqrtw = sqrt.(weights.values)
     # Xbl: column scaling
     fitm_bl = blockscal(Xbl, weights; centrx = :none, scalx = par.scalx, bscal = :none)
     transf!(fitm_bl, Xbl)
@@ -123,8 +124,9 @@ function soplsr!(Xbl::Vector{Matrix{Q}}, Y::AbstractMatrix{Q}, weights::Probabil
     b = list(Matrix{Q}, nbl) 
     if nbl > 1
         for i = 2:nbl
-            DT = fweightr(T, weights.values)
-            b[i] = inv(T' * DT) * DT' * Xbl[i]
+            vT = fweightr(T, sqrtw)
+            vXbl = fweightr(Xbl[i], sqrtw) 
+            b[i] = vT \ vXbl
             X = Xbl[i] - T * b[i]
             fitm[i] = plskern(X, Y - fit, weights; nlv = nlv[i], scalx = :none, scaly = :none)  
             T = hcat(T, fitm[i].T)
