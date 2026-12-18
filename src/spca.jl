@@ -147,7 +147,7 @@ function spca!(X::Matrix{Q}, weights::ProbabilityWeights{Q}; kwargs...) where {Q
             X .-= res.t * res.v'   # = X - X * v * v' = X - t * v'
         elseif par.defl === :t      # Regression of X on t (e.g., used in R mixOmics::spca)
             tt = dot(res.t, res.t)
-            b .= res.t' * X / tt   # = inv(t' * t) * t' * X  =  t' X / tt       
+            b .= res.t' * X / tt   # = (t' * t)^-1 * t' * X  =  t' X / tt       
             X .-= res.t * b        # = X - t * t' X / tt
         end
         # End        
