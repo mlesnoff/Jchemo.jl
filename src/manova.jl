@@ -65,7 +65,7 @@ function manova(Y::AbstMatVec{Q}, f::StatsModels.FormulaTerm, datf::DataFrame;
     if lb > 0
         RtR .+= lb * I(nco(Y))
     end
-    invRtR = inv(RtR)
+    F_RtR = cholesky(Hermitian(RtR))  
     nu = res.df.dfr
     val = list(Q, length(L))
     F = copy(val)
@@ -74,9 +74,9 @@ function manova(Y::AbstMatVec{Q}, f::StatsModels.FormulaTerm, datf::DataFrame;
     pval = copy(val)
     for i in eachindex(L)
         LB = L[i] * B
-        A = L[i] * (DtD \ L[i]')   # L[i] * DtD^-1 * L[i]' 
-        H = LB' * (A \ LB)         # LB' * A^-1 * LB
-        val[i] = wilks(invRtR * H)[test]
+        A = L[i] * (DtD \ L[i]')         # = L[i] * DtD^-1 * L[i]' 
+        H = LB' * (A \ LB)               # = LB' * A^-1 * LB
+        val[i] = wilks(F_RtR \ H)[test]  # F_RtR \ H = inv(RtR) * H in exact arithmetic
         ##
         p = Int(rank(RtR + H))
         q = Int(rank(A))
