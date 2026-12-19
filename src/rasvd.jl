@@ -113,16 +113,12 @@ function rasvd!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probability
     fweightr!(Y, sqrtw)
     # End
     if par.tau == 0       
-        invCx = inv(X' * X)
+        Bx = X \ Y
     else
-        Ix = Diagonal(ones(Q, p)) 
-        if par.tau == 1   
-            invCx = Ix
-        else
-            invCx = inv((1 - par.tau) * X' * X + par.tau * Ix)
-        end
+        XtY = X' * Y
+        Cx = (1 - par.tau) * (X' * X) + par.tau * I
+        Bx = cholesky(Hermitian(Cx)) \ XtY
     end
-    Bx = invCx * X' * Y 
     Yfit = X * Bx
     res = LinearAlgebra.svd(Yfit)
     Wy = res.V[:, 1:nlv]    # = C

@@ -116,13 +116,12 @@ function rrr!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::ProbabilityWe
     Wy  = similar(X, q, nlv)
     Wytild  = similar(Wy)
     Vx  = similar(X, p, nlv)
-    Cx  = similar(X, p, p)
-    invCx = similar(Cx)
     Ix  = Diagonal(ones(Q, p))
     TTx = similar(X, nlv)
     tx  = similar(X, n)
     ty  = similar(tx)
     wx  = similar(X, p)
+    z = similar(wx)
     wy  = similar(X, q)
     wytild = similar(wy)
     vx = similar(wx)
@@ -136,19 +135,25 @@ function rrr!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::ProbabilityWe
         iter = 1
         wy .= ones(Q, q)
         wy ./= normv(wy)
-        if tau == 0       
-            invCx = inv(X' * X)
+        if tau == 0.
+            Fx = nothing
+        elseif tau == 1.
+            Fx = nothing
         else
-            if tau == 1   
-                invCx = Ix
-            else
-                invCx = inv((1 - tau) * X' * X + tau * Ix)
-            end
-        end 
+            Cx = (1 - tau) * (X' * X) + tau * Ix
+            Fx = cholesky(Hermitian(Cx))
+        end
         while cont
             w0 = copy(wy)
             ty .= Y * wy
-            tx .= X * invCx * X' * ty
+            if tau == 0.
+                z .= X \ ty
+            elseif tau == 1.
+                z .= X' * ty
+            else
+                z .= Fx \ (X' * ty)
+            end
+            tx .= X * z
             wy .= Y' * tx
             wy ./= normv(wy)
             dif = sum((wy .- w0).^2)
@@ -158,8 +163,15 @@ function rrr!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::ProbabilityWe
             end
         end
         niter[a] = iter - 1
-        lambda[a] = ty' * X * invCx * X' * ty
-        covtot[a] = tr(Y' * X * invCx * X' * Y)
+        lambda[a] = dot(ty, tx)
+        if tau == 0.
+            Yfit = X * (X \ Y)
+        elseif tau == 1.
+            Yfit = X * (X' * Y)
+        else
+            Yfit = X * (Fx \ (X' * Y))
+        end
+        covtot[a] = tr(Y' * Yfit)
         ttx = dot(tx, tx)
         mul!(vx, X', tx)
         vx ./= ttx
@@ -167,7 +179,7 @@ function rrr!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::ProbabilityWe
         wytild ./= ttx
         # For Rx
         tty = dot(ty, ty)
-        wx .= invCx * X' * ty / tty
+        wx .= z ./ tty
         wx ./= normv(wx)
         # Deflation
         X .-= tx * vx'
