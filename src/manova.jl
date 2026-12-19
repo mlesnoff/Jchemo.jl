@@ -74,8 +74,8 @@ function manova(Y::AbstMatVec{Q}, f::StatsModels.FormulaTerm, datf::DataFrame;
     pval = copy(val)
     for i in eachindex(L)
         LB = L[i] * B
-        A = L[i] * inv(DtD) * L[i]'
-        H = LB' * inv(A) * LB
+        A = L[i] * (DtD \ L[i]')   # L[i] * DtD^-1 * L[i]' 
+        H = LB' * (A \ LB)         # LB' * A^-1 * LB
         val[i] = wilks(invRtR * H)[test]
         ##
         p = Int(rank(RtR + H))
