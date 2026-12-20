@@ -35,7 +35,7 @@ model = dmnormlog()
 fit!(model, zX)
 fitm = model.fitm
 @names fitm
-fitm.Uinv 
+fitm.U
 fitm.logdetS
 @head pred = predict(model, zX).pred
 
@@ -56,16 +56,15 @@ function dmnormlog!(X::Matrix{Q}; kwargs...) where {Q<:Float}
     par = recovkw(ParDmnorm, kwargs).par
     mu = colmean(X) 
     S = cov(X; corrected = true)
+    U = cholesky!(Hermitian(S)).U    # cholesky! modifies S
     if par.simpl 
         logcst = Q(0)
         logdetS = Q(0)
     else
         p = nro(S)
         logcst = Q(-p / 2 * log(2 * pi))
-        logdetS = Q(logdet(S))
+        logdetS = Q(2 * sum(log, diag(U)))
     end
-    U = cholesky!(Hermitian(S)).U    # cholesky! modifies S
-    LinearAlgebra.inv!(U)
     Dmnormlog(mu, U, logdetS, logcst, par)
 end
 
@@ -82,17 +81,17 @@ function dmnormlog!(mu::AbstractVector{Q}, S::Matrix{Q}; kwargs...) where {Q<:Fl
     else
         p = nro(S)
         logcst = Q(-p / 2 * log(2 * pi))
-        logdetS = Q(logdet(S))
+        logdetS = Q(2 * sum(log, diag(U)))
     end
-    LinearAlgebra.inv!(U)
     Dmnormlog(mu, U, logdetS, logcst, par)
 end
 
 function predict(object::Dmnormlog, X)
     X = ensure_mat(X)
     mu = reshape(object.mu, 1, length(object.mu))
-    d = mah2chol(X, mu, object.Uinv)
-    @. d = object.logcst - object.logdetS / 2 - d / 2
+    Z = (object.U' \ (X .- mu)')'
+    d = sum(abs2, Z; dims = 2)
+    d .= object.logcst .- object.logdetS / 2 .- d / 2
     (pred = d,)
 end
 

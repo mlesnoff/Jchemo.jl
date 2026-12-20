@@ -128,9 +128,6 @@ function dmnorm!(X::Matrix{Q}; kwargs...) where {Q<:Float}
         detS = Q(det(U)^2)  
     end
     LinearAlgebra.inv!(U)
-    #cholesky!(S)
-    #U = sqrt(diag(diag(S), nrow = p))
-    #Uinv = solve(diag(diag(S), nrow = p))
     Dmnorm(mu, U, detS, cst, par)
 end
 

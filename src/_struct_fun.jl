@@ -626,7 +626,7 @@ end
 
 struct Dmnormlog{Q<:Float}
     mu::Vector{Q}
-    Uinv::LinearAlgebra.AbstractTriangular{Q} 
+    U::LinearAlgebra.AbstractTriangular{Q}
     logdetS::Q
     logcst::Q
     par::ParDmnorm
