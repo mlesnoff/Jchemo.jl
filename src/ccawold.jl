@@ -19,8 +19,7 @@ Keyword arguments:
 * `bscal` : Type of block scaling. See function `blockscal` for possible values.
     The block scales are computed after the column centering, and eventual scaling, in each block.
 
-
-This function implements the Nipals ccawold algorithm presented by Tenenhaus 1998 p.204 (related to Wold et al. 1984). 
+This function implements the Nipals CCA algorithm presented by Tenenhaus 1998 p.204 (related to Wold et al. 1984). 
 
 In this implementation, after each step of LVs computation, X and Y are deflated relatively to their respective scores 
 (tx and ty). 
@@ -148,34 +147,48 @@ function ccawold!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probabili
         cont = true
         iter = 1
         wx .= Q.(rand(p))
-        # invCx, invCy
-        if par.tau == 0       
-            invCx = inv(X' * X)
-            invCy = inv(Y' * Y)
+        if par.tau == 0
+            Fx = nothing
+            Fy = nothing
+        elseif par.tau == 1
+            Fx = copy(Ix)
+            Fy = copy(Iy)
         else
-            if par.tau == 1   
-                invCx = copy(Ix)
-                invCy = copy(Iy)
-            else
-                invCx = inv((1 - par.tau) * X' * X + par.tau * Ix)
-                invCy = inv((1 - par.tau) * Y' * Y + par.tau * Iy)
-            end
-        end 
-        # End
+            Cx = Symmetric((1 - par.tau) * X' * X + par.tau * Ix)
+            Cy = Symmetric((1 - par.tau) * Y' * Y + par.tau * Iy)
+            Fx = cholesky(Cx)
+            Fy = cholesky(Cy)
+        end
         ttx = 0
         tty = 0
         while cont
             w0 = copy(wx)
             tty = dot(ty, ty)
-            wxtild .= invCx * X' * ty / tty
-            wx .= wxtild / normv(wxtild)
+            if par.tau == 0
+                wxtild = X \ ty
+            elseif par.tau == 1
+                wxtild = X' * ty
+            else
+                wxtild = Fx \ (X' * ty)
+            end
+            wxtild ./= tty
+            wx .= wxtild
+            wx ./= normv(wx)
             mul!(tx, X, wx)
             ttx = dot(tx, tx)
-            wytild .= invCy * Y' * tx / ttx
-            wy .= wytild / normv(wytild)
+            if par.tau == 0
+                wytild = Y \ tx
+            elseif par.tau == 1
+                wytild = Y' * tx
+            else
+                wytild = Fy \ (Y' * tx)
+            end
+            wytild ./= ttx
+            wy .= wytild
+            wy ./= normv(wy)
             mul!(ty, Y, wy)
             dif = sum((wx .- w0).^2)
-            iter = iter + 1
+            iter += 1
             if (dif < par.tol) || (iter > par.maxit)
                 cont = false
             end
@@ -207,8 +220,7 @@ function ccawold!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probabili
     fweightr!(Ty, invsqrtw)
     Rx = Wx / (Vx' * Wx)
     Ry = Wy / (Vy' * Wy)
-    Ccawold(Tx, Ty, Vx, Vy, Rx, Ry, Wx, Wy, TTx, TTy, fitm_bl, weights, 
-        niter, par)
+    Ccawold(Tx, Ty, Vx, Vy, Rx, Ry, Wx, Wy, TTx, TTy, fitm_bl, weights, niter, par)
 end
 
 """ 
