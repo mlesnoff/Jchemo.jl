@@ -112,7 +112,7 @@ function rasvd!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probability
     fweightr!(X, sqrtw)
     fweightr!(Y, sqrtw)
     # End
-    if par.tau == 0       
+    if par.tau == 0.        
         Bx = X \ Y
     else
         XtY = X' * Y

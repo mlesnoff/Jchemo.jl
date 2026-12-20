@@ -147,10 +147,10 @@ function ccawold!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probabili
         cont = true
         iter = 1
         wx .= Q.(rand(p))
-        if par.tau == 0
+        if par.tau == 0.
             Fx = nothing
             Fy = nothing
-        elseif par.tau == 1
+        elseif par.tau == 1.
             Fx = copy(Ix)
             Fy = copy(Iy)
         else
@@ -164,9 +164,9 @@ function ccawold!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probabili
         while cont
             w0 = copy(wx)
             tty = dot(ty, ty)
-            if par.tau == 0
+            if par.tau == 0.
                 wxtild = X \ ty
-            elseif par.tau == 1
+            elseif par.tau == 1.
                 wxtild = X' * ty
             else
                 wxtild = Fx \ (X' * ty)
@@ -176,9 +176,9 @@ function ccawold!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probabili
             wx ./= normv(wx)
             mul!(tx, X, wx)
             ttx = dot(tx, tx)
-            if par.tau == 0
+            if par.tau == 0.
                 wytild = Y \ tx
-            elseif par.tau == 1
+            elseif par.tau == 1.
                 wytild = Y' * tx
             else
                 wytild = Fy \ (Y' * tx)

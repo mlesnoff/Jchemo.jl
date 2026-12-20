@@ -120,13 +120,13 @@ function cca!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::ProbabilityWe
     fweightr!(X, sqrtw)
     fweightr!(Y, sqrtw) 
     # End
-    if par.tau == 0
+    if par.tau == 0.
         Cx = Symmetric(X' * X)
         Cy = Symmetric(Y' * Y)
     else
         Ix = Diagonal(ones(Q, p)) 
         Iy = Diagonal(ones(Q, q)) 
-        if par.tau == 1
+        if par.tau == 1.
             Cx = copy(Ix)
             Cy = copy(Iy)
         else
