@@ -127,8 +127,8 @@ function cca!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::ProbabilityWe
         Ix = Diagonal(ones(Q, p)) 
         Iy = Diagonal(ones(Q, q)) 
         if par.tau == 1
-            Cx = Ix
-            Cy = Iy
+            Cx = copy(Ix)
+            Cy = copy(Iy)
         else
             Cx = Symmetric((1 - par.tau) * X' * X + par.tau * Ix)
             Cy = Symmetric((1 - par.tau) * Y' * Y + par.tau * Iy)
@@ -137,12 +137,10 @@ function cca!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::ProbabilityWe
     Cxy = X' * Y    
     Ux = cholesky(Hermitian(Cx)).U
     Uy = cholesky(Hermitian(Cy)).U
-    invUx = inv(Ux)
-    invUy = inv(Uy)
-    A = invUx' * Cxy * invUy
+    A = (Ux' \ Cxy) / Uy    # = (Ux^-1)' * Cxy * Uy^-1 
     U, d, V = svd(A)
-    Wx = invUx * U[:, 1:nlv]
-    Wy = invUy * V[:, 1:nlv]
+    Wx = Ux \ U[:, 1:nlv]   # = Ux^-1 * U
+    Wy = Uy \ V[:, 1:nlv]   # = Uy^-1 * V
     d = d[1:nlv]
     Tx = fweightr(X * Wx, invsqrtw) 
     Ty = fweightr(Y * Wy, invsqrtw)
@@ -232,6 +230,7 @@ function Base.summary(object::Cca, X, Y)
     z = corm(Xbl[2], object.Ty, object.weights)
     cory2ty = DataFrame(z, string.("lv", 1:nlv))
     # End
-    (explvarx = explvarx, explvary, cortx2ty, rvx2tx, rvy2ty, rdx2tx, rdy2ty, corx2tx, cory2ty)
+    (explvarx = explvarx, explvary, cortx2ty, rvx2tx, rvy2ty, rdx2tx, rdy2ty, 
+        corx2tx, cory2ty)
 end
 
