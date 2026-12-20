@@ -4,23 +4,27 @@
 Gaussian kernel density estimation (KDE).
 * `X` : X-data (n, p).
 Keyword arguments:
-* `h` : Define the bandwith, see examples.
+* `h` : Define the bandwith, see examples. If `nothing`, the default value
+    (see therafter) is considered. If not, a scalr or vector (length p) of 
+    strictly positive values.
 * `a` : Constant for the Scott's rule (default bandwith), see thereafter.
 
 Estimation of the probability density of `X` (column space) by non parametric Gaussian kernels. 
 
-Data `X` can be univariate (p = 1) or multivariate (p > 1). In the last case, function `dmkern` computes a multiplicative 
-kernel such as in Scott & Sain 2005 Eq.19, and the internal bandwidth matrix `H` is diagonal (see the code). 
-
-**Note:**  `H` in the `dmkern` code is often noted "H^(1/2)" in the litterature (e.g., Wikipedia).
+Data `X` can be univariate (p = 1) or multivariate (p > 1). In the last case, function `dmkern` 
+computes a multiplicative (diagonal) kernel such as in Scott & Sain 2005 Eq.19.
 
 The default bandwith is computed by:
 * `h` = `a` * n^(-1 / (p + 4)) * colstd(`X`)
 (`a` = 1 in Scott & Sain 2005).
 
+**Note:**  Output `vh` of `dmkern` is the diagonal of the kernel (diagonal) matrix, 
+H, often noted "H^(1/2)" in other litterature (e.g., Wikipedia).
+
 # References 
-Scott, D.W., Sain, S.R., 2005. 9 - Multidimensional Density Estimation, in: Rao, C.R., Wegman, E.J., Solka, J.L. (Eds.), 
-Handbook of Statistics, Data Mining and Data Visualization. Elsevier, pp. 229–261. https://doi.org/10.1016/S0169-7161(04)24009-3
+Scott, D.W., Sain, S.R., 2005. 9 - Multidimensional Density Estimation, in: Rao, C.R., Wegman, 
+E.J., Solka, J.L. (Eds.), Handbook of Statistics, Data Mining and Data Visualization. 
+Elsevier, pp. 229–261. https://doi.org/10.1016/S0169-7161(04)24009-3
 
 # Examples
 ```julia
@@ -45,20 +49,20 @@ n, p = size(T)
 model = dmkern()
 fit!(model, T) 
 @names model.fitm
-model.fitm.H
+model.fitm.vh  # diagonal of H
 u = [1; 4; 150]
 predict(model, T[u, :]).pred
 
 h = .3
 model = dmkern(; h)
 fit!(model, T) 
-model.fitm.H
+model.fitm.vh
 predict(model, T[u, :]).pred
 
 h = [.3; .1]
 model = dmkern(; h)
 fit!(model, T) 
-model.fitm.H
+model.fitm.vh
 predict(model, T[u, :]).pred
 
 # Bivariate distribution
@@ -69,7 +73,6 @@ x1 = LinRange(lims[1][1], lims[1][2], npoints)
 x2 = LinRange(lims[2][1], lims[2][2], npoints)
 z = mpar(x1 = x1, x2 = x2)
 grid = reduce(hcat, z)
-m = nro(grid)
 model = dmkern() 
 #model = dmkern(a = .5) 
 #model = dmkern(h = .3) 
@@ -122,26 +125,20 @@ function dmkern(X; kwargs...)
     n, p = size(X)
     Q = eltype(X)
     par = recovkw(ParDmkern{Q}, kwargs).par
-    # Particular case where n = 1
-    # (ad'hoc code for discrimination functions only)
-    if n == 1
-        H = diagm(fill(Q(par.a * n^(-1 / (p + 4))), p))
-    end
-    # End
-    if isnothing(par.h)
-        h = Q.(par.a * n^(-1 / (p + 4)) * colstd(X))      # a = .9, 1.06
-        H = diagm(h)
-    else 
-        if isa(par.h, Real)
-            H = diagm(fill(Q(par.h), p))
+    if n == 1   # particular case for discrimination only
+        vh = fill(Q(par.a * n^(-1 / (p + 4))), p)
+    else
+        if isnothing(par.h)
+            vh = Q.(par.a * n^(-1 / (p + 4)) * colstd(X))  # a = .9, 1.06
         else 
-            H = diagm(Q.(par.h))
+            if isa(par.h, Real)
+                vh = fill(Q(par.h), p)
+            else
+                vh = Q.(par.h)
+            end
         end
     end
-    Hinv = inv(H)
-    detH = det(H)
-    if detH == 0 ; detH = Q(1e-20) ; end
-    Dmkern(X, H, Hinv, detH, par)
+    Dmkern(X, vh, par)
 end
 
 """
@@ -156,13 +153,13 @@ function predict(object::Dmkern, X)
     m = nro(X)
     pred = similar(X, m, 1)
     M = similar(object.X)
-    @inbounds for i = 1:m
-        M .= (vrow(X, i:i) .- object.X) * object.Hinv
-    #Threads.@threads for i = 1:m
-    #    M = (X[i:i, :] .- object.X) * object.Hinv
-        sum2 = rowsum(M.^2)
-        C = 1 / n * (2 * pi)^(-p / 2)
-        pred[i, 1] =  C * (1 / object.detH) * sum(exp.(-.5 * sum2))
+    z = similar(X, n)
+    lognorm = -log(n) - (p / 2) * log(2π) - sum(log, object.vh)
+    @inbounds for i in axes(X, 1)
+        M .= (vrow(X, i:i) .- object.X) ./ object.vh'
+        z .= -0.5 .* rowsum(M.^2)
+        zmax = maximum(z)
+        pred[i, 1] = exp(lognorm + zmax + log(sum(exp.(z .- zmax))))
     end
     (pred = pred,)
 end
