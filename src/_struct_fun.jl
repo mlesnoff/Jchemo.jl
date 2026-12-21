@@ -634,7 +634,7 @@ end
 
 struct Dmkern{Q<:Float}
     X::Matrix{Q}
-    vh::Vector{Q}
+    diagH::Vector{Q}
     par::ParDmkern
 end
 

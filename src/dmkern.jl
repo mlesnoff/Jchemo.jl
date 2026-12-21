@@ -18,7 +18,7 @@ The default bandwith is computed by:
 * `h` = `a` * n^(-1 / (p + 4)) * colstd(`X`)
 (`a` = 1 in Scott & Sain 2005).
 
-**Note:**  Output `vh` of `dmkern` is the diagonal of the kernel (diagonal) matrix, 
+**Note:**  Output `diagH` of `dmkern` is the diagonal of the kernel (diagonal) matrix, 
 H, often noted "H^(1/2)" in other litterature (e.g., Wikipedia).
 
 # References 
@@ -49,20 +49,20 @@ n, p = size(T)
 model = dmkern()
 fit!(model, T) 
 @names model.fitm
-model.fitm.vh  # diagonal of H
+model.fitm.diagH  # diagonal of H
 u = [1; 4; 150]
 predict(model, T[u, :]).pred
 
 h = .3
 model = dmkern(; h)
 fit!(model, T) 
-model.fitm.vh
+model.fitm.diagH
 predict(model, T[u, :]).pred
 
 h = [.3; .1]
 model = dmkern(; h)
 fit!(model, T) 
-model.fitm.vh
+model.fitm.diagH
 predict(model, T[u, :]).pred
 
 # Bivariate distribution
@@ -126,19 +126,19 @@ function dmkern(X; kwargs...)
     Q = eltype(X)
     par = recovkw(ParDmkern{Q}, kwargs).par
     if n == 1   # particular case for discrimination only
-        vh = fill(Q(par.a * n^(-1 / (p + 4))), p)
+        diagH = fill(Q(par.a * n^(-1 / (p + 4))), p)
     else
         if isnothing(par.h)
-            vh = Q.(par.a * n^(-1 / (p + 4)) * colstd(X))  # a = .9, 1.06
+            diagH = Q.(par.a * n^(-1 / (p + 4)) * colstd(X))  # a = .9, 1.06
         else 
             if isa(par.h, Real)
-                vh = fill(Q(par.h), p)
+                diagH = fill(Q(par.h), p)
             else
-                vh = Q.(par.h)
+                diagH = Q.(par.h)
             end
         end
     end
-    Dmkern(X, vh, par)
+    Dmkern(X, diagH, par)
 end
 
 """
@@ -154,9 +154,9 @@ function predict(object::Dmkern, X)
     pred = similar(X, m, 1)
     M = similar(object.X)
     z = similar(X, n)
-    lognorm = -log(n) - (p / 2) * log(2π) - sum(log, object.vh)
+    lognorm = -log(n) - (p / 2) * log(2π) - sum(log, object.diagH)
     @inbounds for i in axes(X, 1)
-        M .= (vrow(X, i:i) .- object.X) ./ object.vh'
+        M .= (vrow(X, i:i) .- object.X) ./ object.diagH'
         z .= -0.5 .* rowsum(M.^2)
         zmax = maximum(z)
         pred[i, 1] = exp(lognorm + zmax + log(sum(exp.(z .- zmax))))
