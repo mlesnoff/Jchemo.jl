@@ -616,19 +616,25 @@ struct Rrda{Q<:Float}
     par::Union{ParRrda, ParKrrda}
 end
 
+struct Logdnorm{Q<:Float}
+    mu::Vector{Q}
+    U::LinearAlgebra.AbstractTriangular{Q}
+    logdetS::Q
+    logcst::Q
+    par::ParLogdnorm
+end
+
+struct Logdkern{Q<:Float}
+    X::Matrix{Q}
+    diagH::Vector{Q}
+    par::ParLogdkern
+end
+
 struct Dmnorm{Q<:Float}
     mu::Vector{Q}
     Uinv::LinearAlgebra.AbstractTriangular{Q} 
     detS::Q
     cst::Q
-    par::ParDmnorm
-end
-
-struct Dmnormlog{Q<:Float}
-    mu::Vector{Q}
-    U::LinearAlgebra.AbstractTriangular{Q}
-    logdetS::Q
-    logcst::Q
     par::ParDmnorm
 end
 

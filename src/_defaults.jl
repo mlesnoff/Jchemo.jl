@@ -107,8 +107,9 @@ function defaults(algo::Function)
 
         ##
 
+        logdnorm Jchemo.ParLogdnorm ;
+        logdkern Jchemo.ParLogdkern ;
         dmnorm Jchemo.ParDmnorm ; 
-        dmnormlog Jchemo.ParDmnorm ;
         dmkern Jchemo.ParDmkern ;
 
         lda Jchemo.ParLda{Float64} ;

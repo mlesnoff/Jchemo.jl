@@ -759,7 +759,7 @@ Some specific modified points are:
 ## *Version 0.1.23*
 
 - New
-    - **dmnormlog**: Logarithm of the normal probability density estimation.
+    - **logdnorm**: Logarithm of the normal probability density estimation.
     - **rda**: Regularized discriminant analysis (RDA)
 
 - Modifications

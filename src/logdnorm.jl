@@ -1,17 +1,19 @@
 """
-    dmnormlog(; kwargs...)
-    dmnormlog(X; kwargs...)
-    dmnormlog!(X::Matrix{Q}; kwargs...) where {Q<:Float}
-    dmnormlog(mu, S; kwargs...)
-    dmnormlog!(mu::AbstractVector{Q}, S::Matrix{Q}; kwargs...) where {Q<:Float}
-Logarithm of the normal density estimation.
-    * `X` : X-data (n, p) used to estimate the mean `mu` and the covariance matrix `S`. 
-        If `X` is not given, `mu, S` must be provided as arguments.
+    logdnorm(; kwargs...)
+    logdnorm(X; kwargs...)
+    logdnorm!(X::Matrix{Q}; kwargs...) where {Q<:Float}
+    logdnorm(mu, S; kwargs...)
+    logdnorm!(mu::AbstractVector{Q}, S::Matrix{Q}; kwargs...) where {Q<:Float}
+Normal log-density estimation.
+    * `X` : X-data (n, p) used to estimate the mean `mu` and the covariance matrix `S`
+        of the distribution. If `X` is not given, `mu, S` must be provided as arguments.
     * `mu` : Mean vector of the normal distribution. 
-    * `S` : Covariance matrix of the Normal distribution.
+    * `S` : Covariance matrix of the normal distribution.
 Keyword arguments:
     * `simpl` : Boolean. If `true`, the constant term and the determinant in the Normal density formula 
         are set to 1.
+
+Compute the log-density of `X` (column space) assuming a normal distribution, and do predictions.
 
 Data `X` can be univariate (p = 1) or multivariate (p > 1). See examples.
 
@@ -42,7 +44,7 @@ zT = T[s, :]
 m = nro(zT)
 
 #### Bivariate distribution
-model = dmnormlog()
+model = logdnorm()
 fit!(model, zT)
 fitm = model.fitm
 @names fitm
@@ -53,7 +55,7 @@ fitm.logdetS
 # Direct syntax
 mu = colmean(zT)
 S = covm(zT, pweight(ones(m))) * m / (m - 1) # corrected cov. matrix
-fitm = dmnormlog(mu, S) ; 
+fitm = logdnorm(mu, S) ; 
 @names fitm
 fitm.U
 fitm.logdetS
@@ -64,7 +66,7 @@ x1 = LinRange(lims[1][1], lims[1][2], npoints)
 x2 = LinRange(lims[2][1], lims[2][2], npoints)
 z = mpar(x1 = x1, x2 = x2)
 grid = reduce(hcat, z)
-model = dmnormlog()
+model = logdnorm()
 fit!(model, zT)
 res = predict(model, grid) ;
 pred_grid = vec(res.pred)
@@ -81,7 +83,7 @@ f
 #### Univariate distribution
 j = 1
 x = zT[:, j]
-model = dmnormlog()
+model = logdnorm()
 fit!(model, x)
 pred = predict(model, x).pred
 d = vec(exp.(pred)) 
@@ -96,7 +98,7 @@ npoints = 2^8
 lims = [minimum(x), maximum(x)]
 #delta = 5 ; lims = [minimum(x) - delta, maximum(x) + delta]
 grid = LinRange(lims[1], lims[2], npoints)
-model = dmnormlog()
+model = logdnorm()
 fit!(model, x)
 pred_grid = predict(model, collect(grid)).pred 
 d = vec(exp.(pred_grid)) 
@@ -107,14 +109,14 @@ lines!(ax, grid, d; color = :red)
 f
 ```
 """ 
-dmnormlog(; kwargs...) = JchemoModel(dmnormlog, nothing, kwargs)
+logdnorm(; kwargs...) = JchemoModel(logdnorm, nothing, kwargs)
 
-function dmnormlog(X; kwargs...)
-    dmnormlog!(copy(ensure_mat(X)); kwargs...)
+function logdnorm(X; kwargs...)
+    logdnorm!(copy(ensure_mat(X)); kwargs...)
 end
 
-function dmnormlog!(X::Matrix{Q}; kwargs...) where {Q<:Float}
-    par = recovkw(ParDmnorm, kwargs).par
+function logdnorm!(X::Matrix{Q}; kwargs...) where {Q<:Float}
+    par = recovkw(ParLogdnorm, kwargs).par
     mu = colmean(X) 
     S = cov(X; corrected = true)
     U = cholesky!(Hermitian(S)).U    # cholesky! modifies S
@@ -126,15 +128,15 @@ function dmnormlog!(X::Matrix{Q}; kwargs...) where {Q<:Float}
         logcst = Q(-p / 2 * log(2 * pi))
         logdetS = Q(2 * sum(log, diag(U)))
     end
-    Dmnormlog(mu, U, logdetS, logcst, par)
+    Logdnorm(mu, U, logdetS, logcst, par)
 end
 
-function dmnormlog(mu, S; kwargs...)
-    dmnormlog!(copy(vec(mu)), copy(ensure_mat(S)); kwargs...) 
+function logdnorm(mu, S; kwargs...)
+    logdnorm!(copy(vec(mu)), copy(ensure_mat(S)); kwargs...) 
 end
 
-function dmnormlog!(mu::AbstractVector{Q}, S::Matrix{Q}; kwargs...) where {Q<:Float}
-    par = recovkw(ParDmnorm, kwargs).par
+function logdnorm!(mu::AbstractVector{Q}, S::Matrix{Q}; kwargs...) where {Q<:Float}
+    par = recovkw(ParLogdnorm, kwargs).par
     U = cholesky!(Hermitian(copy(S))).U   # cholesky! modifies S
     if par.simpl 
         logcst = Q(0)
@@ -144,10 +146,10 @@ function dmnormlog!(mu::AbstractVector{Q}, S::Matrix{Q}; kwargs...) where {Q<:Fl
         logcst = Q(-p / 2 * log(2 * pi))
         logdetS = Q(2 * sum(log, diag(U)))
     end
-    Dmnormlog(mu, U, logdetS, logcst, par)
+    Logdnorm(mu, U, logdetS, logcst, par)
 end
 
-function predict(object::Dmnormlog, X)
+function predict(object::Logdnorm, X)
     X = ensure_mat(X)
     mu = reshape(object.mu, 1, length(object.mu))
     Z = (object.U' \ (X .- mu)')'
