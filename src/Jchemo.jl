@@ -283,7 +283,6 @@ include("durbinw.jl")
 
 ######---- Distributions
 
-
 include("logdnorm.jl")
 include("logdkern.jl")
 include("dmnorm.jl")
@@ -384,8 +383,9 @@ export
     vcol, vrow,
 
     ######---- Distributions
-    dmnorm, dmnorm!,
     logdnorm, logdnorm!,
+    logdkern,
+    dmnorm, dmnorm!,
     dmkern,
     
     ######---- Pre-processing

@@ -627,6 +627,7 @@ end
 struct Logdkern{Q<:Float}
     X::Matrix{Q}
     diagH::Vector{Q}
+    lognorm::Q
     par::ParLogdkern
 end
 

@@ -161,7 +161,7 @@ function predict(object::Dmkern, X)
         zmax = maximum(z)
         pred[i, 1] = exp(lognorm + zmax + log(sum(exp.(z .- zmax))))
     end
-    (pred = pred,)
+    (pred = pred, lognorm)
 end
 
 

@@ -1,7 +1,7 @@
 """
     logdkern(; kwargs...)
     logdkern(X; kwargs...)
-Gaussian kernel probability density estimation (KDE).
+Gaussian kernel log-density estimation (KDE).
 * `X` : X-data (n, p).
 Keyword arguments:
 * `h` : Define the bandwith, see examples. If `nothing`, the default value (see therafter) 
@@ -50,7 +50,7 @@ fit!(model, T)
 @names model.fitm
 model.fitm.diagH  # diagonal of H
 u = [1; 4; 150]
-predict(model, T[u, :]).pred
+predict(model, T[u, :]).pred   # log-densities
 
 h = .3
 model = logdkern(; h)
@@ -79,6 +79,7 @@ fit!(model, T)
 
 res = predict(model, grid) ;
 pred_grid = vec(res.pred)
+d = exp.(pred_grid)
 f = Figure(size = (600, 400))
 ax = Axis(f[1, 1];  title = "Density for FDA scores (Iris)", xlabel = "Score 1", 
     ylabel = "Score 2")
@@ -94,10 +95,11 @@ model = logdkern()
 #model = logdkern(h = .3) 
 fit!(model, x) 
 pred = predict(model, x).pred 
+d = vec(exp.(pred)) 
 f = Figure()
 ax = Axis(f[1, 1])
 hist!(ax, x; bins = 30, normalization = :pdf)  # area = 1
-scatter!(ax, x, vec(pred); color = :red)
+scatter!(ax, x, d; color = :red)
 f
 
 x = T[:, 1]
@@ -110,10 +112,11 @@ model = logdkern()
 #model = logdkern(h = .3) 
 fit!(model, x) 
 pred_grid = predict(model, collect(grid)).pred 
+d = vec(exp.(pred_grid)) 
 f = Figure()
 ax = Axis(f[1, 1])
 hist!(ax, x; bins = 30, normalization = :pdf)  # area = 1
-lines!(ax, grid, vec(pred_grid); color = :red)
+lines!(ax, grid, d; color = :red)
 f
 ```
 """ 
@@ -137,7 +140,8 @@ function logdkern(X; kwargs...)
             end
         end
     end
-    Logdkern(X, diagH, par)
+    lognorm = -log(n) - (p / 2) * log(2π) - sum(log, diagH)
+    Logdkern(X, diagH, lognorm, par)
 end
 
 """
@@ -148,17 +152,16 @@ Compute predictions from a fitted model.
 """ 
 function predict(object::Logdkern, X)
     X = ensure_mat(X)
-    n, p = size(object.X)
+    n = nro(object.X)
     m = nro(X)
     pred = similar(X, m, 1)
     M = similar(object.X)
     z = similar(X, n)
-    lognorm = -log(n) - (p / 2) * log(2π) - sum(log, object.diagH)
     @inbounds for i in axes(X, 1)
         M .= (vrow(X, i:i) .- object.X) ./ object.diagH'
-        z .= -0.5 .* rowsum(M.^2)
+        z .= -0.5 .* rowsum(M .^ 2)
         zmax = maximum(z)
-        pred[i, 1] = exp(lognorm + zmax + log(sum(exp.(z .- zmax))))
+        pred[i, 1] = object.lognorm + zmax + log(sum(exp.(z .- zmax)))
     end
     (pred = pred,)
 end
