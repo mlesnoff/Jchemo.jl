@@ -4,16 +4,20 @@
     dmnormlog!(X::Matrix{Q}; kwargs...) where {Q<:Float}
     dmnormlog(mu, S; kwargs...)
     dmnormlog!(mu::AbstractVector{Q}, S::Matrix{Q}; kwargs...) where {Q<:Float}
-Logarithm of the normal probability density estimation.
-    * `X` : X-data (n, p) used to estimate the mean `mu` and the covariance matrix `S`. If `X` is not given, 
-        `mu` and `S` must be provided in `kwargs`.
+Logarithm of the normal density estimation.
+    * `X` : X-data (n, p) used to estimate the mean `mu` and the covariance matrix `S`. 
+        If `X` is not given, `mu, S` must be provided as arguments.
     * `mu` : Mean vector of the normal distribution. 
     * `S` : Covariance matrix of the Normal distribution.
 Keyword arguments:
     * `simpl` : Boolean. If `true`, the constant term and the determinant in the Normal density formula 
         are set to 1.
 
-See the help page of function `dmnorm`.
+Data `X` can be univariate (p = 1) or multivariate (p > 1). See examples.
+
+When `simple` = `true`, the function returns a 'pseudo' log-density that resumes to -dist2 / 2, 
+where dist2 is the Mahalanobis squared distance to the center `mu`. This can for instance 
+be useful when the number of columns (p) of `X` becomes too large to compute the true density. 
 
 # Examples
 ```julia
@@ -24,26 +28,83 @@ db = joinpath(mypath, "data", "iris.jld2")
 @names dat
 X = dat.X[:, 1:4] 
 y = dat.X[:, 5]
-n = nro(X)
 tab(y) 
 
-# Example of class Setosa 
-s = y .== "setosa"
-zX = X[s, :]
+nlv = 2
+model0 = fda(; nlv)
+fit!(model0, X, y)
+@head T = transf(model0, X)
+n, p = size(T)
 
+#### Probability density in the FDA score space (2-D): example of class Setosa 
+s = y .== "setosa"
+zT = T[s, :]
+m = nro(zT)
+
+#### Bivariate distribution
 model = dmnormlog()
-fit!(model, zX)
+fit!(model, zT)
 fitm = model.fitm
+@names fitm
+fitm.U 
+fitm.logdetS
+@head pred = predict(model, zT).pred  # log-densities
+
+# Direct syntax
+mu = colmean(zT)
+S = covm(zT, pweight(ones(m))) * m / (m - 1) # corrected cov. matrix
+fitm = dmnormlog(mu, S) ; 
 @names fitm
 fitm.U
 fitm.logdetS
-@head pred = predict(model, zX).pred
 
-# Consistency with dmnorm
-model0 = dmnorm()
-fit!(model0, zX)
-@head pred0 = predict(model0, zX).pred
-@head log.(pred0)
+npoints = 2^7
+lims = [(minimum(zT[:, j]), maximum(zT[:, j])) for j = 1:nlv]
+x1 = LinRange(lims[1][1], lims[1][2], npoints)
+x2 = LinRange(lims[2][1], lims[2][2], npoints)
+z = mpar(x1 = x1, x2 = x2)
+grid = reduce(hcat, z)
+model = dmnormlog()
+fit!(model, zT)
+res = predict(model, grid) ;
+pred_grid = vec(res.pred)
+d = exp.(pred_grid)
+f = Figure(size = (600, 400))
+ax = Axis(f[1, 1];  title = "Density for FDA scores (Iris - Setosa)", 
+    xlabel = "Score 1", ylabel = "Score 2")
+co = contour!(ax, grid[:, 1], grid[:, 2], d; levels = 10, labels = true)
+scatter!(ax, T[:, 1], T[:, 2], color = :red, markersize = 5)
+scatter!(ax, zT[:, 1], zT[:, 2], color = :blue, markersize = 5)
+#xlims!(ax, -12, 12) ;ylims!(ax, -12, 12)
+f
+
+#### Univariate distribution
+j = 1
+x = zT[:, j]
+model = dmnormlog()
+fit!(model, x)
+pred = predict(model, x).pred
+d = vec(exp.(pred)) 
+f = Figure()
+ax = Axis(f[1, 1]; xlabel = string("FDA-score ", j))
+hist!(ax, x; bins = 30, normalization = :pdf)  # area = 1
+scatter!(ax, x, d; color = :red)
+f
+
+x = zT[:, j]
+npoints = 2^8
+lims = [minimum(x), maximum(x)]
+#delta = 5 ; lims = [minimum(x) - delta, maximum(x) + delta]
+grid = LinRange(lims[1], lims[2], npoints)
+model = dmnormlog()
+fit!(model, x)
+pred_grid = predict(model, collect(grid)).pred 
+d = vec(exp.(pred_grid)) 
+f = Figure()
+ax = Axis(f[1, 1]; xlabel = string("FDA-score ", j))
+hist!(ax, x; bins = 30, normalization = :pdf)  # area = 1
+lines!(ax, grid, d; color = :red)
+f
 ```
 """ 
 dmnormlog(; kwargs...) = JchemoModel(dmnormlog, nothing, kwargs)
@@ -90,9 +151,9 @@ function predict(object::Dmnormlog, X)
     X = ensure_mat(X)
     mu = reshape(object.mu, 1, length(object.mu))
     Z = (object.U' \ (X .- mu)')'
-    d = sum(abs2, Z; dims = 2)
-    d .= object.logcst .- object.logdetS / 2 .- d / 2
-    (pred = d,)
+    logd = sum(abs2, Z; dims = 2)
+    logd .= object.logcst .- object.logdetS ./ 2 .- logd ./ 2
+    (pred = logd,)
 end
 
 

@@ -574,7 +574,10 @@ Softmax transformation.
 * `X` : A quantitative matrix whose rows are transformed.
 
 Let v be a vector:
-* 'softmax'(v) = exp.(v) / sum(exp.(v))
+* Softmax(v) = exp(v) / sum(exp(v))
+
+The Softmax implementation in `softmax` uses a log-sum-exp trick to prevent
+eventual underflow or overflow problems.
 
 # Examples
 ```julia
@@ -590,8 +593,10 @@ rowsum(res)
 ```
 """
 function softmax(x::AbstractVector{Q}) where {Q<:Float}
-    expx = exp.(x) 
-    expx / sum(expx)
+    m = maximum(x)
+    v = x .- m
+    v .= exp.(v)
+    v ./= sum(v)
 end
 
 function softmax(X::AbstractMatrix{Q})  where {Q<:Float}
