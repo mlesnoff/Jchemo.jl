@@ -4,6 +4,11 @@
 
 - Modifications
     - Manage update to NearestNeighbors 1.0
+    - Internally, function 'inv' is not used anymore. Replaced by Cholesky factorizations, 
+        or left or right divisions.
+    - In probabilistic discriminations (LDA, etc.), log-densities are now firstly computed 
+        and then the log-sum-exp trick is used to compute posteriors (prevent underflows 
+        and overflows when exponentials).
     - Code cleaning.
 
 
