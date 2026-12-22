@@ -676,7 +676,7 @@ struct Kdeda{Q<:Float}
 end
 
 struct Rda{Q<:Float}
-    fitm::Vector{Dmnorm}
+    fitm::Vector{Logdnorm}
     Wi::Vector{Matrix{Q}}  
     ct::Matrix{Q}
     ni::Vector{Int}

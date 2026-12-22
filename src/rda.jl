@@ -108,7 +108,7 @@ function rda(X::AbstractMatrix{Q}, y::AbstractVector{String}, weights::Probabili
     fitm = list(nlev)
     ct = similar(X, nlev, p)
     Id = I(p)
-    fitm = list(Dmnorm, nlev)
+    fitm = list(Logdnorm, nlev)
     res.W .*= n / (n - nlev)    # unbiased estimate
     A = par.lb * Id
     @inbounds for i in eachindex(lev) 
@@ -116,7 +116,7 @@ function rda(X::AbstractMatrix{Q}, y::AbstractVector{String}, weights::Probabili
         ct[i, :] = colmean(vrow(X, s), pweight(weights.values[s]))   
         @. res.Wi[i] = (1 - par.alpha) * res.Wi[i] + par.alpha * res.W
         @. res.Wi[i] = res.Wi[i] + A
-        fitm[i] = dmnorm(ct[i, :], res.Wi[i]; simpl = par.simpl) 
+        fitm[i] = logdnorm(ct[i, :], res.Wi[i]; simpl = par.simpl) 
     end
     Rda(fitm, res.Wi, ct, ni, priors, lev, csx, weights, par)
 end
@@ -132,14 +132,18 @@ function predict(object::Rda, X)
     m = nro(X)
     lev = object.lev
     nlev = length(lev) 
-    dens = similar(X, m, nlev)
+    logdens = similar(X, m, nlev)
     @inbounds for i in eachindex(lev)
-        dens[:, i] .= vec(predict(object.fitm[i], fscale(X, object.csx.scales)).pred)
+        logdens[:, i] .= vec(predict(object.fitm[i], fscale(X, object.csx.scales)).pred)
     end
-    A = object.priors' .* dens 
-    posterior = fscale(A', rowsum(A))'    # Could be replaced by similar as in fscale! 
-    v =  mapslices(argmax, posterior; dims = 2)  # if equal, argmax takes the first
+    # Posteriors using log-sum-exp trick
+    post = reshape(log.(object.priors), 1, :) .+ logdens  # scores
+    post .= post .- maximum(post; dims = 2)               # shifted
+    post = exp.(post)                                     # unnormalized
+    post = post ./ rowsum(post)                           # posterior
+    # End
+    v =  mapslices(argmax, post; dims = 2)   # if equal, argmax takes the first
     pred = reshape(recod_indbylev(vec(v), lev), m, 1)
-    (pred = pred, dens, posterior)
+    (pred = pred, logdens, posterior = post)    
 end
 
