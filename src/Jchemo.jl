@@ -554,7 +554,7 @@ export
     ######---- Distances
     getknn, 
     wdis, wtal, winvs, winvs!,
-    eucl2, mah2, mah2chol,
+    eucl2, mah2chol,
     krbf, kpol,
 
     ######---- Graphics

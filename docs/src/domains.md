@@ -529,7 +529,7 @@ See also bagging methods.
 - **fconcat** Concatenate multiblock data
 
 *Others*
-- **eucl2**, **mah2**, **mah2chol** Distances (Euclidean, Mahalanobis) between rows of matrices
+- **eucl2**, **mah2chol** Distances (Euclidean, Mahalanobis) between rows of matrices
 - **findmaxcla** Find the most occurent level in a categorical variable
 - **getknn** Find nearest neighbors between rows of matrices
 - **krbf, kpol** Build kernel Gram matrices

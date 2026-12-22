@@ -27,67 +27,19 @@ eucl2(vcol(X, 1), [4.])
 ```
 """
 function eucl2(X::AbstMatVec{Q}, Y::AbstMatVec{Q}) where {Q<:Float}
+    X = ensure_mat(X)
     Y = ensure_mat(Y)
     Distances.pairwise(SqEuclidean(), X', Y'; dims = 2)   # pairwise also exported by StatsBase
 end
 
 """
-    mah2(X::AbstMatVec{Q}, Y::AbstMatVec{Q}) where {Q<:Float}
-    mah2(X::AbstMatVec{Q}, Y::AbstMatVec{Q}, Sinv::AbstractMatrix{Q}) where {Q<:Float}
-Mahalanobis Squared distances between the rows of `X` and `Y`.
-* `X` : Matrix (n, p) or vector (n).
-* `Y` : Matrix (m, p) or vector (m).
-* `Sinv` : Inverse of a covariance matrix S. If `Sinv` is not given, S is computed as the uncorrected 
-    covariance matrix of `X`.
-
-The function returns a matrix (n, m) with:
-* i, j = distance between row i of `X` and row j of `Y`.
-
-# Examples
-```julia
-using Jchemo 
-
-X = rand(5, 3)
-Y = rand(2, 3)
-
-mah2(X, Y)
-S = covm(X)
-Sinv = inv(S)
-mah2(X, Y, Sinv)
-mah2(X[1:1, :], Y[1:1, :], Sinv)
-mah2(X[1:1, :], Y[2:2, :], Sinv)
-
-mah2(X[:, 1], Y[:, 1])
-
-mah2(vcol(X, 1), vcol(Y, 1))
-
-mah2(X[:, 1], [4.])
-(X[1, 1] - 4.)^2 / covm(X[:, 1])[1]
-
-mah2(vcol(X, 1), [4.])
-```
-"""
-function mah2(X::AbstMatVec{Q}, Y::AbstMatVec{Q}) where {Q<:Float}
-    Y = ensure_mat(Y)
-    S = covm(X)
-    LinearAlgebra.inv!(cholesky!(Hermitian(S)))
-    Distances.pairwise(SqMahalanobis(S; skipchecks = true), X', Y'; dims = 2)
-end
-
-function mah2(X::AbstMatVec{Q}, Y::AbstMatVec{Q}, Sinv::AbstractMatrix{Q}) where {Q<:Float}
-    Y = ensure_mat(Y)
-    Sinv = Hermitian(ensure_mat(Sinv))
-    Distances.pairwise(SqMahalanobis(Sinv; skipchecks = true), X', Y'; dims = 2)
-end
-
-"""
     mah2chol(X::AbstMatVec{Q}, Y::AbstMatVec{Q}) where {Q<:Float}
-    mah2chol(X, Y, Uinv)
+    mah2chol(X::AbstMatVec{Q}, Y::AbstMatVec{Q}, U::UpperTriangular{Q, Matrix{Q}}) where {Q<:Float}
 Mahalanobis Squared distances (with a Cholesky factorization) between the rows of `X` and `Y`.
 * `X` : Matrix (n, p) or vector (n).
 * `Y` : Matrix (m, p) or vector (m).
-* `Uinv` : Inverse of the upper matrix of a Cholesky factorization of a covariance matrix S. 
-   If `Uinv` is not given, S is computed as the uncorrected covariance matrix of `X`.
+* `U` : Upper triangular matrix of a Cholesky factorization of a covariance matrix S. 
+   If `U` is not given, S is computed as the uncorrected covariance matrix of `X`.
 
 The function returns a matrix (n, m) with:
 * i, j = distance between row i of `X` and row j of `Y`.
@@ -102,10 +54,9 @@ Y = rand(2, 3)
 mah2chol(X, Y)
 S = covm(X)
 U = cholesky(Hermitian(S)).U 
-Uinv = inv(U)
-mah2chol(X, Y, Uinv)
-mah2chol(X[1:1, :], Y[1:1, :], Uinv)
-mah2chol(X[1:1, :], Y[2:2, :], Uinv)
+mah2chol(X, Y, U)
+mah2chol(X[1:1, :], Y[1:1, :], U)
+mah2chol(X[1:1, :], Y[2:2, :], U)
 
 mah2chol(X[:, 1], Y[:, 1])
 
@@ -119,20 +70,15 @@ mah2chol(vcol(X, 1), [4.])
 """
 function mah2chol(X::AbstMatVec{Q}, Y::AbstMatVec{Q}) where {Q<:Float}  
     S = covm(X)
-    p = nco(S)
-    if p == 1
-        Uinv = inv(sqrt(S)) 
-    else
-        Uinv = LinearAlgebra.inv!(cholesky!(Hermitian(S)).U)
-    end
-    zX = X * Uinv
-    zY = Y * Uinv
+    U = cholesky!(Hermitian(S)).U
+    zX = (U' \ X')'
+    zY = (U' \ Y')'
     eucl2(zX, zY)
 end
 
-function mah2chol(X, Y, Uinv)
-    zX = X * Uinv
-    zY = Y * Uinv
+function mah2chol(X::AbstMatVec{Q}, Y::AbstMatVec{Q}, U::UpperTriangular{Q, Matrix{Q}}) where {Q<:Float}
+    zX = (U' \ X')'
+    zY = (U' \ Y')'
     eucl2(zX, zY)
 end
 
