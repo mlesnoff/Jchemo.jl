@@ -73,7 +73,7 @@ conf(res.pred, ytest).cnt
 
 # With regularization
 alpha = 0.5
-#alpha = 1 # = LDA
+#alpha = 1 # ==> LDA
 model = qda(; alpha)
 fit!(model, Xtrain, ytrain)
 model.fitm.Wi
@@ -105,14 +105,14 @@ function qda(X::AbstractMatrix{Q}, y::AbstractVector{String}, weights::Probabili
     res.W .*= n / (n - nlev)    # unbiased estimate
     # End
     ct = similar(X, nlev, p)
-    fitm = list(Dmnorm, nlev)
+    fitm = list(Logdnorm, nlev)
     @inbounds for i in eachindex(lev)
         s = findall(y .== lev[i]) 
         ct[i, :] = colmean(vrow(X, s), pweight(weights.values[s]))
         if par.alpha > 0
             @. res.Wi[i] = (1 - par.alpha) * res.Wi[i] + par.alpha * res.W
         end
-        fitm[i] = dmnorm(vrow(ct, i), res.Wi[i]) 
+        fitm[i] = logdnorm(vrow(ct, i), res.Wi[i]) 
     end
     Qda(fitm, res.Wi, ct, ni, priors, lev, weights, par)
 end

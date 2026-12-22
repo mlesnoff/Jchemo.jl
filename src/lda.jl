@@ -87,11 +87,11 @@ function lda(X::AbstractMatrix{Q}, y::AbstractVector{String}, weights::Probabili
     res.W .*= n / (n - nlev)    # unbiased estimate
     # End
     ct = similar(X, nlev, p)
-    fitm = list(Dmnorm, nlev)
+    fitm = list(Logdnorm, nlev)
     @inbounds for i in eachindex(lev)
         s = findall(y .== lev[i]) 
         ct[i, :] .= colmean(vrow(X, s), pweight(Q, weights.values[s]))
-        fitm[i] = dmnorm(vrow(ct, i), res.W)
+        fitm[i] = logdnorm(vrow(ct, i), res.W)
     end
     Lda(fitm, res.W, ct, ni, priors, lev, weights, par)
 end
@@ -107,14 +107,18 @@ function predict(object::Union{Lda, Qda}, X)
     m = nro(X)
     lev = object.lev
     nlev = length(lev) 
-    dens = similar(X, m, nlev)
+    logdens = similar(X, m, nlev)
     @inbounds for i in eachindex(lev)
-        dens[:, i] .= vec(predict(object.fitm[i], X).pred)
+        logdens[:, i] .= vec(predict(object.fitm[i], X).pred)
     end
-    A = object.priors' .* dens
-    posterior = fscale(A', rowsum(A))'            # could be replaced by similar as in fscale! 
-    v =  mapslices(argmax, posterior; dims = 2)   # if equal, argmax takes the first
+    # Posteriors using log-sum-exp trick
+    post = reshape(log.(object.priors), 1, :) .+ logdens  # scores
+    post .= post .- maximum(post; dims = 2)               # shifted
+    post = exp.(post)                                     # unnormalized
+    post = post ./ rowsum(post)                           # posterior
+    # End
+    v =  mapslices(argmax, post; dims = 2)   # if equal, argmax takes the first
     pred = reshape(recod_indbylev(vec(v), lev), m, 1)
-    (pred = pred, dens, posterior)
+    (pred = pred, logdens, posterior = post)
 end
     

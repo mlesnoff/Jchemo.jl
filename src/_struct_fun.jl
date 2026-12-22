@@ -646,7 +646,7 @@ struct Dmkern{Q<:Float}
 end
 
 struct Lda{Q<:Float}
-    fitm::Vector{Dmnorm}
+    fitm::Vector{Logdnorm}
     W::Matrix{Q}  
     ct::Matrix{Q}
     ni::Vector{Int}
@@ -657,7 +657,7 @@ struct Lda{Q<:Float}
 end
 
 struct Qda{Q<:Float}
-    fitm::Vector{Dmnorm}
+    fitm::Vector{Logdnorm}
     Wi::Vector{Matrix{Q}}  
     ct::Matrix{Q}
     ni::Vector{Int}
