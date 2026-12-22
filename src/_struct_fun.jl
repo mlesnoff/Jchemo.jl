@@ -631,20 +631,6 @@ struct Logdkern{Q<:Float}
     par::ParLogdkern
 end
 
-struct Dmnorm{Q<:Float}
-    mu::Vector{Q}
-    Uinv::LinearAlgebra.AbstractTriangular{Q} 
-    detS::Q
-    cst::Q
-    par::ParDmnorm
-end
-
-struct Dmkern{Q<:Float}
-    X::Matrix{Q}
-    diagH::Vector{Q}
-    par::ParDmkern
-end
-
 struct Lda{Q<:Float}
     fitm::Vector{Logdnorm}
     W::Matrix{Q}  

@@ -9,9 +9,9 @@ Keyword arguments:
 * `prior` : Type of prior probabilities for class membership. Possible values are: `:prop` (proportionnal), 
     `:unif` (uniform), or a vector (of length equal to the number of classes) giving the prior weight for each class 
     (in case of vector, it must be sorted in the same order as `mlev(y)`).
-* Keyword arguments of function `dmkern` (bandwidth definition) can also be specified here.
+* Keyword arguments of function `logdkern` (bandwidth definition) can also be specified here.
 
-Same as function `qda` except that class densities are estimated from function `dmkern` instead of function `dmnorm`. 
+Same as function `qda` except that class densities are estimated from function `logdkern` instead of function `logdnorm`. 
 
 # Examples
 ```julia

@@ -12,7 +12,7 @@ Keyword arguments:
 * `prior` : Type of prior probabilities for class membership. Possible values are: `:prop` (proportionnal), 
     `:unif` (uniform), or a vector (of length equal to the number of classes) giving the prior weight for each class 
     (in case of vector, it must be sorted in the same order as `mlev(y)`).
-* Keyword arguments of function `dmkern` (bandwidth definition) can also be specified here.
+* Keyword arguments of function `logdkern` (bandwidth definition) can also be specified here.
 * `scalx` : Symbol, or a vector of symbols (of length equal to the number of blocks), defining
     the column scaling in each block (before the block scaling). Possible values are: `:none` (default), 
     `:std` (uncorrected STD), `:prt` (Pareto), and `:mad` (MAD). If not a vector, the same value
@@ -20,7 +20,7 @@ Keyword arguments:
 * `bscal` : Type of block scaling. See function `blockscal` for possible values.
     The block scales are computed after the column centering, and eventual scaling, in each block.
 
-Same as function `mbplsqda` except that the class densities are estimated from `dmkern` instead of `dmnorm`.
+Same as function `mbplsqda` except that the class densities are estimated from `logdkern` instead of `logdnorm`.
 
 See function `mbplslda` for examples.
 

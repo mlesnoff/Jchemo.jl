@@ -521,15 +521,6 @@ Base.@kwdef mutable struct ParLogdkern{Q<:Float}
     a::Q = 1. 
 end 
 
-Base.@kwdef mutable struct ParDmnorm
-    simpl::Bool = false 
-end 
-
-Base.@kwdef mutable struct ParDmkern{Q<:Float}
-    h::Union{Nothing, Q, AbstractVector{Q}} = nothing  
-    a::Q = 1. 
-end 
-
 Base.@kwdef mutable struct ParLda{Q<:Float}
     prior::Union{Symbol, AbstractVector{Q}} = :prop                     
 end 

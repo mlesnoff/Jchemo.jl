@@ -463,7 +463,6 @@ or equivalently
     - Functions **dtlo**, **dtpol**, **dtasls**, **dtarpls*, **dtairpls** 
         renamed to **detrend_lo**, **detrend_pol**, **detrend_asls**, **detrend_arpls**, 
         **detrend_airpls**.
-    - **dmnorm**: one of the methods has been modified.
     - Argument and object 'fun' has been renamed 'algo' everywhere.
     - Object 'fitm' has been renamed 'fitm' (fitted model) everywhere.
 
@@ -766,7 +765,6 @@ Some specific modified points are:
     - **matB**, **matW**, **lda**, **qda**: new argument 'weights'.
     - **qda**, **plsqda**, **lwplsqda**, **plsqdaavg**, **lwplsqdaavg**: new argument 'alpha' 
         (continuum from QDA toward LDA). 
-    - **dmnorm**: new argument 'simpl'. 
     - Code improvement.
 
 - Breaking changes changes
@@ -803,7 +801,6 @@ Some specific modified points are:
 ## *Version 0.1.20*
 
 - New
-    - **dmkern**: Gaussian kernel density estimation (KDE)..
     - **out**: Return if items of a vector are strictly outside of a given range.
     - **pval**: Compute p-value(s) for a distribution, an ECDF or a vector.
 
@@ -811,8 +808,7 @@ Some specific modified points are:
     - **plotxy**: accept a matrix (n, 2) as input.
     - Code improvement.
 
-- Breaking changes changes
-    - **dens**: removed and replaced by **dmkern**.
+
 
 ## *Version 0.1.19*
 

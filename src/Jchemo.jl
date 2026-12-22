@@ -285,8 +285,6 @@ include("durbinw.jl")
 
 include("logdnorm.jl")
 include("logdkern.jl")
-include("dmnorm.jl")
-include("dmkern.jl")
 
 ######---- Calibration transfer
 
@@ -385,8 +383,6 @@ export
     ######---- Distributions
     logdnorm, logdnorm!,
     logdkern,
-    dmnorm, dmnorm!,
-    dmkern,
     
     ######---- Pre-processing
     detrend_pol, detrend_lo,  
