@@ -668,7 +668,7 @@ struct Qda{Q<:Float}
 end
 
 struct Kdeda{Q<:Float}
-    fitm::Vector{Dmkern}
+    fitm::Vector{Logdkern}
     ni::Vector{Int}
     priors::Vector{Q}
     lev::Vector{String}

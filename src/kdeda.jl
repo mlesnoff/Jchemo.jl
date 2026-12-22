@@ -81,10 +81,10 @@ function kdeda(X::AbstractMatrix{Q}, y::Vector{String}, weights::ProbabilityWeig
     lev = mlev(y)
     nlev = length(lev)
     # End
-    fitm = list(Dmkern, nlev)
+    fitm = list(Logdkern, nlev)
     @inbounds for i in eachindex(lev)
         s = y .== lev[i]
-        fitm[i] = dmkern(vrow(X, s); h = par.h, a = par.a)
+        fitm[i] = logdkern(vrow(X, s); h = par.h, a = par.a)
     end
     Kdeda(fitm, ni, priors, lev, par)
 end
@@ -94,14 +94,18 @@ function predict(object::Kdeda, X)
     m = nro(X)
     lev = object.lev
     nlev = length(lev) 
-    dens = similar(X, m, nlev)
+    logdens = similar(X, m, nlev)
     @inbounds for i in eachindex(lev)
-        dens[:, i] .= vec(predict(object.fitm[i], X).pred)
+        logdens[:, i] .= vec(predict(object.fitm[i], X).pred)
     end
-    A = object.priors' .* dens
-    posterior = fscale(A', rowsum(A))'    # Could be replaced by similar as in fscale! 
-    v =  mapslices(argmax, posterior; dims = 2)    # if equal, argmax takes the first
-    pred = reshape(recod_indbylev(vec(v), object.lev), m, 1)
-    (pred = pred, dens, posterior)
+    # Posteriors using log-sum-exp trick
+    post = reshape(log.(object.priors), 1, :) .+ logdens  # scores
+    post .= post .- maximum(post; dims = 2)               # shifted
+    post = exp.(post)                                     # unnormalized
+    post = post ./ rowsum(post)                           # posterior
+    # End
+    v =  mapslices(argmax, post; dims = 2)   # if equal, argmax takes the first
+    pred = reshape(recod_indbylev(vec(v), lev), m, 1)
+    (pred = pred, logdens, posterior = post)    
 end
     

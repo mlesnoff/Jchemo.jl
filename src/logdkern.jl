@@ -76,7 +76,6 @@ model = logdkern()
 #model = logdkern(a = .5) 
 #model = logdkern(h = .3) 
 fit!(model, T) 
-
 res = predict(model, grid) ;
 pred_grid = vec(res.pred)
 d = exp.(pred_grid)
