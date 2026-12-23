@@ -40,29 +40,33 @@ res.ind
 ```
 """ 
 function getknn(Xtrain, X; metric::Symbol = :eucl, k::Int = 1)
-    #@assert in(metric, [:eucl, :mah, :cos, :sam, :cor]) "Wrong value for argument 'metric'."
+    @assert in(metric, [:eucl, :mah, :cos, :sam, :cor]) "Wrong value for argument 'metric'."
     Xtrain = ensure_mat(Xtrain)
     X = ensure_mat(X)
-    n, p = size(Xtrain)
+    n = nro(Xtrain)
     if k > n ; k = n ; end
     if metric === :eucl
         tree = NearestNeighbors.BruteTree(Xtrain', Distances.Euclidean())
-    # Below for mah:, since tree = BruteTree(Xtrain', Mahalanobis(Sinv)) is very slow
     elseif metric === :mah
+        # Ad'hoc since BruteTree(Xtrain', Mahalanobis(Sinv)) is very slow
         S = covm(Xtrain)
-        if p == 1
-            Uinv = inv(sqrt(S)) 
+        if isposdef(S)
+            U = cholesky!(Hermitian(S)).U
         else
-            if isposdef(S) == false
-                Uinv = Diagonal(1 ./ sqrt.(diag(S)))
-            else
-                Uinv = LinearAlgebra.inv!(cholesky!(Hermitian(S)).U)
-            end
-        end
-        Xtrain = Xtrain * Uinv
-        X = X * Uinv
+            U = Diagonal(sqrt.(diag(S)))
+        end        
+        Xtrain = (U' \ Xtrain')'
+        X = (U' \ X')'
+        # Little faster but potentially less accurate:
+        #if isposdef(S)
+        #    Uinv = LinearAlgebra.inv!(cholesky!(Hermitian(S)).U)
+        #else
+        #    Uinv = Diagonal(1 ./ sqrt.(diag(S)))
+        #end
+        #Xtrain = Xtrain * Uinv
+        #X = X * Uinv
+        # End
         tree = NearestNeighbors.BruteTree(Xtrain', Distances.Euclidean())
-    # End :mah
     elseif metric === :cos
         tree = NearestNeighbors.BruteTree(Xtrain', Jchemo.CosDist())
     elseif metric === :sam
@@ -74,19 +78,23 @@ function getknn(Xtrain, X; metric::Symbol = :eucl, k::Int = 1)
     #    tree = NearestNeighbors.BruteTree(Xtrain', Jchemo.WasDist())
     # End
     end
-    # Manage the case NN 0.4 vs 1.0
+    # Manage cases NN '0.4' vs '1.0'
+    # The actual version of Clustering.jl (used by Jchemo) blocks the update
+    # of NN from 0.4.29 to 0.1.0 (the last has breaking changes). 
+        # In 0.4: ind, d are Vectors of Vectors
+        # In 1.0: ind, d are NearestNeighbors.VectorOfVectors
+        # Type NearestNeighbors.VectorOfVectors is an AbstractVector: ind[i], d[i] are views    
+    # Option NN 0.4 will be removed at the next version of Clustering.jl
     m = length(methods(NearestNeighbors.knn).ms)
-    if m > 1       # NN 0.4
-        # ind, d are Vectors of Vectors
+    if m > 1       # ==> NN 0.4
         ind, d = NearestNeighbors.knn(tree, X', k, true)
-    elseif m == 1  # NN 1.0
-        # ind, d are NearestNeighbors.VectorOfVectors
-        # Type NearestNeighbors.VectorOfVectors is an AbstractVector: ind[i], d[i] are views
+    elseif m == 1  # ==> NN 1.0
         ind, d = NearestNeighbors.knn(tree, X', k)
-        # Make types Vector{Vector}
+        # Come back to types Vector{Vector}
         ind = collect.(ind)
         d = collect.(d)
-    end       
+    end
+    # End       
     # Possible alternative for output 'ind' vould be: ind = reduce(hcat, ind)'
     (ind = ind, d)
 end

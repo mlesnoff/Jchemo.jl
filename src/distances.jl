@@ -39,7 +39,7 @@ Mahalanobis Squared distances (with a Cholesky factorization) between the rows o
 * `X` : Matrix (n, p) or vector (n).
 * `Y` : Matrix (m, p) or vector (m).
 * `U` : Upper triangular matrix of a Cholesky factorization of a covariance matrix S. 
-   If `U` is not given, S is computed as the uncorrected covariance matrix of `X`.
+   If `U` is not given, U is computed from S equal to the uncorrected covariance matrix of `X`.
 
 The function returns a matrix (n, m) with:
 * i, j = distance between row i of `X` and row j of `Y`.
