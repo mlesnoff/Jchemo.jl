@@ -74,18 +74,17 @@ function predict(object::Clustyclaplsr, X)
             res = getknn(object.Xproto, X; metric, k = kavg)
         end
     else
-        # When 'metric = :mah': since nproto is low, a procedure is used to prevent singularity  
+        Tproto = transf(object.fitm_emb, object.Xproto)
+        Tnew = transf(object.fitm_emb, X)
         if metric === :mah
-            Tproto = transf(object.fitm_emb, object.Xproto)
-            Tnew = transf(object.fitm_emb, X)
+            # When 'metric = :mah', since nproto is very low in general, matrix S 
+            # is computed on Ttrain instead of Tproto (Sproto is generally singular)  
             S = covm(object.fitm_emb.T)
-            Uinv = LinearAlgebra.inv!(cholesky!(Hermitian(S)).U)
-            #Uinv = Diagonal(1 ./ sqrt.(diag(S)))
-            res = getknn(Tproto * Uinv, Tnew * Uinv; k = kavg, metric = :eucl)
+            U = cholesky!(Hermitian(S)).U
+            res = getknn(Tproto, Tnew, U; k = kavg)
         else
-            Tproto = transf(object.fitm_emb, object.Xproto)
-            res = getknn(Tproto, transf(object.fitm_emb, X); metric, k = kavg)
-        end     
+            res = getknn(Tproto, Tnew; metric, k = kavg)
+        end        
     end
     listnn = res.ind
     # Compute the predictions
