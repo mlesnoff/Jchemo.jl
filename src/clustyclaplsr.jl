@@ -65,26 +65,27 @@ function predict(object::Clustyclaplsr, X)
     tolw = object.par.tolw
     # Compute the neighborhood (the kavg closest prototypes) of each new observation
     if isnothing(object.fitm_emb)
-        if object.par.scalx != :none
+        if object.par.scalx === :none
+            res = getknn(object.Xproto, X; metric, k = kavg)
+        else
             csx = cscale(object.Xproto; centrx = :none, scalx = object.par.scalx)
             X1 = fscale(object.Xproto, csx.scales)
             X2 = fscale(X, csx.scales)
             res = getknn(X1, X2; metric, k = kavg)
-        else
-            res = getknn(object.Xproto, X; metric, k = kavg)
         end
     else
         Tproto = transf(object.fitm_emb, object.Xproto)
         Tnew = transf(object.fitm_emb, X)
+        # A specific process is implemented for Mahalanobis metric
         if metric === :mah
-            # When 'metric = :mah', since nproto is very low in general, matrix S 
+            # Since nproto is very low in general, matrix S 
             # is computed on Ttrain instead of Tproto (Sproto is generally singular)  
             S = covm(object.fitm_emb.T)
             U = cholesky!(Hermitian(S)).U
             res = getknn(Tproto, Tnew, U; k = kavg)
         else
             res = getknn(Tproto, Tnew; metric, k = kavg)
-        end        
+        end         
     end
     listnn = res.ind
     # Compute the predictions

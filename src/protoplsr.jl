@@ -182,13 +182,13 @@ function predict(object::Protoplsr, X)
     tolw = object.par.tolw
     # Compute the neighborhood of size kavg (inside dataset Xproto) of each new observation
     if isnothing(object.fitm_emb)
-        if object.par.scalx != :none
+        if object.par.scalx === :none
+            res = getknn(object.Xproto, X; metric, k = kavg)
+        else
             csx = cscale(object.Xproto; centrx = :none, scalx = object.par.scalx)
             X1 = fscale(object.Xproto, csx.scales)
             X2 = fscale(X, csx.scales)
             res = getknn(X1, X2; metric, k = kavg)
-        else
-            res = getknn(object.Xproto, X; metric, k = kavg)
         end
     else
         T = transf(object.fitm_emb, object.Xproto)
