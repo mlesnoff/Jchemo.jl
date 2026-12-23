@@ -14,7 +14,7 @@ Keyword arguments:
 * `k` : The number of nearest neighbors to select for each observation to predict.
 * `tolw` : For stabilization when very close neighbors.
 * `scalx` : Symbol defining the X column scaling. Possible values are: `:none` (default), `:std` (uncorrected STD), 
-    `:prt` (Pareto) and `:mad` (MAD). If not `:none`, (a) each column of the global `X` is scaled (before 
+    `:prt` (Pareto) and `:mad` (MAD). If scaling, (a) each column of the global `X` is scaled (before 
     the computation of the distances and local weights), and (b) the X scaling is also done within each 
     neighborhood (local level) before the weighted MLR.
 

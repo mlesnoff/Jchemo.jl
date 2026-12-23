@@ -22,7 +22,7 @@ Keyword arguments:
     computed by function `winvs`)Lower is h, sharper is the function. See function `winvs` for details (keyword arguments
     `criw` and `squared` of `winvs` can also be specified here).
 * `scalx` : Symbol defining the X column scaling. Possible values are: `:none` (default), `:std` (uncorrected STD), 
-    `:prt` (Pareto) and `:mad` (MAD). If not `:none`, (a) each column of the global `X` is scaled before 
+    `:prt` (Pareto) and `:mad` (MAD). If scaling, (a) each column of the global `X` is scaled before 
     the computation of distances and the local model fitting.
 * `scaly` : Same as `scalx` for `Y`.
 * `seed` : Eventual seed for the `Random.MersenneTwister` generator used when `typsamp` = `:rand`. 
