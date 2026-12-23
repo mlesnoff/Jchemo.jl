@@ -135,12 +135,12 @@ function predict(object::Lwplsrda, X, nlv::Union{Int, AbstractVector{Int}})
     squared = object.par.squared
     tolw = object.par.tolw
     if isnothing(object.fitm)
-        if object.par.scalx != :none
+        if object.par.scalx === :none
+            res = getknn(object.X, X; metric, k)
+        else
             X1 = fscale(object.X, object.csx.scales)
             X2 = fscale(X, object.csx.scales)
             res = getknn(X1, X2; metric, k)
-        else
-            res = getknn(object.X, X; metric, k)
         end
     else
         res = getknn(object.fitm.T, transf(object.fitm, X); metric, k) 

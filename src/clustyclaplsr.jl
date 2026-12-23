@@ -69,7 +69,7 @@ function predict(object::Clustyclaplsr, X)
             csx = cscale(object.Xproto; centrx = :none, scalx = object.par.scalx)
             X1 = fscale(object.Xproto, csx.scales)
             X2 = fscale(X, csx.scales)
-            res = getknn(X1, X2; metric)
+            res = getknn(X1, X2; metric, k = kavg)
         else
             res = getknn(object.Xproto, X; metric, k = kavg)
         end
