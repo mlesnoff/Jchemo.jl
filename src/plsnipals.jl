@@ -65,9 +65,7 @@ function plsnipals!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probabi
     v  = similar(w)
     c  = similar(X, q)
     # For deflation
-    tmpXtY = similar(XtY)   # also protects XtY from 'svd!'
-    tmpX   = similar(X)     
-    tmpY   = similar(Y)     
+    tmpXtY = similar(XtY)   # protects XtY from 'svd!'   
     # End
     @inbounds for a = 1:nlv
         if q == 1
@@ -84,13 +82,17 @@ function plsnipals!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probabi
         mul!(c, Y', dt)
         c ./= tt                      
         # Deflation with respect to t: asymetric PLS
-        # X'*(D*Y) after deflation of X and Y: XtY_new = XtY - tt * v * c'
-        mul!(tmpXtY, v, c')
-        @. XtY -= tt * tmpXtY
-        mul!(tmpX, t, v')
-        X .-= tmpX
-        mul!(tmpY, t, c')
-        Y .-= tmpY
+        # Use of 5-arg mul!: mul!(C, A, B, α, β) ==> C = A B α + C β
+        mul!(XtY, v, c', -tt, one(Q))
+        mul!(X,   t, v', -one(Q), one(Q))
+        mul!(Y,   t, c', -one(Q), one(Q))
+        # More costly alternative:
+        #mul!(tmpXtY, v, c')
+        #@. XtY -= tt * tmpXtY
+        #mul!(tmpX, t, v')
+        #X .-= tmpX
+        #mul!(tmpY, t, c')
+        #Y .-= tmpY
         # End
         V[:, a] .= v  
         T[:, a] .= t
