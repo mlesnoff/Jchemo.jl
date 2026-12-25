@@ -42,14 +42,15 @@ function plsrosa!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probabili
     q = nco(Y)
     nlv = min(n, p, par.nlv)
     par.nlv = nlv
-    sqrtw = sqrt.(weights.values)
     # Centering and scaling
     csx = cscale(X, weights; centrx = :mean, scalx = par.scalx)
     transf!(csx, X)
     csy = cscale(Y, weights; centrx = :mean, scalx = par.scaly)
     transf!(csy, Y)
+    # Row weighting 
+    sqrtw = sqrt.(weights.values)
+    Yw = fweightr(Y, weights.values)
     # Pre-allocation
-    XtY = similar(X, p, q)
     T  = similar(X, n, nlv)
     W  = similar(X, p, nlv)
     V  = similar(W)
@@ -61,14 +62,16 @@ function plsrosa!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probabili
     v  = similar(X, p)
     w  = similar(v)
     c  = similar(X, q)
+    XtY = similar(X, p, q)
+    tmpXtY = similar(XtY)
     # End
     @inbounds for a = 1:nlv
-        XtY .= X' * fweightr(Y, weights.values)
+        mul!(XtY, X', Yw)
         if q == 1
             w .= vec(XtY)
             w ./= normv(w)
         else
-            w .= svd!(XtY).U[:, 1]
+            w .= @view svd!(copyto!(tmpXtY, XtY)).U[:, 1]
         end
         mul!(t, X, w)
         if a > 1
@@ -78,16 +81,16 @@ function plsrosa!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probabili
             b = zw \ tw
             t .= t .- z * b
             z = vcol(W, 1:(a - 1))
-            w = w .- z * (z' * w)
+            mul!(w, z, z' * w, -one(Q), one(Q))
             w ./= normv(w)
         end
         @. dt = weights.values * t
         tt = dot(t, dt)
-        mul!(c, Y', dt)
+        mul!(c, Yw', t)
         c ./= tt                      
         mul!(v, X', dt)
         v ./= tt
-        Y .-= t * c'
+        mul!(Yw, dt, c', -one(Q), one(Q))
         V[:, a] .= v  
         T[:, a] .= t
         W[:, a] .= w

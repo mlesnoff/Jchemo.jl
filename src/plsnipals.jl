@@ -51,7 +51,7 @@ function plsnipals!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probabi
     transf!(csx, X)
     csy = cscale(Y, weights; centrx = :mean, scalx = par.scaly)
     transf!(csy, Y)
-    # XtY = X' * (D * Y) : computed once, then deflated by rank-one updates
+    # Row weighting
     XtY = X' * fweightr(Y, weights.values)
     # Pre-allocation
     T  = similar(X, n, nlv)
@@ -71,7 +71,7 @@ function plsnipals!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probabi
             w .= vec(XtY)
             w ./= normv(w)
         else
-            w .= svd!(copyto!(tmpXtY, XtY)).U[:, 1]
+            w .= @view svd!(copyto!(tmpXtY, XtY)).U[:, 1]
         end
         mul!(t, X, w)
         @. dt = weights.values * t
@@ -83,8 +83,8 @@ function plsnipals!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probabi
         # Deflation with respect to t (asymetric PLS), e.g. X = X - t * v'
         # Use of 5-arg mul!: mul!(C, A, B, α, β) ==> C = C β + A B α 
         mul!(XtY, v, c', -tt, one(Q))
-        mul!(X,   t, v', -one(Q), one(Q))
-        mul!(Y,   t, c', -one(Q), one(Q))
+        mul!(X, t, v', -one(Q), one(Q))
+        mul!(Y, t, c', -one(Q), one(Q))
         # More costly alternative:
         #mul!(tmpXtY, v, c')
         #@. XtY -= tt * tmpXtY

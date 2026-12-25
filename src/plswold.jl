@@ -50,7 +50,7 @@ function plswold!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probabili
     transf!(csx, X)
     csy = cscale(Y, weights; centrx = :mean, scalx = par.scaly)
     transf!(csy, Y)
-    # Row metric
+    # Change row metric
     sqrtw = sqrt.(weights.values)
     fweightr!(X, sqrtw)
     fweightr!(Y, sqrtw)
