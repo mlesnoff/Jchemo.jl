@@ -69,7 +69,7 @@ function plssimp!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probabili
             Pa = vcol(V, 1:(a - 1))
             tmpXtY .= XtY .- Pa / (Pa' * Pa) * Pa' * XtY
         end
-        r .= svd!(tmpXtY).U[:, 1] 
+        r .= @view svd!(tmpXtY).U[:, 1] 
         mul!(t, X, r)                 
         @. dt = weights.values * t            
         tt = dot(t, dt)
