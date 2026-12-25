@@ -129,7 +129,7 @@ function plskern!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probabili
     w  = similar(v)
     r  = similar(v)
     c  = similar(X, q)
-    tmpXtY = similar(XtY) # = XtY_approx
+    tmpXtY = similar(XtY)
     # End
     @inbounds for a = 1:nlv
         if q == 1
@@ -137,7 +137,7 @@ function plskern!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probabili
             norm_xty = normv(xty) 
             @. w = xty / norm_xty
         else
-            w .= svd(XtY).U[:, 1]
+            w .= @view svd!(copyto!(tmpXtY, XtY)).U[:, 1]
         end                                  
         r .= w
         if a > 1
@@ -151,7 +151,7 @@ function plskern!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probabili
         mul!(c, XtY', r)
         c ./= tt                      # c = XtY' * r / tt
         mul!(v, X', dt)               # v = (D * X)' * t = X' * (D * t)
-        XtY .-= mul!(tmpXtY, v, c')   # XtY = XtY - v * c' ; deflation of the kernel matrix 
+        mul!(XtY, v, c', -one(Q), one(Q))    # XtY = XtY - v * c' ; deflation of the kernel matrix 
         @. V[:, a] = v / tt           # ==> the metric applied to covariance is applied outside the loop,
         T[:, a] .= t                  # conversely to other algorithms such as nipals
         W[:, a] .= w
