@@ -593,8 +593,7 @@ rowsum(res)
 ```
 """
 function softmax(x::AbstractVector{Q}) where {Q<:Float}
-    m = maximum(x)
-    v = x .- m
+    v = x .- maximum(x)
     v .= exp.(v)
     v ./= sum(v)
 end
