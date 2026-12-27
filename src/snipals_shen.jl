@@ -18,7 +18,7 @@ function snipals_shen(X::AbstractMatrix{Q}; kwargs...) where {Q<:Float}
     iter = 1
     nzeros = p - par.nvar  # = degree of sparsity 
     while cont
-        u0 .= copy(u)
+        u0 .= u
         mul!(vtild, X', u)
         # Sparsity
         if nzeros > 0

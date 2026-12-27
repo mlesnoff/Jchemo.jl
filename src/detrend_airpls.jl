@@ -89,7 +89,7 @@ function transf!(object::Detrendairpls, X::Matrix{Q}) where {Q<:Float}
         x = vrow(X, i)
         normx = sum(abs.(x))  # alternative: normv(x)
         while cont
-            z0 .= copy(z)
+            z0 .= z
             W .= spdiagm(0 => w)  
             z .= cholesky!(Hermitian(W + object.par.lb * C)) \ (w .* x)
             rho = sum(-(x - z) .* (x .< z))  # alternative: normv((x - z) .* (x .< z))

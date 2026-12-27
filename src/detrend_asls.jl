@@ -90,7 +90,7 @@ function transf!(object::Detrendasls, X::Matrix{Q}) where {Q<:Float}
         cont = true
         x = vrow(X, i)
         while cont
-            z0 .= copy(z)
+            z0 .= z
             W .= spdiagm(0 => w)    
             z .= cholesky!(Hermitian(W + object.par.lb * C)) \ (w .* x)
             # Faster (but less safe) than:

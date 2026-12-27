@@ -51,7 +51,7 @@ function nipalsmiss(X::AbstractMatrix{Union{Missing, Q}}; kwargs...) where {Q<:F
     cont = true
     iter = 1
     while cont
-        v0 .= copy(v)
+        v0 .= v
         zT .= reshape(repeat(t.^2, p), n, p)
         zT[s] .= 0
         mul!(v, X0t, t)
@@ -92,7 +92,7 @@ function nipalsmiss(X::AbstractMatrix{Union{Missing, Q}}, UUt::Matrix{Q}, VVt::M
     cont = true
     iter = 1
     while cont
-        v0 .= copy(v)
+        v0 .= v
         zT .= reshape(repeat(t.^2, p), n, p)
         zT[s] .= 0
         mul!(v, X0t, t)

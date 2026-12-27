@@ -53,7 +53,7 @@ function nipals(X::AbstractMatrix{Q}; kwargs...) where {Q<:Float}
     cont = true
     iter = 1
     while cont
-        v0 .= copy(v)      
+        v0 .= v      
         mul!(v, X', t)  
         v ./= normv(v) 
         mul!(t, X, v)
@@ -80,7 +80,7 @@ function nipals(X::AbstractMatrix{Q}, UUt::AbstractMatrix{Q}, VVt::AbstractMatri
     cont = true
     iter = 1
     while cont
-        v0 .= copy(v)       
+        v0 .= v       
         mul!(v, X', t)
         v .= v .- VVt * v
         v ./= normv(v)

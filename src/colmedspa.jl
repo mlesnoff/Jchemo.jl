@@ -26,7 +26,7 @@ function colmedspa(X::AbstractMatrix{Q}; delta::Q = Q(1e-6)) where {Q<:Float}
         end
         mu = colsum(X1)
         h = sqrt(sum((mu - mu0).^2))
-        mu0 .= copy(mu)
+        mu0 .= mu
     end
     mu0
 end

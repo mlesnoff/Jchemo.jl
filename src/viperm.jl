@@ -114,14 +114,14 @@ function viperm!(model, X, Y; perm::Symbol = :val, score::Function = rmsep, rep:
         @inbounds for j = 1:p
             vseed = isnothing(seed) ? seed : seed + j - 1        
             if perm === :val
-                vXval .= copy(Xval)
+                vXval .= Xval
                 # Permutation of variable j
                 vs = StatsBase.sample(MersenneTwister(vseed), 1:nval, nval; replace = false)
                 vXval[:, j] .= vXval[vs, j]
                 # End  
                 pred .= predict(model, vXval).pred
             else
-                vXcal .= copy(Xcal)
+                vXcal .= Xcal
                 # Permutation of variable j
                 vs = StatsBase.sample(MersenneTwister(vseed), 1:ncal, ncal; replace = false)
                 vXcal[:, j] .= vXcal[vs, j]
@@ -163,14 +163,14 @@ function viperm!(model, X, Y, group::Vector{String}; perm::Symbol = :val, score:
         @inbounds for j = 1:p
             vseed = isnothing(seed) ? seed : seed + j - 1        
             if perm === :val
-                vXval .= copy(Xval)
+                vXval .= Xval
                 # Permutation of variable j
                 vs = StatsBase.sample(MersenneTwister(vseed), 1:nval, nval; replace = false)
                 vXval[:, j] .= vXval[vs, j]
                 # End  
                 pred .= predict(model, vXval).pred
             else
-                vXcal .= copy(Xcal)
+                vXcal .= Xcal
                 # Permutation of variable j
                 vs = StatsBase.sample(MersenneTwister(vseed), 1:ncal, ncal; replace = false)
                 vXcal[:, j] .= vXcal[vs, j]

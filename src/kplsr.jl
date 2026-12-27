@@ -115,21 +115,23 @@ function kplsr!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probability
     U = similar(T)
     C = similar(X, q, nlv)
     iter = zeros(Int, nlv)
-    # temporary results
     t  = similar(X, n)
     dt = similar(t)
     c  = similar(X, q)
     u  = similar(t)
     zu = similar(t)
+    aK = similar(t)
+    bK = similar(t)
+    u = similar(t)
     # End
-    K .= copy(Kc)  # initialization
+    K .= Kc  # initialization
     for a in 1:nlv
         if q == 1      
             mul!(t, K, vec(fweightr(Y, weights.values)))  # t = K * D * Y         
             t ./= sqrt(dot(t, weights.values .* t))
             @. dt = weights.values * t
             mul!(c, Y', dt)
-            u .= Y * c 
+            mul!(u, Y, c)
             u ./= normv(u) 
         else
             u .= Y[:, 1]
@@ -148,9 +150,18 @@ function kplsr!(X::AbstractMatrix{Q}, Y::AbstractMatrix{Q}, weights::Probability
             end
             iter[a] = ziter - 1
         end
-        z = I - t * dt'  # slow
-        K .= z * K * z'  # slow
-        Y .-= t * c'
+        # Slow:
+        #z = I - t * dt'  
+        #K .= z * K * z'  
+        # More efficient:
+        mul!(aK, K', dt)   # aK' = dt' * K
+        mul!(bK, K, dt)
+        s = dot(dt, bK)
+        mul!(K, t, aK', -one(Q), one(Q))
+        mul!(K, bK, t', -one(Q), one(Q))
+        mul!(K, t, t', s, one(Q))
+        # End
+        mul!(Y, t, c', -one(Q), one(Q))
         T[:, a] .= t
         C[:, a] .= c
         U[:, a] .= u
