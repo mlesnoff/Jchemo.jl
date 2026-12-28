@@ -18,7 +18,8 @@ jobs:
             arch: x64
             version: "1"
           # macOS - aarch64 (ARM) only, both Julia versions
-          - os: macOS-latest
+          #- os: macOS-latest
+          - os: macos-15
             arch: aarch64
             version: "1"
           # Also test Julia 1.10 on windows for retrocompatibility (most common OS)
