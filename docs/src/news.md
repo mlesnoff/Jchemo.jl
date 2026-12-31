@@ -1,6 +1,6 @@
 # News
 
-## *Version 0.12.2 dev*
+## *Version 0.12.2*
 
 - Modifications
     - Manage update to NearestNeighbors 1.0
