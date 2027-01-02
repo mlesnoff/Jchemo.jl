@@ -114,10 +114,12 @@ The **datasets** used as examples in the function help pages are stored in packa
 # <span style="color:green"> **Tuning predictive models** </span> 
 
 Two **grid-search** functions are available to tune the predictors 
-- [`gridscore`](https://mlesnoff.github.io/Jchemo.jl/stable/api/#Jchemo.gridscore-NTuple{5,%20Any}): tuning using a partition calibration/validation
-- [`gridcv`](https://mlesnoff.github.io/Jchemo.jl/stable/api/#Jchemo.gridcv-Tuple{Any,%20Any,%20Any}): tuning using a cross-validation (e.g., K-fold) process. 
+- [`gridscore`](https://mlesnoff.github.io/Jchemo.jl/stable/api/#Jchemo.gridscore-Union{Tuple{Q},%20NTuple{5,%20Any}}%20where%20Q%3C:AbstractFloat): tuning using a partition calibration/validation
+- [`gridcv`](https://mlesnoff.github.io/Jchemo.jl/stable/api/#Jchemo.gridcv-Union{Tuple{Q},%20Tuple{Any,%20Any,%20Any}}%20where%20Q%3C:AbstractFloat): tuning using a cross-validation (e.g., K-fold) process. 
 
-The syntax is generic for all the predictors (see the help pages of the two functions above for sample workflows). The two functions have been specifically accelerated (using computation tricks) for models based either on latent variables or ridge regularization.
+The syntax is generic for all the predictors even for pipelines (see the help pages of the two functions above for sample workflows). 
+
+The two functions have been specifically accelerated (using computation tricks) for models based either on latent variables or ridge regularization.
 
 # <span style="color:green">  **Benchmark**  </span>
 
